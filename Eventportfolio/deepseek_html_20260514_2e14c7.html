@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOIR FRAMES — Cinematic Event Production</title>
+    <meta name="description" content="We don't film events. We archive energy. Cinematic event production for legendary moments.">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Anton&family=Oswald:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com">
+    </script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'bebas': ['"Bebas Neue"', 'cursive'],
+                        'anton': ['Anton', 'sans-serif'],
+                        'oswald': ['Oswald', 'sans-serif'],
+                        'inter': ['Inter', 'sans-serif'],
+                        'satoshi': ['"DM Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        'blood': '#ff2b2b',
+                        'electric': '#00d4ff',
+                        'neon-purple': '#8b5cf6',
+                        'smoke': '#f5f5f5',
+                        'void': '#050505',
+                        'abyss': '#0f0f0f',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+    </script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js">
+    </script>
+
+    <!-- Swiper -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js">
+    </script>
+
+    <!-- SplitType -->
+    <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js">
+    </script>
+
+    <style>
+        :root {
+            --void: #050505;
+            --abyss: #0f0f0f;
+            --blood: #ff2b2b;
+            --electric: #00d4ff;
+            --neon-purple: #8b5cf6;
+            --smoke: #f5f5f5;
+            --vignette-opacity: 0.55;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            background: var(--void);
+            scrollbar-width: thin;
+            scrollbar-color: #1a1a1a #050505;
+        }
+
+        body {
+            background: var(--void);
+            color: var(--smoke);
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            cursor: default;
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        body.loaded {
+            opacity: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1a1a1a;
+            border-radius: 0px;
+        }
+
+        /* Film Grain Overlay */
+        .film-grain {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9998;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='1'/%3E%3C/svg%3E");
+            background-size: 200px 200px;
+        }
+
+        /* Vignette */
+        .vignette-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9997;
+            background: radial-gradient(ellipse at center, transparent 55%, rgba(5, 5, 5, 0.75) 100%);
+        }
+
+        /* Preloader */
+        #preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #050505;
+            z-index: 10000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.6s cubic-bezier(0.25, 0.1, 0.25, 1), visibility 0.6s;
+        }
+        #preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+        #preloader .loader-logo {
+            font-family: 'Bebas Neue', cursive;
+            font-size: clamp(3rem, 8vw, 7rem);
+            letter-spacing: 0.08em;
+            color: #f5f5f5;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: loaderReveal 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+            animation-delay: 0.3s;
+        }
+        #preloader .loader-counter {
+            font-family: 'Inter', sans-serif;
+            font-size: 0.85rem;
+            letter-spacing: 0.25em;
+            color: rgba(245, 245, 245, 0.5);
+            margin-top: 20px;
+            opacity: 0;
+            animation: loaderReveal 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+            animation-delay: 0.6s;
+        }
+        #preloader .loader-line {
+            width: 80px;
+            height: 1px;
+            background: rgba(245, 245, 245, 0.2);
+            margin-top: 28px;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            animation: loaderReveal 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) forwards;
+            animation-delay: 0.8s;
+        }
+        #preloader .loader-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: #f5f5f5;
+            animation: loaderProgress 2.2s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+            animation-delay: 0.9s;
+        }
+        @keyframes loaderReveal {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes loaderProgress {
+            0% {
+                left: -100%;
+            }
+            60% {
+                left: -15%;
+            }
+            100% {
+                left: 0%;
+            }
+        }
+
+        /* Cinematic text reveal */
+        .cinematic-reveal {
+            clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+            transition: clip-path 0.9s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .cinematic-reveal.revealed {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+
+        /* Magnetic button area */
+        .magnetic-wrap {
+            display: inline-block;
+            position: relative;
+        }
+        .magnetic-btn {
+            display: inline-block;
+            transition: transform 0.15s cubic-bezier(0.25, 0.1, 0.25, 1);
+            will-change: transform;
+        }
+
+        /* Glow spill */
+        .glow-spill {
+            position: relative;
+        }
+        .glow-spill::after {
+            content: '';
+            position: absolute;
+            inset: -20px;
+            border-radius: inherit;
+            background: radial-gradient(circle at center, rgba(255, 43, 43, 0.12) 0%, transparent 70%);
+            pointer-events: none;
+            opacity: 0;
+            transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+            z-index: -1;
+        }
+        .glow-spill:hover::after {
+            opacity: 1;
+        }
+
+        /* Swiper cinematic overrides */
+        .swiper-cinematic .swiper-slide {
+            transition: all 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+            filter: brightness(0.5) blur(2px);
+            transform: scale(0.9);
+            opacity: 0.5;
+        }
+        .swiper-cinematic .swiper-slide-active {
+            filter: brightness(1) blur(0px);
+            transform: scale(1);
+            opacity: 1;
+            z-index: 2;
+        }
+        .swiper-cinematic .swiper-slide-prev,
+        .swiper-cinematic .swiper-slide-next {
+            filter: brightness(0.7) blur(1px);
+            transform: scale(0.93);
+            opacity: 0.7;
+        }
+
+        /* Modal backdrop */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 5, 5, 0.92);
+            z-index: 9000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.5s cubic-bezier(0.25, 0.1, 0.25, 1), visibility 0.5s;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .modal-backdrop.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        .modal-content {
+            background: #0f0f0f;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            max-width: 900px;
+            width: 92%;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 3rem;
+            position: relative;
+            transform: translateY(30px);
+            transition: transform 0.5s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+        .modal-backdrop.active .modal-content {
+            transform: translateY(0);
+        }
+
+        /* Horizontal scroll container */
+        .horizontal-scroll-wrap {
+            overflow: hidden;
+        }
+        .horizontal-scroll-track {
+            display: flex;
+            will-change: transform;
+        }
+
+        /* Marquee */
+        @keyframes marqueeScroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        .marquee-inner {
+            animation: marqueeScroll 35s linear infinite;
+            display: flex;
+            gap: 4rem;
+            width: max-content;
+        }
+        .marquee-inner:hover {
+            animation-play-state: paused;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                padding: 1.5rem;
+                max-height: 90vh;
+            }
+            .horizontal-scroll-track {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Preloader -->
+    <div id="preloader">
+        <div class="loader-logo">NOIR FRAMES</div>
+        <div class="loader-counter" id="loaderPercent">0%</div>
+        <div class="loader-line"></div>
+    </div>
+
+    <!-- Film Grain -->
+    <div class="film-grain"></div>
+    <!-- Vignette -->
+    <div class="vignette-overlay"></div>
+
+    <!-- Main Content Wrapper -->
+    <main id="mainContent" class="relative z-10">
+
+        <!-- ============ HERO SECTION ============ -->
+        <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+            <!-- Background atmospheric layers -->
+            <div class="absolute inset-0 bg-[#050505] z-0"></div>
+            <div class="absolute inset-0 z-0 opacity-20" style="background: radial-gradient(ellipse at 30% 20%, rgba(255,43,43,0.25) 0%, transparent 60%), radial-gradient(ellipse at 70% 60%, rgba(0,212,255,0.12) 0%, transparent 55%), radial-gradient(ellipse at 50% 80%, rgba(139,92,246,0.1) 0%, transparent 50%);"></div>
+            <div class="absolute bottom-0 left-0 right-0 h-64 z-0" style="background: linear-gradient(to top, rgba(5,5,5,0.95) 0%, transparent 100%);"></div>
+
+            <!-- Subtle animated light beams -->
+            <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+                <div class="absolute top-[-20%] left-[25%] w-[2px] h-[140%] bg-gradient-to-b from-transparent via-red-500/10 to-transparent rotate-[15deg] animate-pulse" style="animation-duration: 4s;"></div>
+                <div class="absolute top-[-30%] left-[55%] w-[1px] h-[150%] bg-gradient-to-b from-transparent via-blue-400/8 to-transparent rotate-[-10deg]" style="animation: pulse 5s ease-in-out infinite; animation-delay: 1.5s;"></div>
+                <div class="absolute top-[-15%] left-[70%] w-[1.5px] h-[130%] bg-gradient-to-b from-transparent via-purple-500/6 to-transparent rotate-[20deg]" style="animation: pulse 6s ease-in-out infinite; animation-delay: 3s;"></div>
+            </div>
+
+            <!-- Hero Content -->
+            <div class="relative z-10 text-center px-6 max-w-5xl mx-auto">
+                <div class="cinematic-reveal mb-4" id="heroTagline">
+                    <p class="font-inter text-xs sm:text-sm tracking-[0.35em] uppercase text-smoke/50 mb-6">Cinematic Event Production</p>
+                </div>
+                <div class="cinematic-reveal mb-6" id="heroTitle">
+                    <h1 class="font-bebas text-[clamp(4rem,14vw,11rem)] leading-[0.85] tracking-tight text-smoke">
+                        RAW.<br>UNFILTERED.<br><span class="text-blood">LEGENDARY.</span>
+                    </h1>
+                </div>
+                <div class="cinematic-reveal mb-10" id="heroSub">
+                    <p class="font-satoshi text-lg sm:text-xl text-smoke/60 max-w-xl mx-auto font-light tracking-wide">
+                        We turn chaos into cinematic memory.
+                    </p>
+                </div>
+                <div class="cinematic-reveal" id="heroCta">
+                    <div class="magnetic-wrap">
+                        <a href="#portfolio" class="magnetic-btn inline-block px-10 py-4 border border-smoke/20 text-smoke font-inter text-sm tracking-[0.2em] uppercase hover:border-blood/60 hover:bg-blood/10 transition-all duration-500 glow-spill cursor-none md:cursor-pointer">
+                            Explore the Archive
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scroll indicator -->
+            <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-3 opacity-50" id="scrollIndicator">
+                <span class="font-inter text-[10px] tracking-[0.4em] uppercase text-smoke/40">Scroll</span>
+                <div class="w-[1px] h-10 bg-gradient-to-b from-smoke/30 to-transparent"></div>
+            </div>
+        </section>
+
+        <!-- ============ FEATURED EVENTS — NETFLIX-STYLE RAIL ============ -->
+        <section id="featured" class="py-24 md:py-36 relative">
+            <div class="max-w-[95vw] mx-auto">
+                <div class="mb-14 px-4">
+                    <p class="font-inter text-xs tracking-[0.35em] uppercase text-smoke/40 mb-3">Featured</p>
+                    <h2 class="font-bebas text-5xl sm:text-7xl text-smoke tracking-tight">SIGNATURE EVENTS</h2>
+                </div>
+
+                <!-- Swiper Rail -->
+                <div class="swiper swiper-cinematic" id="featuredSwiper">
+                    <div class="swiper-wrapper">
+                        <!-- Slide 1 -->
+                        <div class="swiper-slide relative group cursor-pointer">
+                            <div class="relative aspect-[16/9] bg-abyss overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent z-10"></div>
+                                <div class="absolute inset-0 flex items-center justify-center text-smoke/20 font-bebas text-8xl select-none">⦿</div>
+                                <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                                    <span class="font-inter text-xs tracking-[0.3em] uppercase text-blood">Concert</span>
+                                    <h3 class="font-oswald text-3xl sm:text-4xl mt-2 text-smoke">NEON DYSTOPIA TOUR</h3>
+                                    <p class="font-satoshi text-sm text-smoke/50 mt-1">Los Angeles • 2025</p>
+                                </div>
+                                <div class="absolute inset-0 bg-blood/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-15"></div>
+                            </div>
+                        </div>
+                        <!-- Slide 2 -->
+                        <div class="swiper-slide relative group cursor-pointer">
+                            <div class="relative aspect-[16/9] bg-abyss overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent z-10"></div>
+                                <div class="absolute inset-0 flex items-center justify-center text-smoke/20 font-bebas text-8xl select-none">◈</div>
+                                <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                                    <span class="font-inter text-xs tracking-[0.3em] uppercase text-electric">Festival</span>
+                                    <h3 class="font-oswald text-3xl sm:text-4xl mt-2 text-smoke">ECLIPSE FESTIVAL</h3>
+                                    <p class="font-satoshi text-sm text-smoke/50 mt-1">Tokyo • 2024</p>
+                                </div>
+                                <div class="absolute inset-0 bg-electric/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-15"></div>
+                            </div>
+                        </div>
+                        <!-- Slide 3 -->
+                        <div class="swiper-slide relative group cursor-pointer">
+                            <div class="relative aspect-[16/9] bg-abyss overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent z-10"></div>
+                                <div class="absolute inset-0 flex items-center justify-center text-smoke/20 font-bebas text-8xl select-none">⬡</div>
+                                <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                                    <span class="font-inter text-xs tracking-[0.3em] uppercase text-neon-purple">Fashion</span>
+                                    <h3 class="font-oswald text-3xl sm:text-4xl mt-2 text-smoke">NOIR GALA</h3>
+                                    <p class="font-satoshi text-sm text-smoke/50 mt-1">Paris • 2025</p>
+                                </div>
+                                <div class="absolute inset-0 bg-neon-purple/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-15"></div>
+                            </div>
+                        </div>
+                        <!-- Slide 4 -->
+                        <div class="swiper-slide relative group cursor-pointer">
+                            <div class="relative aspect-[16/9] bg-abyss overflow-hidden">
+                                <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent z-10"></div>
+                                <div class="absolute inset-0 flex items-center justify-center text-smoke/20 font-bebas text-8xl select-none">◆</div>
+                                <div class="absolute bottom-0 left-0 right-0 p-8 z-20">
+                                    <span class="font-inter text-xs tracking-[0.3em] uppercase text-blood">Tour</span>
+                                    <h3 class="font-oswald text-3xl sm:text-4xl mt-2 text-smoke">PHANTOM CIRCUIT</h3>
+                                    <p class="font-satoshi text-sm text-smoke/50 mt-1">Berlin • 2024</p>
+                                </div>
+                                <div class="absolute inset-0 bg-blood/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700 z-15"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Swiper nav -->
+                    <div class="flex items-center gap-6 mt-8 px-4">
+                        <button id="featPrev" class="w-12 h-12 border border-smoke/15 flex items-center justify-center text-smoke/50 hover:border-smoke/40 hover:text-smoke transition-all duration-400 font-inter text-xl">←</button>
+                        <button id="featNext" class="w-12 h-12 border border-smoke/15 flex items-center justify-center text-smoke/50 hover:border-smoke/40 hover:text-smoke transition-all duration-400 font-inter text-xl">→</button>
+                        <div class="flex-1 h-[1px] bg-smoke/10"></div>
+                        <span class="font-inter text-xs tracking-[0.3em] text-smoke/30 uppercase">Drag to explore</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ PORTFOLIO — CINEMATIC MASONRY ============ -->
+        <section id="portfolio" class="py-24 md:py-36 relative">
+            <div class="max-w-[95vw] mx-auto px-4">
+                <div class="mb-16">
+                    <p class="font-inter text-xs tracking-[0.35em] uppercase text-smoke/40 mb-3">The Archive</p>
+                    <h2 class="font-bebas text-5xl sm:text-7xl text-smoke tracking-tight">CINEMATIC<br>PORTFOLIO</h2>
+                </div>
+
+                <!-- Masonry Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8" id="portfolioGrid">
+                    <!-- Card 1 - Large -->
+                    <div class="portfolio-card group cursor-pointer lg:col-span-2 relative overflow-hidden bg-abyss min-h-[420px] flex flex-col justify-end p-8 transition-all duration-600 hover:shadow-2xl hover:shadow-blood/5" data-modal="modal1">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/15 font-bebas text-[12rem] select-none z-0">I</div>
+                        <div class="relative z-20">
+                            <span class="font-inter text-[10px] tracking-[0.35em] uppercase text-blood">Concert Film</span>
+                            <h3 class="font-oswald text-3xl sm:text-4xl mt-3 text-smoke group-hover:text-blood transition-colors duration-500">MIDNIGHT MASS</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2 max-w-md">A 72-minute concert documentary capturing the raw energy of the underground.</p>
+                        </div>
+                        <div class="absolute top-6 right-6 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <span class="font-inter text-xs text-smoke/60 tracking-widest uppercase">View Reel →</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2 -->
+                    <div class="portfolio-card group cursor-pointer relative overflow-hidden bg-abyss min-h-[420px] flex flex-col justify-end p-8 transition-all duration-600 hover:shadow-2xl hover:shadow-electric/5" data-modal="modal2">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/15 font-bebas text-[12rem] select-none z-0">II</div>
+                        <div class="relative z-20">
+                            <span class="font-inter text-[10px] tracking-[0.35em] uppercase text-electric">Festival</span>
+                            <h3 class="font-oswald text-3xl sm:text-4xl mt-3 text-smoke group-hover:text-electric transition-colors duration-500">SOLSTICE</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2">Three days. Infinite moments. A festival documentary.</p>
+                        </div>
+                        <div class="absolute top-6 right-6 z-20 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                            <span class="font-inter text-xs text-smoke/60 tracking-widest uppercase">View Reel →</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3 -->
+                    <div class="portfolio-card group cursor-pointer relative overflow-hidden bg-abyss min-h-[380px] flex flex-col justify-end p-8 transition-all duration-600 hover:shadow-2xl hover:shadow-neon-purple/5" data-modal="modal3">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/15 font-bebas text-[10rem] select-none z-0">III</div>
+                        <div class="relative z-20">
+                            <span class="font-inter text-[10px] tracking-[0.35em] uppercase text-neon-purple">Fashion Film</span>
+                            <h3 class="font-oswald text-2xl sm:text-3xl mt-3 text-smoke group-hover:text-neon-purple transition-colors duration-500">HAUTE NOIR</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2">Runway meets cinema in this avant-garde fashion documentary.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 4 -->
+                    <div class="portfolio-card group cursor-pointer relative overflow-hidden bg-abyss min-h-[380px] flex flex-col justify-end p-8 transition-all duration-600 hover:shadow-2xl hover:shadow-blood/5" data-modal="modal4">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/15 font-bebas text-[10rem] select-none z-0">IV</div>
+                        <div class="relative z-20">
+                            <span class="font-inter text-[10px] tracking-[0.35em] uppercase text-blood">BTS</span>
+                            <h3 class="font-oswald text-2xl sm:text-3xl mt-3 text-smoke group-hover:text-blood transition-colors duration-500">THE SETUP</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2">Behind the scenes of the world's largest touring productions.</p>
+                        </div>
+                    </div>
+
+                    <!-- Card 5 - Wide -->
+                    <div class="portfolio-card group cursor-pointer relative overflow-hidden bg-abyss min-h-[380px] lg:col-span-2 flex flex-col justify-end p-8 transition-all duration-600 hover:shadow-2xl hover:shadow-electric/5" data-modal="modal5">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-void/40 to-transparent z-10"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/15 font-bebas text-[12rem] select-none z-0">V</div>
+                        <div class="relative z-20">
+                            <span class="font-inter text-[10px] tracking-[0.35em] uppercase text-electric">Corporate</span>
+                            <h3 class="font-oswald text-3xl sm:text-4xl mt-3 text-smoke group-hover:text-electric transition-colors duration-500">APEX SUMMIT</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2 max-w-lg">Redefining corporate storytelling with cinematic gravitas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ RAW ARCHIVE — HORIZONTAL SCROLL ============ -->
+        <section id="rawArchive" class="py-24 md:py-36 relative">
+            <div class="mb-14 px-4 max-w-[95vw] mx-auto">
+                <p class="font-inter text-xs tracking-[0.35em] uppercase text-smoke/40 mb-3">Behind the Lens</p>
+                <h2 class="font-bebas text-5xl sm:text-7xl text-smoke tracking-tight">RAW ARCHIVE</h2>
+                <p class="font-satoshi text-sm text-smoke/40 mt-3 max-w-md">NO SECOND TAKES. PURE ENERGY. UNFILTERED MOMENTS.</p>
+            </div>
+
+            <div class="horizontal-scroll-wrap" id="horizontalWrap">
+                <div class="horizontal-scroll-track" id="horizontalTrack" style="gap: 2rem; padding: 0 2rem;">
+                    <div class="flex-shrink-0 w-[75vw] md:w-[45vw] aspect-[4/3] bg-abyss relative group overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/12 font-bebas text-6xl">RAW_01</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-void to-transparent">
+                            <span class="font-inter text-[10px] tracking-[0.3em] text-smoke/50">CROWD MOMENT</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-[75vw] md:w-[45vw] aspect-[4/3] bg-abyss relative group overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/12 font-bebas text-6xl">RAW_02</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-void to-transparent">
+                            <span class="font-inter text-[10px] tracking-[0.3em] text-smoke/50">LIGHTING TEST</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-[75vw] md:w-[45vw] aspect-[4/3] bg-abyss relative group overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/12 font-bebas text-6xl">RAW_03</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-void to-transparent">
+                            <span class="font-inter text-[10px] tracking-[0.3em] text-smoke/50">BACKSTAGE</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-[75vw] md:w-[45vw] aspect-[4/3] bg-abyss relative group overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/12 font-bebas text-6xl">RAW_04</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-void to-transparent">
+                            <span class="font-inter text-[10px] tracking-[0.3em] text-smoke/50">DRONE MOVEMENT</span>
+                        </div>
+                    </div>
+                    <div class="flex-shrink-0 w-[75vw] md:w-[45vw] aspect-[4/3] bg-abyss relative group overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/12 font-bebas text-6xl">RAW_05</div>
+                        <div class="absolute bottom-0 left-0 right-0 p-6 bg-gradient-to-t from-void to-transparent">
+                            <span class="font-inter text-[10px] tracking-[0.3em] text-smoke/50">CAMERA OP POV</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="px-4 max-w-[95vw] mx-auto mt-6">
+                <p class="font-inter text-xs text-smoke/30 tracking-widest">← Scroll horizontally →</p>
+            </div>
+        </section>
+
+        <!-- ============ TEAM — CINEMATIC CHARACTER REVEALS ============ -->
+        <section id="team" class="py-24 md:py-36 relative">
+            <div class="max-w-[95vw] mx-auto px-4">
+                <div class="mb-16">
+                    <p class="font-inter text-xs tracking-[0.35em] uppercase text-smoke/40 mb-3">The Crew</p>
+                    <h2 class="font-bebas text-5xl sm:text-7xl text-smoke tracking-tight">MEET THE<br>ARCHITECTS</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Member 1 -->
+                    <div class="team-member group relative overflow-hidden bg-abyss aspect-[3/4] flex flex-col justify-end p-8 transition-all duration-600">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent z-10 opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/08 font-bebas text-[15rem] select-none">D</div>
+                        <div class="relative z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="font-inter text-[10px] tracking-[0.3em] uppercase text-blood">Director</span>
+                            <h3 class="font-oswald text-2xl sm:text-3xl mt-2 text-smoke">DOMINIK VOSS</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 max-w-xs">Award-winning documentary filmmaker. 15+ years behind the lens.</p>
+                        </div>
+                        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-blood/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+                    <!-- Member 2 -->
+                    <div class="team-member group relative overflow-hidden bg-abyss aspect-[3/4] flex flex-col justify-end p-8 transition-all duration-600">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent z-10 opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/08 font-bebas text-[15rem] select-none">S</div>
+                        <div class="relative z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="font-inter text-[10px] tracking-[0.3em] uppercase text-electric">DP</span>
+                            <h3 class="font-oswald text-2xl sm:text-3xl mt-2 text-smoke">SASHA KAI</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 max-w-xs">Cinematographer obsessed with light, shadow, and emotional truth.</p>
+                        </div>
+                        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-electric/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+                    <!-- Member 3 -->
+                    <div class="team-member group relative overflow-hidden bg-abyss aspect-[3/4] flex flex-col justify-end p-8 transition-all duration-600">
+                        <div class="absolute inset-0 bg-gradient-to-t from-void via-transparent to-transparent z-10 opacity-80 group-hover:opacity-95 transition-opacity duration-500"></div>
+                        <div class="absolute inset-0 flex items-center justify-center text-smoke/08 font-bebas text-[15rem] select-none">M</div>
+                        <div class="relative z-20 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                            <span class="font-inter text-[10px] tracking-[0.3em] uppercase text-neon-purple">Editor</span>
+                            <h3 class="font-oswald text-2xl sm:text-3xl mt-2 text-smoke">MAYA CHEN</h3>
+                            <p class="font-satoshi text-sm text-smoke/40 mt-2 opacity-0 group-hover:opacity-100 transition-opacity duration-500 max-w-xs">Pacing perfectionist. Turns raw footage into emotional narratives.</p>
+                        </div>
+                        <div class="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-neon-purple/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CLIENTS — MARQUEE ============ -->
+        <section id="clients" class="py-20 relative overflow-hidden border-y border-smoke/5">
+            <div class="marquee-inner py-8" id="marqueeInner">
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">NIKE</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">RED BULL</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">SPOTIFY</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">LOUIS VUITTON</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">COACHELLA</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">TOMORROWLAND</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">NIKE</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">RED BULL</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">SPOTIFY</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">LOUIS VUITTON</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">COACHELLA</span>
+                <span class="font-bebas text-4xl sm:text-5xl text-smoke/20 tracking-widest whitespace-nowrap">TOMORROWLAND</span>
+            </div>
+        </section>
+
+        <!-- ============ TESTIMONIALS ============ -->
+        <section id="testimonials" class="py-24 md:py-36 relative">
+            <div class="max-w-[95vw] mx-auto px-4">
+                <div class="mb-16">
+                    <p class="font-inter text-xs tracking-[0.35em] uppercase text-smoke/40 mb-3">Words</p>
+                    <h2 class="font-bebas text-5xl sm:text-7xl text-smoke tracking-tight">TESTIMONIALS</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-abyss/80 backdrop-blur-sm border border-smoke/5 p-10 relative group hover:border-smoke/10 transition-all duration-500">
+                        <div class="absolute top-0 left-0 w-16 h-[1px] bg-blood/30"></div>
+                        <p class="font-satoshi text-xl sm:text-2xl text-smoke/80 font-light italic leading-relaxed mb-6">"They didn't just capture the event. They captured what it <span class="text-blood">felt like</span>."</p>
+                        <span class="font-inter text-xs tracking-[0.3em] text-smoke/30 uppercase">— Creative Director, Nike</span>
+                    </div>
+                    <div class="bg-abyss/80 backdrop-blur-sm border border-smoke/5 p-10 relative group hover:border-smoke/10 transition-all duration-500">
+                        <div class="absolute top-0 left-0 w-16 h-[1px] bg-electric/30"></div>
+                        <p class="font-satoshi text-xl sm:text-2xl text-smoke/80 font-light italic leading-relaxed mb-6">"The only production team that understands <span class="text-electric">energy</span> is a language."</p>
+                        <span class="font-inter text-xs tracking-[0.3em] text-smoke/30 uppercase">— Festival Director, Coachella</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="py-24 md:py-36 relative min-h-screen flex items-center">
+            <div class="absolute inset-0 z-0 opacity-15" style="background: radial-gradient(ellipse at center, rgba(255,43,43,0.2) 0%, transparent 70%);"></div>
+            <div class="max-w-[95vw] mx-auto px-4 w-full relative z-10">
+                <h2 class="font-bebas text-[clamp(3rem,10vw,8rem)] leading-[0.9] text-smoke mb-8">LET'S CREATE<br>THE NEXT <span class="text-blood">LEGEND.</span></h2>
+                <p class="font-satoshi text-lg text-smoke/50 max-w-lg mb-12 font-light">Every frame matters. Every moment is eternal. Start the conversation.</p>
+                <form class="max-w-2xl space-y-8" id="contactForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="relative">
+                            <input type="text" id="name" required class="w-full bg-transparent border-b border-smoke/15 py-4 px-2 text-smoke font-inter text-base outline-none focus:border-blood/60 transition-all duration-400 placeholder:text-smoke/25" placeholder="Your Name">
+                            <label for="name" class="absolute -top-2 left-2 font-inter text-[10px] tracking-[0.3em] uppercase text-smoke/30">Name</label>
+                        </div>
+                        <div class="relative">
+                            <input type="email" id="email" required class="w-full bg-transparent border-b border-smoke/15 py-4 px-2 text-smoke font-inter text-base outline-none focus:border-electric/60 transition-all duration-400 placeholder:text-smoke/25" placeholder="Email Address">
+                            <label for="email" class="absolute -top-2 left-2 font-inter text-[10px] tracking-[0.3em] uppercase text-smoke/30">Email</label>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <textarea id="message" rows="4" required class="w-full bg-transparent border-b border-smoke/15 py-4 px-2 text-smoke font-inter text-base outline-none focus:border-neon-purple/60 transition-all duration-400 resize-none placeholder:text-smoke/25" placeholder="Tell us about your vision..."></textarea>
+                        <label for="message" class="absolute -top-2 left-2 font-inter text-[10px] tracking-[0.3em] uppercase text-smoke/30">Message</label>
+                    </div>
+                    <div class="magnetic-wrap pt-4">
+                        <button type="submit" class="magnetic-btn inline-block px-12 py-5 border border-smoke/20 text-smoke font-inter text-sm tracking-[0.2em] uppercase hover:border-blood/60 hover:bg-blood/10 transition-all duration-500 glow-spill">
+                            Send Inquiry
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============ FOOTER ============ -->
+        <footer class="py-12 border-t border-smoke/5">
+            <div class="max-w-[95vw] mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-6">
+                <span class="font-bebas text-2xl tracking-widest text-smoke/30">NOIR FRAMES</span>
+                <span class="font-inter text-xs tracking-[0.3em] text-smoke/20 uppercase">© 2025 — Cinematic Event Production</span>
+            </div>
+        </footer>
+
+    </main>
+
+    <!-- ============ MODAL ============ -->
+    <div class="modal-backdrop" id="cinematicModal">
+        <div class="modal-content" id="modalContent">
+            <button id="closeModal" class="absolute top-4 right-4 w-10 h-10 flex items-center justify-center text-smoke/40 hover:text-smoke transition-colors font-inter text-xl z-30">✕</button>
+            <div class="space-y-6">
+                <span class="font-inter text-[10px] tracking-[0.35em] uppercase text-blood" id="modalCategory">Category</span>
+                <h2 class="font-bebas text-4xl sm:text-6xl text-smoke" id="modalTitle">Project Title</h2>
+                <div class="aspect-[16/9] bg-abyss flex items-center justify-center text-smoke/10 font-bebas text-6xl" id="modalVisual">▶ REEL</div>
+                <p class="font-satoshi text-smoke/50 leading-relaxed" id="modalDesc">Project description goes here. A cinematic breakdown of the event, the energy, and the storytelling approach.</p>
+                <div class="flex flex-wrap gap-4 text-xs font-inter tracking-widest text-smoke/30">
+                    <span id="modalLocation">Location</span>
+                    <span class="text-smoke/15">|</span>
+                    <span id="modalYear">Year</span>
+                    <span class="text-smoke/15">|</span>
+                    <span id="modalEquip">Equipment</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ SCRIPTS ============ -->
+    <script>
+        (function() {
+            // ============ PRELOADER ============
+            const preloader = document.getElementById('preloader');
+            const loaderPercent = document.getElementById('loaderPercent');
+            const body = document.body;
+            let progress = 0;
+
+            const progressInterval = setInterval(() => {
+                progress += Math.random() * 18;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(progressInterval);
+                    setTimeout(() => {
+                        preloader.classList.add('hidden');
+                        body.classList.add('loaded');
+                        // Initialize everything after preloader
+                        initAll();
+                    }, 500);
+                }
+                loaderPercent.textContent = Math.floor(progress) + '%';
+            }, 180);
+
+            function initAll() {
+                initLenis();
+                initHeroReveals();
+                initFeaturedSwiper();
+                initPortfolioModals();
+                initHorizontalScroll();
+                initScrollAnimations();
+                initMagneticButtons();
+                initContactForm();
+            }
+
+            // ============ LENIS SMOOTH SCROLL ============
+            function initLenis() {
+                const lenis = new Lenis({
+                    duration: 1.6,
+                    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+                    smoothWheel: true,
+                    smoothTouch: false,
+                    wheelMultiplier: 0.9,
+                });
+
+                // Sync with GSAP ScrollTrigger
+                lenis.on('scroll', ScrollTrigger.update);
+                gsap.ticker.add((time) => {
+                    lenis.raf(time * 1000);
+                });
+                gsap.ticker.lagSmoothing(0);
+
+                // Store for later use
+                window.__lenis = lenis;
+
+                // Scroll indicator fade
+                const scrollIndicator = document.getElementById('scrollIndicator');
+                if (scrollIndicator) {
+                    lenis.on('scroll', ({ scroll }) => {
+                        const opacity = Math.max(0, 1 - scroll / 300);
+                        scrollIndicator.style.opacity = opacity;
+                    });
+                }
+            }
+
+            // ============ HERO REVEALS ============
+            function initHeroReveals() {
+                const revealEls = document.querySelectorAll('#hero .cinematic-reveal');
+                revealEls.forEach((el, i) => {
+                    setTimeout(() => {
+                        el.classList.add('revealed');
+                    }, 400 + i * 200);
+                });
+
+                // SplitType on hero title for stagger
+                const heroTitle = document.getElementById('heroTitle');
+                if (heroTitle && typeof SplitType !== 'undefined') {
+                    const split = new SplitType(heroTitle.querySelector('h1'), {
+                        types: 'lines,words',
+                        tagName: 'span'
+                    });
+                    gsap.set(split.words, { opacity: 0, y: 60 });
+                    gsap.to(split.words, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1.2,
+                        stagger: 0.06,
+                        ease: 'power3.out',
+                        delay: 0.8,
+                    });
+                }
+            }
+
+            // ============ FEATURED SWIPER ============
+            function initFeaturedSwiper() {
+                const swiper = new Swiper('#featuredSwiper', {
+                    slidesPerView: 1.15,
+                    centeredSlides: true,
+                    spaceBetween: 30,
+                    speed: 800,
+                    loop: true,
+                    grabCursor: true,
+                    effect: 'slide',
+                    breakpoints: {
+                        768: { slidesPerView: 1.6, spaceBetween: 40 },
+                        1024: { slidesPerView: 2.1, spaceBetween: 50 },
+                        1400: { slidesPerView: 2.5, spaceBetween: 60 },
+                    },
+                });
+
+                document.getElementById('featPrev')?.addEventListener('click', () => swiper.slidePrev());
+                document.getElementById('featNext')?.addEventListener('click', () => swiper.slideNext());
+            }
+
+            // ============ PORTFOLIO MODALS ============
+            function initPortfolioModals() {
+                const modal = document.getElementById('cinematicModal');
+                const modalContent = document.getElementById('modalContent');
+                const closeBtn = document.getElementById('closeModal');
+                const cards = document.querySelectorAll('.portfolio-card');
+
+                const modalData = {
+                    modal1: {
+                        category: 'Concert Film',
+                        title: 'MIDNIGHT MASS',
+                        desc: 'A 72-minute concert documentary capturing the raw, unfiltered energy of the underground music scene. Shot across 12 cities with a skeleton crew of three, this film redefined what live music documentation could be.',
+                        location: 'Los Angeles',
+                        year: '2025',
+                        equip: 'ARRI Alexa 35 • Zeiss Supreme Primes',
+                    },
+                    modal2: {
+                        category: 'Festival',
+                        title: 'SOLSTICE',
+                        desc: 'Three days of immersive festival documentation. From sunrise soundchecks to midnight crescendos, every frame pulses with the heartbeat of 50,000 souls moving as one.',
+                        location: 'Tokyo',
+                        year: '2024',
+                        equip: 'RED V-RAPTOR • Angénieux EZ Zooms',
+                    },
+                    modal3: {
+                        category: 'Fashion Film',
+                        title: 'HAUTE NOIR',
+                        desc: 'An avant-garde fashion documentary blurring the line between runway and cinema. Monochromatic palettes meet explosive color in a film that celebrates texture, form, and movement.',
+                        location: 'Paris',
+                        year: '2025',
+                        equip: 'Sony Venice 2 • Leitz Cine Primes',
+                    },
+                    modal4: {
+                        category: 'Behind The Scenes',
+                        title: 'THE SETUP',
+                        desc: 'A raw, unfiltered look behind the curtain of the world\'s largest touring productions. No narration. No interviews. Just the quiet chaos before the storm.',
+                        location: 'Berlin',
+                        year: '2024',
+                        equip: 'Canon C500 • Handheld Rig',
+                    },
+                    modal5: {
+                        category: 'Corporate',
+                        title: 'APEX SUMMIT',
+                        desc: 'Corporate storytelling elevated to cinematic art. This film captures the tension, ambition, and human connection at the heart of global industry leadership.',
+                        location: 'Dubai',
+                        year: '2025',
+                        equip: 'ARRI LF • Master Primes',
+                    },
+                };
+
+                cards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        const modalKey = card.dataset.modal;
+                        const data = modalData[modalKey];
+                        if (!data) return;
+
+                        document.getElementById('modalCategory').textContent = data.category;
+                        document.getElementById('modalTitle').textContent = data.title;
+                        document.getElementById('modalDesc').textContent = data.desc;
+                        document.getElementById('modalLocation').textContent = data.location;
+                        document.getElementById('modalYear').textContent = data.year;
+                        document.getElementById('modalEquip').textContent = data.equip;
+
+                        modal.classList.add('active');
+                        if (window.__lenis) window.__lenis.stop();
+                        document.body.style.overflow = 'hidden';
+                    });
+                });
+
+                function closeModal() {
+                    modal.classList.remove('active');
+                    if (window.__lenis) window.__lenis.start();
+                    document.body.style.overflow = '';
+                }
+
+                closeBtn?.addEventListener('click', closeModal);
+                modal?.addEventListener('click', (e) => {
+                    if (e.target === modal) closeModal();
+                });
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape' && modal.classList.contains('active')) closeModal();
+                });
+            }
+
+            // ============ HORIZONTAL SCROLL (RAW ARCHIVE) ============
+            function initHorizontalScroll() {
+                const wrap = document.getElementById('horizontalWrap');
+                const track = document.getElementById('horizontalTrack');
+                if (!wrap || !track) return;
+
+                const scrollDistance = track.scrollWidth - wrap.clientWidth;
+
+                if (scrollDistance <= 0) return;
+
+                gsap.to(track, {
+                    x: () => -scrollDistance,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: wrap,
+                        start: 'top top',
+                        end: () => `+=${scrollDistance}`,
+                        scrub: 1.2,
+                        pin: wrap,
+                        anticipatePin: 1,
+                        invalidateOnRefresh: true,
+                    },
+                });
+
+                // Also allow native wheel horizontal scroll within the pinned section
+                wrap.addEventListener('wheel', (e) => {
+                    if (wrap.style.position === 'fixed' || wrap.closest('.pin-spacer')) {
+                        e.preventDefault();
+                        const currentX = gsap.getProperty(track, 'x');
+                        const newX = currentX - e.deltaY * 2;
+                        const clampedX = Math.max(-scrollDistance, Math.min(0, newX));
+                        gsap.to(track, { x: clampedX, duration: 0.3, ease: 'power2.out', overwrite: true });
+                    }
+                }, { passive: false });
+            }
+
+            // ============ SCROLL ANIMATIONS ============
+            function initScrollAnimations() {
+                // Team cards
+                gsap.utils.toArray('.team-member').forEach((el, i) => {
+                    gsap.fromTo(el, { opacity: 0, y: 60 }, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.9,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 85%',
+                            toggleActions: 'play none none none',
+                        },
+                        delay: i * 0.12,
+                    });
+                });
+
+                // Portfolio cards
+                gsap.utils.toArray('.portfolio-card').forEach((el, i) => {
+                    gsap.fromTo(el, { opacity: 0, y: 40 }, {
+                        opacity: 1,
+                        y: 0,
+                        duration: 0.8,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 88%',
+                            toggleActions: 'play none none none',
+                        },
+                        delay: i * 0.08,
+                    });
+                });
+
+                // Section headings
+                gsap.utils.toArray('section h2').forEach((el) => {
+                    gsap.fromTo(el, { opacity: 0, y: 30, clipPath: 'polygon(0 0, 100% 0, 100% 0, 0 0)' }, {
+                        opacity: 1,
+                        y: 0,
+                        clipPath: 'polygon(0 0, 100% 0, 100% 100%, 0 100%)',
+                        duration: 1,
+                        ease: 'power3.out',
+                        scrollTrigger: {
+                            trigger: el,
+                            start: 'top 90%',
+                            toggleActions: 'play none none none',
+                        },
+                    });
+                });
+            }
+
+            // ============ MAGNETIC BUTTONS ============
+            function initMagneticButtons() {
+                const wraps = document.querySelectorAll('.magnetic-wrap');
+                wraps.forEach(wrap => {
+                    const btn = wrap.querySelector('.magnetic-btn');
+                    if (!btn) return;
+
+                    wrap.addEventListener('mousemove', (e) => {
+                        const rect = wrap.getBoundingClientRect();
+                        const x = e.clientX - rect.left - rect.width / 2;
+                        const y = e.clientY - rect.top - rect.height / 2;
+                        const strength = 0.3;
+                        gsap.to(btn, {
+                            x: x * strength,
+                            y: y * strength,
+                            duration: 0.4,
+                            ease: 'power2.out',
+                            overwrite: true,
+                        });
+                    });
+
+                    wrap.addEventListener('mouseleave', () => {
+                        gsap.to(btn, {
+                            x: 0,
+                            y: 0,
+                            duration: 0.6,
+                            ease: 'elastic.out(1, 0.5)',
+                            overwrite: true,
+                        });
+                    });
+                });
+            }
+
+            // ============ CONTACT FORM ============
+            function initContactForm() {
+                const form = document.getElementById('contactForm');
+                if (!form) return;
+                form.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const btn = form.querySelector('button');
+                    const originalText = btn.textContent;
+                    btn.textContent = 'Message Sent ✓';
+                    btn.style.borderColor = 'rgba(0,212,255,0.6)';
+                    btn.style.color = '#00d4ff';
+                    setTimeout(() => {
+                        btn.textContent = originalText;
+                        btn.style.borderColor = 'rgba(245,245,245,0.2)';
+                        btn.style.color = '#f5f5f5';
+                        form.reset();
+                    }, 2500);
+                });
+            }
+
+            // ============ GLOBAL GSAP CONFIG ============
+            gsap.config({
+                nullTargetWarn: false,
+            });
+
+            // Refresh ScrollTrigger on resize
+            let resizeTimeout;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimeout);
+                resizeTimeout = setTimeout(() => {
+                    ScrollTrigger.refresh();
+                }, 300);
+            });
+
+            console.log('%c NOIR FRAMES %c Cinematic Experience Loaded ',
+                'background:#050505;color:#ff2b2b;font-family:Bebas Neue;font-size:24px;padding:10px 16px;letter-spacing:4px;',
+                'background:#0f0f0f;color:#f5f5f5;font-family:Inter;font-size:11px;padding:10px 16px;letter-spacing:2px;');
+        })();
+    </script>
+</body>
+</html>

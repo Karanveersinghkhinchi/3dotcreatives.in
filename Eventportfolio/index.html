@@ -1,0 +1,2120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>EVNTR.LIVE — Event Production & Media</title>
+  <meta name="description" content="EVNTR.LIVE is a fast-growing event production and media team delivering professional execution for brands, businesses, and government organisations. Powered by 3DOTCREATIVES."/>
+  <meta name="keywords" content="evntr live, event production, media production, automotive events, corporate events, brand activations, cinematic event films, government events"/>
+  <meta property="og:title" content="EVNTR.LIVE — Event Production & Media"/>
+  <meta property="og:description" content="Small team. Serious execution. Professional delivery."/>
+  <meta property="og:type" content="website"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Inter:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* ─────────────────────────────────────────
+       TOKENS
+    ───────────────────────────────────────── */
+    :root {
+      --bg:       #060606;
+      --surface:  #0C0C0C;
+      --surface2: #121212;
+      --text:     #F0F0F0;
+      --muted:    #888;
+      --faint:    #333;
+      --border:   rgba(255,255,255,0.07);
+      --accent:   #D8FF3E;
+      --easing:   cubic-bezier(0.22,1,0.36,1);
+    }
+
+    /* ─────────────────────────────────────────
+       RESET
+    ───────────────────────────────────────── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      overflow-x: hidden;
+      cursor: none;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { border: none; background: none; font-family: inherit; cursor: none; }
+    img { display: block; max-width: 100%; }
+    video { display: block; }
+
+    /* ─────────────────────────────────────────
+       CUSTOM CURSOR
+    ───────────────────────────────────────── */
+    #cur-dot {
+      position: fixed; width: 8px; height: 8px;
+      background: var(--accent); border-radius: 50%;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: width .25s, height .25s;
+    }
+    #cur-ring {
+      position: fixed; width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,.3); border-radius: 50%;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: width .4s var(--easing), height .4s var(--easing), border-color .3s;
+    }
+    body.hov #cur-dot { width: 5px; height: 5px; }
+    body.hov #cur-ring { width: 52px; height: 52px; border-color: var(--accent); }
+
+    /* ─────────────────────────────────────────
+       PAGE LOADER
+    ───────────────────────────────────────── */
+    #loader {
+      position: fixed; inset: 0; background: var(--bg);
+      z-index: 8000; display: flex; flex-direction: column;
+      align-items: center; justify-content: center; gap: 20px;
+      transition: opacity .7s, visibility .7s;
+    }
+    #loader.out { opacity: 0; visibility: hidden; pointer-events: none; }
+    .ld-word {
+      font-family: 'Anton', sans-serif; font-size: 52px;
+      letter-spacing: .12em; color: var(--text);
+    }
+    .ld-bar-wrap {
+      width: 180px; height: 1px; background: var(--faint); overflow: hidden;
+    }
+    .ld-bar { height: 100%; background: var(--accent); width: 0%; }
+    .ld-pct {
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: .2em; color: var(--muted);
+    }
+
+    /* ─────────────────────────────────────────
+       NAV
+    ───────────────────────────────────────── */
+    #nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 700;
+      padding: 0 40px; height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      transition: background .4s, border-color .4s;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.on {
+      background: rgba(6,6,6,.96);
+      backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 9px; cursor: none;
+      font-family: 'Anton', sans-serif; font-size: 17px;
+      letter-spacing: .08em; color: var(--text);
+    }
+    .nav-dots { display: flex; gap: 4px; }
+    .nav-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text); }
+    .nav-dot:last-child { background: var(--accent); }
+    .nav-links { display: flex; gap: 36px; list-style: none; }
+    .nav-links a {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+      cursor: none; transition: color .25s; position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -3px; left: 0;
+      width: 0; height: 1px; background: var(--accent);
+      transition: width .3s var(--easing);
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
+      letter-spacing: .15em; text-transform: uppercase;
+      background: var(--accent); color: var(--bg);
+      padding: 10px 22px; min-height: 44px;
+      display: inline-flex; align-items: center;
+      cursor: none; transition: background .2s, transform .2s var(--easing);
+    }
+    .nav-cta:hover { background: #c8f030; transform: scale(1.02); }
+    .nav-cta:active { transform: scale(.98); }
+    .nav-cta:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* hamburger */
+    .nav-hbg {
+      display: none; flex-direction: column; gap: 5px;
+      cursor: none; padding: 10px; min-width: 48px; min-height: 48px;
+      justify-content: center; align-items: flex-end;
+    }
+    .nav-hbg span {
+      display: block; width: 22px; height: 1px; background: var(--text);
+      transition: transform .3s, opacity .3s;
+    }
+    /* mobile nav overlay */
+    #mob-nav {
+      position: fixed; inset: 0; background: var(--bg); z-index: 650;
+      display: flex; flex-direction: column; justify-content: center; padding: 40px;
+      transform: translateX(100%); transition: transform .55s var(--easing);
+    }
+    #mob-nav.open { transform: translateX(0); }
+    .mob-links { list-style: none; display: flex; flex-direction: column; gap: 28px; }
+    .mob-links a {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(38px, 10vw, 68px);
+      letter-spacing: .04em; color: var(--text);
+      cursor: none; transition: color .25s; display: block;
+    }
+    .mob-links a:hover { color: var(--accent); }
+
+    /* ─────────────────────────────────────────
+       SECTION 01 — HERO (video-first)
+    ───────────────────────────────────────── */
+    #hero {
+      position: relative; width: 100%; height: 100svh;
+      min-height: 580px; overflow: hidden;
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    #hero-vid {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(.45) contrast(1.08) saturate(.8);
+    }
+    .hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg,
+        rgba(6,6,6,.2) 0%,
+        rgba(6,6,6,0) 35%,
+        rgba(6,6,6,.85) 100%
+      );
+    }
+    .hero-body {
+      position: relative; z-index: 2;
+      padding: 0 48px 72px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      align-items: end; gap: 40px;
+    }
+    .hero-chip {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 20px;
+    }
+    .hero-chip::before {
+      content: ''; display: block; width: 28px; height: 1px; background: var(--accent);
+    }
+    .hero-h1 {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(52px, 8.5vw, 148px);
+      line-height: .92; letter-spacing: -.01em;
+      text-transform: uppercase; color: var(--text);
+    }
+    .hero-h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      margin-top: 24px; font-size: 15px; color: var(--muted);
+      max-width: 420px; line-height: 1.7;
+    }
+    .hero-actions { margin-top: 36px; display: flex; gap: 12px; flex-wrap: wrap; }
+    /* primary btn */
+    .btn-p {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: .14em; text-transform: uppercase;
+      background: var(--accent); color: var(--bg);
+      padding: 15px 28px; min-height: 50px; cursor: none;
+      transition: background .2s, transform .2s var(--easing);
+    }
+    .btn-p:hover { background: #c8f030; transform: scale(1.02); }
+    .btn-p:active { transform: scale(.98); }
+    .btn-p:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    /* secondary btn */
+    .btn-s {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: .14em; text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,.22); color: var(--text);
+      padding: 15px 28px; min-height: 50px; cursor: none;
+      transition: border-color .25s, transform .2s var(--easing);
+    }
+    .btn-s:hover { border-color: var(--text); transform: scale(1.02); }
+    .btn-s:active { transform: scale(.98); }
+    .btn-s:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    /* hero right panel */
+    .hero-right {
+      display: flex; flex-direction: column;
+      align-items: flex-end; gap: 40px;
+    }
+    .hero-stats { display: flex; flex-direction: column; gap: 20px; align-items: flex-end; }
+    .hero-stat-n {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(36px, 3.5vw, 60px);
+      line-height: 1; color: var(--text);
+      text-align: right;
+    }
+    .hero-stat-l {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--muted);
+      margin-top: 3px; text-align: right;
+    }
+    .hero-scroll {
+      writing-mode: vertical-rl; font-family: 'IBM Plex Mono', monospace;
+      font-size: 9px; letter-spacing: .3em; text-transform: uppercase;
+      color: var(--muted); display: flex; align-items: center; gap: 12px;
+    }
+    .hero-scroll::before {
+      content: ''; display: block; width: 1px; height: 40px;
+      background: var(--muted); animation: scrollblink 2s ease-in-out infinite;
+    }
+    @keyframes scrollblink {
+      0%,100% { opacity:.3; } 50% { opacity:1; }
+    }
+    /* hero video controls */
+    .hvc {
+      position: absolute; bottom: 72px; right: 48px; z-index: 3;
+      display: flex; gap: 6px;
+    }
+    .hvc-btn {
+      width: 40px; height: 40px; min-height: 40px;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(6,6,6,.55);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text); cursor: none;
+      transition: border-color .25s, background .25s;
+    }
+    .hvc-btn:hover { border-color: var(--accent); }
+    .hvc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    /* ─────────────────────────────────────────
+       IDENTITY STRIP — honest positioning
+    ───────────────────────────────────────── */
+    #identity {
+      padding: 80px 48px;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr 1px 1fr;
+      gap: 0;
+    }
+    .id-left { padding-right: 64px; }
+    .id-divider { background: var(--border); }
+    .id-right { padding-left: 64px; display: flex; flex-direction: column; justify-content: center; gap: 24px; }
+    .id-headline {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(36px, 4.5vw, 72px);
+      line-height: 1; text-transform: uppercase; color: var(--text);
+    }
+    .id-headline em { font-style: normal; color: var(--accent); }
+    .id-body { font-size: 15px; line-height: 1.8; color: var(--muted); margin-top: 20px; }
+    .id-pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .18em; text-transform: uppercase;
+      border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 16px; width: fit-content;
+    }
+    .id-pill::before {
+      content: ''; width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .id-pills { display: flex; flex-direction: column; gap: 8px; }
+
+    /* ─────────────────────────────────────────
+       MARQUEE
+    ───────────────────────────────────────── */
+    #mq {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden; padding: 20px 0;
+    }
+    .mq-track {
+      display: flex; width: max-content;
+      animation: mq-run 30s linear infinite;
+    }
+    .mq-track:hover { animation-play-state: paused; }
+    .mq-item { display: flex; align-items: center; }
+    .mq-t {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(24px, 3.5vw, 46px);
+      letter-spacing: .1em; color: var(--text); padding: 0 36px;
+    }
+    .mq-sep { color: var(--accent); font-size: 7px; padding: 0 4px; }
+    @keyframes mq-run {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION — FEATURED WORK
+    ───────────────────────────────────────── */
+    #work { padding: 100px 48px; }
+    .sec-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .26em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .sec-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(44px, 5.5vw, 88px);
+      letter-spacing: .03em; line-height: 1; color: var(--text);
+    }
+    .sec-header {
+      display: flex; justify-content: space-between;
+      align-items: flex-end; margin-bottom: 64px;
+    }
+    .sec-aside {
+      font-size: 13px; color: var(--muted); max-width: 260px;
+      line-height: 1.7; text-align: right;
+    }
+
+    /* Work grid — editorial asymmetric */
+    .work-grid { display: flex; flex-direction: column; gap: 2px; }
+
+    /* Project row — alternating layout */
+    .proj-row {
+      display: grid; gap: 2px;
+      position: relative;
+    }
+    .proj-row--main { grid-template-columns: 1.6fr 1fr; }
+    .proj-row--flip { grid-template-columns: 1fr 1.6fr; }
+    .proj-row--solo { grid-template-columns: 1fr; }
+
+    /* Video card */
+    .proj-card {
+      position: relative; overflow: hidden; cursor: none;
+      background: var(--surface);
+    }
+    .proj-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .proj-card--tall { aspect-ratio: 3/4; }
+    .proj-card--wide { aspect-ratio: 16/9; }
+    .proj-card--cinema { aspect-ratio: 21/9; }
+    .proj-card--square { aspect-ratio: 1; }
+
+    .proj-vid {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(.75) contrast(1.06) saturate(.85);
+      transition: filter .6s var(--easing), transform .8s var(--easing);
+    }
+    .proj-card:hover .proj-vid {
+      filter: brightness(.88) contrast(1.08) saturate(.9);
+      transform: scale(1.03);
+    }
+
+    .proj-img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(.75) contrast(1.08) saturate(.82);
+      transition: filter .6s var(--easing), transform .8s var(--easing);
+    }
+    .proj-card:hover .proj-img { transform: scale(1.03); filter: brightness(.88); }
+
+    .proj-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(6,6,6,.95) 0%, rgba(6,6,6,.1) 55%, transparent 100%);
+    }
+    .proj-content {
+      position: absolute; bottom: 0; left: 0; right: 0; padding: 28px 32px;
+    }
+    .proj-meta {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .proj-meta-tag { color: var(--accent); }
+    .proj-name {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(20px, 2.8vw, 44px);
+      line-height: .96; text-transform: uppercase; color: var(--text);
+    }
+    .proj-cta {
+      position: absolute; top: 24px; right: 24px;
+      width: 44px; height: 44px;
+      border: 1px solid rgba(255,255,255,.18);
+      display: flex; align-items: center; justify-content: center;
+      transition: background .3s, border-color .3s, transform .3s var(--easing);
+    }
+    .proj-card:hover .proj-cta {
+      background: var(--accent); border-color: var(--accent); transform: rotate(45deg);
+    }
+    .proj-card:hover .proj-cta svg { stroke: var(--bg); }
+    .proj-cta svg { transition: stroke .3s; }
+
+    /* Play overlay for video cards */
+    .play-indicator {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%,-50%) scale(1);
+      width: 56px; height: 56px;
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity .3s, transform .4s var(--easing);
+      pointer-events: none;
+    }
+    .proj-card:hover .play-indicator {
+      opacity: 0; transform: translate(-50%,-50%) scale(1.3);
+    }
+    .play-indicator svg { margin-left: 3px; }
+
+    /* ─────────────────────────────────────────
+       PROJECT DETAIL MODAL
+    ───────────────────────────────────────── */
+    #proj-modal {
+      position: fixed; inset: 0; z-index: 900;
+      background: var(--bg); overflow-y: auto;
+      transform: translateY(100%);
+      transition: transform .7s var(--easing);
+    }
+    #proj-modal.open { transform: translateY(0); }
+    .pm-close {
+      position: fixed; top: 20px; right: 40px; z-index: 910;
+      display: flex; align-items: center; gap: 10px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+      cursor: none; padding: 10px; min-height: 48px; transition: color .25s;
+    }
+    .pm-close:hover { color: var(--text); }
+    .pm-close:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+    .pm-x { width: 18px; height: 18px; position: relative; }
+    .pm-x::before, .pm-x::after {
+      content: ''; position: absolute; top: 50%; left: 0;
+      width: 100%; height: 1px; background: currentColor;
+    }
+    .pm-x::before { transform: rotate(45deg); }
+    .pm-x::after { transform: rotate(-45deg); }
+
+    .pm-hero {
+      width: 100%; aspect-ratio: 16/9; position: relative; overflow: hidden;
+    }
+    .pm-hero video, .pm-hero img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(.65) contrast(1.08) saturate(.85);
+    }
+    .pm-hero-grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, var(--bg) 0%, transparent 60%);
+    }
+    .pm-hero-txt {
+      position: absolute; bottom: 60px; left: 72px; right: 72px;
+    }
+    .pm-type {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .22em; text-transform: uppercase; color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .pm-title {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(48px, 7vw, 120px);
+      line-height: .92; text-transform: uppercase;
+    }
+    .pm-body { padding: 64px 72px; }
+    .pm-desc {
+      font-size: 16px; line-height: 1.8; color: var(--muted);
+      max-width: 640px; margin-bottom: 48px;
+    }
+    .pm-deliverables {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 64px;
+    }
+    .pm-tag {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .18em; text-transform: uppercase;
+      border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 14px;
+    }
+    /* mini gallery inside modal */
+    .pm-gallery {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 2px;
+      margin-bottom: 64px;
+    }
+    .pm-gallery video, .pm-gallery img {
+      width: 100%; aspect-ratio: 16/9;
+      object-fit: cover; object-position: center;
+      filter: brightness(.85) contrast(1.06) saturate(.85);
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION — BTS / EXECUTION
+    ───────────────────────────────────────── */
+    #execution {
+      padding: 100px 48px;
+      border-top: 1px solid var(--border);
+    }
+    .exec-layout {
+      display: grid; grid-template-columns: 1fr 1.5fr;
+      gap: 80px; align-items: start; margin-top: 64px;
+    }
+    .exec-left { position: sticky; top: 100px; }
+    .exec-statement {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(36px, 4vw, 64px);
+      line-height: 1; text-transform: uppercase;
+      color: var(--text); margin-top: 16px; margin-bottom: 24px;
+    }
+    .exec-body { font-size: 15px; line-height: 1.8; color: var(--muted); margin-bottom: 36px; }
+    .exec-list { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .exec-list li {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10.5px;
+      letter-spacing: .15em; text-transform: uppercase; color: var(--muted);
+      display: flex; align-items: center; gap: 14px;
+    }
+    .exec-list li::before {
+      content: ''; width: 4px; height: 4px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+    }
+    .exec-right { display: flex; flex-direction: column; gap: 2px; }
+    .exec-vid-wrap {
+      position: relative; width: 100%; overflow: hidden; background: var(--surface);
+    }
+    .exec-vid-wrap--big { aspect-ratio: 16/9; }
+    .exec-vid-wrap--sm { aspect-ratio: 16/9; }
+    .exec-vid {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(.8) contrast(1.06) saturate(.8);
+    }
+    .exec-vid-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .exec-vid-label {
+      position: absolute; bottom: 14px; left: 16px;
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+      background: rgba(6,6,6,.75); padding: 3px 9px;
+    }
+    .exec-img {
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      filter: brightness(.8) contrast(1.06) saturate(.8);
+    }
+
+    /* ─────────────────────────────────────────
+       SECTION — CAPABILITIES
+    ───────────────────────────────────────── */
+    #capabilities {
+      padding: 100px 48px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .cap-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px; margin-top: 64px;
+    }
+    .cap-card {
+      padding: 40px 30px; background: var(--bg);
+      border-top: 1px solid var(--border);
+      transition: border-top-color .3s, background .3s;
+      cursor: none;
+    }
+    .cap-card:hover { border-top-color: var(--accent); background: var(--surface2); }
+    .cap-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cap-icon { width: 36px; height: 36px; margin-bottom: 24px; opacity: .5; transition: opacity .3s; }
+    .cap-card:hover .cap-icon { opacity: 1; }
+    .cap-t {
+      font-family: 'Bebas Neue', sans-serif; font-size: 24px;
+      letter-spacing: .06em; color: var(--text); margin-bottom: 10px;
+    }
+    .cap-d { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* ─────────────────────────────────────────
+       SECTION — PROCESS
+    ───────────────────────────────────────── */
+    #process {
+      padding: 100px 48px;
+      border-top: 1px solid var(--border);
+    }
+    .process-steps {
+      margin-top: 64px;
+      display: flex; flex-direction: column; gap: 0;
+    }
+    .ps-item {
+      display: grid; grid-template-columns: 80px 1px 1fr;
+      gap: 32px; align-items: start; padding: 40px 0;
+      border-bottom: 1px solid var(--border);
+      opacity: .35; transition: opacity .5s;
+      cursor: none;
+    }
+    .ps-item.vis, .ps-item:hover { opacity: 1; }
+    .ps-num {
+      font-family: 'Anton', sans-serif; font-size: 48px;
+      color: var(--muted); line-height: 1;
+      transition: color .4s;
+    }
+    .ps-item.vis .ps-num, .ps-item:hover .ps-num { color: var(--accent); }
+    .ps-line { width: 1px; background: var(--border); align-self: stretch; }
+    .ps-content { padding-top: 6px; }
+    .ps-label {
+      font-family: 'Bebas Neue', sans-serif; font-size: 32px;
+      letter-spacing: .06em; color: var(--text); margin-bottom: 10px;
+    }
+    .ps-desc { font-size: 14px; color: var(--muted); line-height: 1.7; max-width: 560px; }
+
+    /* ─────────────────────────────────────────
+       SECTION — ABOUT / PHILOSOPHY
+    ───────────────────────────────────────── */
+    #about {
+      padding: 100px 48px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .about-layout {
+      display: grid; grid-template-columns: 1fr 1px 1fr;
+      gap: 0; align-items: start; margin-top: 64px;
+    }
+    .about-left { padding-right: 60px; }
+    .about-divider { background: var(--border); }
+    .about-right { padding-left: 60px; display: flex; flex-direction: column; gap: 40px; }
+    .about-big {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(56px, 8vw, 128px);
+      line-height: .92; text-transform: uppercase;
+      color: rgba(255,255,255,.05);
+      position: absolute; top: -20px; left: 0;
+      pointer-events: none;
+    }
+    .about-left-inner { position: relative; }
+    .about-statement {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(28px, 3.5vw, 52px);
+      line-height: 1.05; text-transform: uppercase;
+      color: var(--text); position: relative;
+    }
+    .about-statement em { font-style: normal; color: var(--accent); }
+    .about-body { font-size: 15px; line-height: 1.8; color: var(--muted); margin-top: 24px; }
+    .about-val {
+      border-top: 1px solid var(--border); padding: 24px 0;
+    }
+    .about-val-t {
+      font-family: 'Bebas Neue', sans-serif; font-size: 22px;
+      letter-spacing: .06em; color: var(--text); margin-bottom: 8px;
+    }
+    .about-val-d { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    /* ─────────────────────────────────────────
+       SECTION — CONTACT
+    ───────────────────────────────────────── */
+    #contact {
+      padding: 120px 48px;
+      border-top: 1px solid var(--border);
+    }
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 80px; align-items: start;
+    }
+    .contact-h {
+      font-family: 'Anton', sans-serif;
+      font-size: clamp(48px, 6.5vw, 108px);
+      line-height: .92; text-transform: uppercase;
+    }
+    .contact-sub {
+      font-size: 15px; line-height: 1.8; color: var(--muted);
+      margin-top: 28px; max-width: 380px;
+    }
+    .contact-info {
+      margin-top: 48px; display: flex; flex-direction: column; gap: 20px;
+    }
+    .ci-row {
+      display: flex; flex-direction: column; gap: 4px;
+    }
+    .ci-label {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+      letter-spacing: .25em; text-transform: uppercase; color: var(--muted);
+    }
+    .ci-val {
+      font-size: 15px; color: var(--text);
+    }
+    /* form */
+    .cform { display: flex; flex-direction: column; gap: 2px; }
+    .cform-in, .cform-ta, .cform-sel {
+      width: 100%; background: var(--surface);
+      border: none; border-top: 1px solid var(--border);
+      color: var(--text); font-family: 'Inter', sans-serif; font-size: 14px;
+      padding: 18px 20px; outline: none;
+      transition: border-top-color .25s, background .25s;
+      min-height: 50px; cursor: none; appearance: none;
+    }
+    .cform-in::placeholder, .cform-ta::placeholder {
+      color: var(--muted); font-size: 11px;
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: .12em; text-transform: uppercase;
+    }
+    .cform-in:focus, .cform-ta:focus, .cform-sel:focus {
+      border-top-color: var(--accent); background: var(--surface2); outline: none;
+    }
+    .cform-ta { resize: none; min-height: 130px; }
+    .cform-sel { color: var(--muted); }
+    .cform-sel option { background: var(--bg); color: var(--text); }
+    .cform-submit {
+      background: var(--accent); color: var(--bg);
+      font-family: 'IBM Plex Mono', monospace; font-size: 11px;
+      letter-spacing: .2em; text-transform: uppercase;
+      padding: 18px; min-height: 56px; cursor: none;
+      transition: background .25s, transform .2s var(--easing);
+    }
+    .cform-submit:hover { background: #c8f030; transform: scale(1.01); }
+    .cform-submit:active { transform: scale(.99); }
+    .cform-submit:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .cform-err {
+      display: none; padding: 12px 20px; background: rgba(255,70,70,.08);
+      border-top: 1px solid rgba(255,70,70,.25);
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .1em; color: #ff7070;
+    }
+    .cform-success {
+      display: none; flex-direction: column; align-items: center;
+      gap: 14px; text-align: center; padding: 48px 32px;
+      background: var(--surface);
+    }
+    .cform-success.show { display: flex; }
+    .cform-success-icon {
+      width: 44px; height: 44px; border: 1px solid var(--accent);
+      border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    }
+    .cform-success-t {
+      font-family: 'Bebas Neue', sans-serif; font-size: 28px; color: var(--text);
+    }
+    .cform-success-d { font-size: 13px; color: var(--muted); }
+
+    /* ─────────────────────────────────────────
+       FOOTER
+    ───────────────────────────────────────── */
+    #footer {
+      padding: 64px 48px 40px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .foot-top {
+      display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 48px;
+      padding-bottom: 48px; border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .foot-brand-name {
+      font-family: 'Anton', sans-serif; font-size: 28px;
+      letter-spacing: .06em; color: var(--text); margin-bottom: 12px;
+    }
+    .foot-brand-d { font-size: 13px; color: var(--muted); line-height: 1.7; }
+    .foot-col-t {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9px;
+      letter-spacing: .26em; text-transform: uppercase; color: var(--muted);
+      margin-bottom: 18px;
+    }
+    .foot-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .foot-links a {
+      font-size: 13px; color: var(--text); cursor: none;
+      transition: color .25s;
+    }
+    .foot-links a:hover { color: var(--accent); }
+    .foot-links a:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+    .foot-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .foot-copy {
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .1em; color: var(--muted);
+    }
+    .foot-social { display: flex; gap: 20px; }
+    .foot-social a {
+      font-family: 'IBM Plex Mono', monospace; font-size: 9.5px;
+      letter-spacing: .16em; text-transform: uppercase; color: var(--muted);
+      cursor: none; transition: color .25s;
+      min-height: 48px; display: inline-flex; align-items: center;
+    }
+    .foot-social a:hover { color: var(--text); }
+
+    /* ─────────────────────────────────────────
+       VIDEO MODAL — showreel / project film
+    ───────────────────────────────────────── */
+    #vid-modal {
+      position: fixed; inset: 0; z-index: 1100;
+      background: rgba(6,6,6,.96); opacity: 0; visibility: hidden;
+      transition: opacity .4s, visibility .4s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    #vid-modal.open { opacity: 1; visibility: visible; }
+    .vm-inner {
+      width: 92vw; max-width: 1160px; aspect-ratio: 16/9;
+      background: #000; position: relative; overflow: hidden;
+    }
+    #vm-video { width: 100%; height: 100%; object-fit: cover; }
+    .vm-close {
+      position: absolute; top: -46px; right: 0;
+      font-family: 'IBM Plex Mono', monospace; font-size: 10px;
+      letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+      cursor: none; padding: 8px; min-height: 48px;
+      display: flex; align-items: center; gap: 8px; transition: color .25s;
+    }
+    .vm-close:hover { color: var(--text); }
+    .vm-close:focus-visible { outline: 2px solid var(--text); }
+    .vm-x { width: 16px; height: 16px; position: relative; }
+    .vm-x::before, .vm-x::after {
+      content: ''; position: absolute; top: 50%; left: 0;
+      width: 100%; height: 1px; background: currentColor;
+    }
+    .vm-x::before { transform: rotate(45deg); }
+    .vm-x::after { transform: rotate(-45deg); }
+    /* video controls bar */
+    .vm-controls {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 14px 18px;
+      background: linear-gradient(to top, rgba(0,0,0,.8), transparent);
+      display: flex; align-items: center; gap: 14px;
+      opacity: 0; transition: opacity .3s;
+    }
+    .vm-inner:hover .vm-controls { opacity: 1; }
+    .vc-btn {
+      background: none; border: none; color: var(--text);
+      cursor: none; padding: 6px; min-width: 32px; min-height: 32px;
+      display: flex; align-items: center; justify-content: center;
+      transition: color .2s;
+    }
+    .vc-btn:hover { color: var(--accent); }
+    .vc-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .vc-prog {
+      flex: 1; height: 2px; background: rgba(255,255,255,.2);
+      cursor: none; position: relative;
+    }
+    .vc-fill { height: 100%; background: var(--accent); width: 0%; pointer-events: none; }
+
+    /* ─────────────────────────────────────────
+       UTILITY
+    ───────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap;
+    }
+
+    /* ─────────────────────────────────────────
+       RESPONSIVE
+    ───────────────────────────────────────── */
+    @media (max-width: 1100px) {
+      .cap-grid { grid-template-columns: repeat(2, 1fr); }
+      .about-layout { grid-template-columns: 1fr; }
+      .about-divider { display: none; }
+      .about-right { padding-left: 0; padding-top: 40px; }
+      .about-left { padding-right: 0; }
+    }
+    @media (max-width: 960px) {
+      #nav { padding: 0 20px; }
+      .nav-links, .nav-cta { display: none; }
+      .nav-hbg { display: flex; }
+
+      #hero .hero-body { grid-template-columns: 1fr; padding: 0 24px 56px; }
+      .hero-right { display: none; }
+      .hvc { right: 24px; bottom: 56px; }
+
+      #identity { grid-template-columns: 1fr; padding: 60px 24px; }
+      .id-divider { display: none; }
+      .id-right { padding-left: 0; padding-top: 40px; }
+      .id-left { padding-right: 0; }
+
+      #work, #execution, #capabilities, #process, #about, #contact { padding: 72px 24px; }
+      .sec-header { flex-direction: column; align-items: flex-start; gap: 12px; }
+      .sec-aside { text-align: left; }
+
+      .proj-row--main, .proj-row--flip { grid-template-columns: 1fr; }
+      .proj-card--tall { aspect-ratio: 4/3; }
+      .proj-card--cinema { aspect-ratio: 4/3; }
+
+      .exec-layout { grid-template-columns: 1fr; gap: 48px; }
+      .exec-left { position: static; }
+
+      .contact-layout { grid-template-columns: 1fr; gap: 48px; }
+
+      #footer { padding: 48px 24px 32px; }
+      .foot-top { grid-template-columns: 1fr; }
+      .foot-bottom { flex-direction: column; gap: 14px; text-align: center; }
+
+      .pm-body { padding: 40px 24px; }
+      .pm-hero-txt { left: 24px; right: 24px; bottom: 36px; }
+      .pm-gallery { grid-template-columns: 1fr; }
+
+      .process-steps { gap: 0; }
+      .ps-item { grid-template-columns: 60px 1px 1fr; gap: 20px; }
+      .ps-num { font-size: 36px; }
+    }
+    @media (max-width: 640px) {
+      .hero-h1 { font-size: clamp(44px, 12vw, 80px); }
+      .cap-grid { grid-template-columns: 1fr; }
+      .hero-actions { flex-direction: column; }
+      .btn-p, .btn-s { width: 100%; justify-content: center; }
+      .exec-vid-row { grid-template-columns: 1fr; }
+      .foot-social { flex-wrap: wrap; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur-dot" aria-hidden="true"></div>
+<div id="cur-ring" aria-hidden="true"></div>
+
+<!-- LOADER -->
+<div id="loader" role="status" aria-label="Loading EVNTR.LIVE">
+  <div class="ld-word">EVNTR</div>
+  <div class="ld-bar-wrap"><div class="ld-bar" id="ld-bar"></div></div>
+  <div class="ld-pct" id="ld-pct">0%</div>
+</div>
+
+<!-- NAV -->
+<nav id="nav" aria-label="Main navigation">
+  <a href="#hero" class="nav-logo" aria-label="EVNTR.LIVE home">
+    <div class="nav-dots" aria-hidden="true">
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+      <div class="nav-dot"></div>
+    </div>
+    EVNTR.LIVE
+  </a>
+  <ul class="nav-links" role="list">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#execution">Execution</a></li>
+    <li><a href="#capabilities">Capabilities</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta" aria-label="Start a project">Let's Talk</a>
+  <button class="nav-hbg" id="hbg" aria-label="Open menu" aria-expanded="false" aria-controls="mob-nav">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- MOBILE NAV -->
+<div id="mob-nav" role="dialog" aria-label="Mobile navigation" aria-hidden="true">
+  <ul class="mob-links" role="list">
+    <li><a href="#work" class="mlink">Work</a></li>
+    <li><a href="#execution" class="mlink">Execution</a></li>
+    <li><a href="#capabilities" class="mlink">Capabilities</a></li>
+    <li><a href="#process" class="mlink">Process</a></li>
+    <li><a href="#about" class="mlink">About</a></li>
+    <li><a href="#contact" class="mlink">Contact</a></li>
+  </ul>
+</div>
+
+<!-- ══════════════════════════════════════
+     HERO — real event footage
+═══════════════════════════════════════ -->
+<section id="hero" aria-label="EVNTR.LIVE — Event Production & Media">
+
+  <video id="hero-vid" autoplay muted loop playsinline preload="auto" aria-hidden="true">
+    <source src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/Backgorundvideo_j429d0.mp4" type="video/mp4"/>
+  </video>
+  <div class="hero-grad" aria-hidden="true"></div>
+
+  <!-- Mute / Pause controls -->
+  <div class="hvc" aria-label="Video controls">
+    <button class="hvc-btn" id="hmute" aria-label="Toggle mute" aria-pressed="true">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+        <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+      </svg>
+    </button>
+    <button class="hvc-btn" id="hpause" aria-label="Pause video" aria-pressed="false">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+        <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-chip">Event Production & Media</div>
+      <h1 class="hero-h1" id="hero-h1">
+        WE SHOW UP.<br/>
+        <em>WE DELIVER.</em><br/>
+        EVERY TIME.
+      </h1>
+      <p class="hero-sub">
+        EVNTR.LIVE is a focused team of event producers, cinematographers, and creatives building professional experiences for brands, communities, and government organisations.
+      </p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-p" id="h-see-work">
+          See Our Work
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <line x1="0" y1="8" x2="13" y2="8"/><polyline points="7 2 13 8 7 14"/>
+          </svg>
+        </a>
+        <button class="btn-s" id="h-reel" aria-label="Watch our showreel">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <polygon points="4 2 13 8 4 14 4 2"/>
+          </svg>
+          Watch Reel
+        </button>
+      </div>
+    </div>
+
+    <div class="hero-right" aria-hidden="true">
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-n">3+</div>
+          <div class="hero-stat-l">Years Active</div>
+        </div>
+        <div>
+          <div class="hero-stat-n">Kota</div>
+          <div class="hero-stat-l">Automotive Events</div>
+        </div>
+        <div>
+          <div class="hero-stat-n">Boost</div>
+          <div class="hero-stat-l">Culture Series</div>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">SCROLL</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     HONEST IDENTITY STRIP
+═══════════════════════════════════════ -->
+<section id="identity" aria-label="Who we are">
+  <div class="id-left reveal">
+    <div class="sec-label">Who We Are</div>
+    <h2 class="id-headline">
+      SMALL<br/>
+      TEAM.<br/>
+      <em>SERIOUS</em><br/>
+      EXECUTION.
+    </h2>
+    <p class="id-body">
+      EVNTR.LIVE is a fast-growing event production and media team. We don't have a hundred clients — we have real projects, real footage, and a clear track record of professional delivery. Every event we take on gets our full focus.
+    </p>
+  </div>
+  <div class="id-divider" aria-hidden="true"></div>
+  <div class="id-right reveal">
+    <div class="id-pills">
+      <div class="id-pill">Automotive Events</div>
+      <div class="id-pill">Government Events</div>
+      <div class="id-pill">Brand Activations</div>
+      <div class="id-pill">Cinematic Event Films</div>
+      <div class="id-pill">Corporate Productions</div>
+      <div class="id-pill">Hospitality Events</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     MARQUEE
+═══════════════════════════════════════ -->
+<div id="mq" aria-hidden="true">
+  <div class="mq-track">
+    <div class="mq-item"><span class="mq-t">AUTOMOTIVE EVENTS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">BRAND ACTIVATIONS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">GOVERNMENT EVENTS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">CINEMATIC FILMS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">CORPORATE EVENTS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">CONTENT PRODUCTION</span><span class="mq-sep">●</span></div>
+    <!-- dupe for seamless loop -->
+    <div class="mq-item"><span class="mq-t">AUTOMOTIVE EVENTS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">BRAND ACTIVATIONS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">GOVERNMENT EVENTS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">CINEMATIC FILMS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">CORPORATE EVENTS</span><span class="mq-sep">●</span></div>
+    <div class="mq-item"><span class="mq-t">CONTENT PRODUCTION</span><span class="mq-sep">●</span></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     FEATURED WORK — REAL PROJECTS ONLY
+═══════════════════════════════════════ -->
+<section id="work" aria-labelledby="work-h">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-label">02 — Featured Work</div>
+      <h2 class="sec-title" id="work-h">REAL<br/>PROJECTS</h2>
+    </div>
+    <p class="sec-aside">Three projects shown. Each one genuinely ours.</p>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- PROJECT 01 — KOTA (kota 003.mp4 + kota t 002.mp4) — LARGE HERO -->
+    <div class="proj-row proj-row--main">
+      <article
+        class="proj-card proj-card--tall"
+        tabindex="0"
+        data-project="0"
+        id="pcard-0"
+        aria-label="View project: AutoNarta — Kota, Automotive Event"
+      >
+        <video class="proj-vid" autoplay muted loop playsinline preload="none"
+          aria-label="AutoNarta Kota event footage">
+          <source src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/kota_003_zmqo1q.mp4" type="video/mp4"/>
+        </video>
+        <div class="proj-grad" aria-hidden="true"></div>
+        <div class="proj-content">
+          <div class="proj-meta">
+            <span class="proj-meta-tag">AUTOMOTIVE EVENT</span>
+            <span>KOTA</span>
+          </div>
+          <h3 class="proj-name">AUTONARTA<br/>KOTA</h3>
+        </div>
+        <div class="proj-cta" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+            <line x1="2" y1="14" x2="14" y2="2"/><polyline points="6 2 14 2 14 10"/>
+          </svg>
+        </div>
+        <div class="play-indicator" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+            <polygon points="5 3 19 12 5 21 5 3"/>
+          </svg>
+        </div>
+      </article>
+
+      <div style="display:flex;flex-direction:column;gap:2px;">
+        <!-- PROJECT 02 — BOOST CULTURE -->
+        <article
+          class="proj-card proj-card--wide"
+          tabindex="0"
+          data-project="1"
+          id="pcard-1"
+          aria-label="View project: Boost Culture, Brand Activation"
+          style="flex:1;"
+        >
+          <video class="proj-vid" autoplay muted loop playsinline preload="none"
+            aria-label="Boost Culture brand activation footage">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/boostculture_dlzj5d.mp4" type="video/mp4"/>
+          </video>
+          <div class="proj-grad" aria-hidden="true"></div>
+          <div class="proj-content">
+            <div class="proj-meta">
+              <span class="proj-meta-tag">BRAND ACTIVATION</span>
+            </div>
+            <h3 class="proj-name">BOOST<br/>CULTURE</h3>
+          </div>
+          <div class="proj-cta" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+              <line x1="2" y1="14" x2="14" y2="2"/><polyline points="6 2 14 2 14 10"/>
+            </svg>
+          </div>
+          <div class="play-indicator" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+        </article>
+
+        <!-- PROJECT 03 — EVENT PRODUCTION (t 002 .mp4) -->
+        <article
+          class="proj-card proj-card--wide"
+          tabindex="0"
+          data-project="2"
+          id="pcard-2"
+          aria-label="View project: Event Production — Live Event Coverage"
+          style="flex:1;"
+        >
+          <video class="proj-vid" autoplay muted loop playsinline preload="none"
+            aria-label="Live event production footage">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/T_002_qudxo9.mp4" type="video/mp4"/>
+          </video>
+          <div class="proj-grad" aria-hidden="true"></div>
+          <div class="proj-content">
+            <div class="proj-meta">
+              <span class="proj-meta-tag">LIVE EVENT</span>
+              <span>PRODUCTION & COVERAGE</span>
+            </div>
+            <h3 class="proj-name">EVENT<br/>PRODUCTION</h3>
+          </div>
+          <div class="proj-cta" aria-hidden="true">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5">
+              <line x1="2" y1="14" x2="14" y2="2"/><polyline points="6 2 14 2 14 10"/>
+            </svg>
+          </div>
+          <div class="play-indicator" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.5">
+              <polygon points="5 3 19 12 5 21 5 3"/>
+            </svg>
+          </div>
+        </article>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROJECT DETAIL MODAL -->
+<div id="proj-modal" role="dialog" aria-modal="true" aria-label="Project details" aria-hidden="true">
+  <button class="pm-close" id="pm-close" aria-label="Close project details">
+    <div class="pm-x" aria-hidden="true"></div> CLOSE
+  </button>
+  <div class="pm-hero">
+    <video id="pm-vid" autoplay muted loop playsinline>
+      <source id="pm-vid-src" src="" type="video/mp4"/>
+    </video>
+    <div class="pm-hero-grad" aria-hidden="true"></div>
+    <div class="pm-hero-txt">
+      <div class="pm-type" id="pm-type"></div>
+      <h2 class="pm-title" id="pm-title"></h2>
+    </div>
+  </div>
+  <div class="pm-body">
+    <p class="pm-desc" id="pm-desc"></p>
+    <div class="pm-deliverables" id="pm-tags"></div>
+    <div class="pm-gallery" id="pm-gallery"></div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     EXECUTION — BTS (real footage)
+═══════════════════════════════════════ -->
+<section id="execution" aria-labelledby="exec-h">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-label">03 — Behind the Build</div>
+      <h2 class="sec-title" id="exec-h">HOW WE<br/>OPERATE</h2>
+    </div>
+    <p class="sec-aside">Real footage. Real crew. Real process.</p>
+  </div>
+
+  <div class="exec-layout">
+    <div class="exec-left reveal">
+      <div class="sec-label">Camera. Production. Delivery.</div>
+      <div class="exec-statement">
+        Precision<br/>
+        Before<br/>
+        Performance.
+      </div>
+      <p class="exec-body">
+        Before any event goes live, our team is already on the ground — rigging cameras, walking the layout, briefing the crew, running checks. The execution starts long before the first guest arrives.
+      </p>
+      <ul class="exec-list" aria-label="Our execution checklist">
+        <li>Camera setup & positioning</li>
+        <li>Production planning & walkthroughs</li>
+        <li>Crew coordination & briefings</li>
+        <li>Live monitoring & direction</li>
+        <li>Real-time content capture</li>
+        <li>Post-event cinematic delivery</li>
+      </ul>
+    </div>
+
+    <div class="exec-right">
+      <!-- BTS video — primary -->
+      <div class="exec-vid-wrap exec-vid-wrap--big" style="position:relative;">
+        <video class="exec-vid" autoplay muted loop playsinline preload="none"
+          aria-label="Behind the scenes — EVNTR.LIVE crew at work">
+          <source src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/Bts_lqn8r6.mp4" type="video/mp4"/>
+        </video>
+        <div class="exec-vid-label">BTS — CREW IN ACTION</div>
+      </div>
+
+      <!-- secondary row -->
+      <div class="exec-vid-row">
+        <div class="exec-vid-wrap exec-vid-wrap--sm" style="position:relative;">
+          <video class="exec-vid" autoplay muted loop playsinline preload="none"
+            aria-label="Kota event behind the scenes">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/kota_t_002_kkeyh8.mp4" type="video/mp4"/>
+          </video>
+          <div class="exec-vid-label">KOTA — SETUP</div>
+        </div>
+        <div class="exec-vid-wrap exec-vid-wrap--sm" style="position:relative; overflow:hidden;">
+          <img
+            class="exec-img"
+            src="assets/images/DSC00542.jpg.jpeg"
+            alt="Triumph motorcycle display at the AutoNarta Kota automotive event — real event photography by EVNTR.LIVE"
+            loading="lazy"
+          />
+          <div class="exec-vid-label">KOTA — MOTORCYCLE SHOWCASE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CAPABILITIES
+═══════════════════════════════════════ -->
+<section id="capabilities" aria-labelledby="cap-h">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-label">04 — What We Do</div>
+      <h2 class="sec-title" id="cap-h">PRODUCTION<br/>CAPABILITIES</h2>
+    </div>
+    <p class="sec-aside">Honest capabilities. Nothing invented.</p>
+  </div>
+
+  <div class="cap-grid">
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <rect x="2" y="22" width="32" height="12"/><path d="M8 22V6Q8 3 18 3Q28 3 28 6V22"/>
+        <line x1="18" y1="3" x2="18" y2="22"/><line x1="8" y1="12" x2="28" y2="12"/>
+      </svg>
+      <div class="cap-t">Automotive Events</div>
+      <p class="cap-d">Full event production for automotive launches, drive experiences, and brand activations.</p>
+    </div>
+
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <rect x="3" y="7" width="20" height="14" rx="1"/><rect x="17" y="11" width="16" height="14" rx="1"/>
+        <circle cx="28" cy="30" r="3"/><line x1="11" y1="21" x2="11" y2="30"/>
+        <line x1="11" y1="30" x2="25" y2="30"/>
+      </svg>
+      <div class="cap-t">Cinematic Event Films</div>
+      <p class="cap-d">Multi-camera coverage, cinematic editing, and professional delivery of your event story.</p>
+    </div>
+
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <polygon points="3 6 33 6 30 30 6 30"/><line x1="3" y1="6" x2="18" y2="30"/>
+        <line x1="33" y1="6" x2="18" y2="30"/><line x1="9" y1="14" x2="27" y2="14"/>
+        <line x1="7" y1="22" x2="29" y2="22"/>
+      </svg>
+      <div class="cap-t">Brand Activations</div>
+      <p class="cap-d">End-to-end brand event production — from concept planning to content delivery.</p>
+    </div>
+
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <circle cx="18" cy="14" r="7"/><path d="M6 33Q6 23 18 23Q30 23 30 33"/>
+        <line x1="14" y1="16" x2="22" y2="16"/>
+      </svg>
+      <div class="cap-t">Government Events</div>
+      <p class="cap-d">Structured event planning and production for government, civic, and official organisational events.</p>
+    </div>
+
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <rect x="4" y="6" width="28" height="20" rx="1"/><rect x="7" y="9" width="22" height="14"/>
+        <line x1="12" y1="30" x2="24" y2="30"/><line x1="18" y1="26" x2="18" y2="30"/>
+      </svg>
+      <div class="cap-t">Content Production</div>
+      <p class="cap-d">Social media coverage, reels, highlight films, and professional photography during live events.</p>
+    </div>
+
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <rect x="4" y="12" width="28" height="20" rx="1"/>
+        <circle cx="18" cy="22" r="5"/><circle cx="18" cy="22" r="2"/>
+        <rect x="13" y="6" width="10" height="6" rx="1"/>
+      </svg>
+      <div class="cap-t">Corporate Events</div>
+      <p class="cap-d">Professional setup, AV coordination, and documentation for corporate conferences and hospitality events.</p>
+    </div>
+
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <path d="M6 28 Q6 16 18 16 Q30 16 30 28"/>
+        <ellipse cx="18" cy="30" rx="12" ry="5"/>
+        <line x1="18" y1="5" x2="18" y2="16"/><circle cx="18" cy="4" r="2"/>
+      </svg>
+      <div class="cap-t">Event Audio</div>
+      <p class="cap-d">PA system coordination, audio mixing support, and on-site sound management for live events.</p>
+    </div>
+
+    <div class="cap-card reveal" tabindex="0">
+      <svg class="cap-icon" viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="1" aria-hidden="true">
+        <path d="M6 12 L18 3 L30 12 L30 33 L6 33 Z"/>
+        <rect x="13" y="20" width="10" height="13"/>
+        <line x1="13" y1="14" x2="23" y2="14"/><line x1="18" y1="9" x2="18" y2="14"/>
+      </svg>
+      <div class="cap-t">Hospitality Productions</div>
+      <p class="cap-d">Venue coordination, styling support, and media coverage for hospitality launches and dining experiences.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     PROCESS
+═══════════════════════════════════════ -->
+<section id="process" aria-labelledby="proc-h">
+  <div class="sec-header reveal">
+    <div>
+      <div class="sec-label">05 — How It Works</div>
+      <h2 class="sec-title" id="proc-h">OUR<br/>PROCESS</h2>
+    </div>
+    <p class="sec-aside">From first call to final delivery.</p>
+  </div>
+
+  <div class="process-steps" role="list" aria-label="Production process steps">
+
+    <div class="ps-item" role="listitem" tabindex="0">
+      <div class="ps-num">01</div>
+      <div class="ps-line" aria-hidden="true"></div>
+      <div class="ps-content">
+        <div class="ps-label">DISCOVER</div>
+        <p class="ps-desc">We start with a conversation. Understanding your event, your audience, your objectives, and your expectations. Nothing moves forward without clarity.</p>
+      </div>
+    </div>
+
+    <div class="ps-item" role="listitem" tabindex="0">
+      <div class="ps-num">02</div>
+      <div class="ps-line" aria-hidden="true"></div>
+      <div class="ps-content">
+        <div class="ps-label">PLAN</div>
+        <p class="ps-desc">Detailed production planning. Layout, crew assignments, equipment lists, timeline schedules, content shots lists. Every detail documented before we arrive on site.</p>
+      </div>
+    </div>
+
+    <div class="ps-item" role="listitem" tabindex="0">
+      <div class="ps-num">03</div>
+      <div class="ps-line" aria-hidden="true"></div>
+      <div class="ps-content">
+        <div class="ps-label">PRODUCE</div>
+        <p class="ps-desc">Our team is on the ground early. Setup, walk-throughs, technical checks, briefings. We are ready before your guests arrive.</p>
+      </div>
+    </div>
+
+    <div class="ps-item" role="listitem" tabindex="0">
+      <div class="ps-num">04</div>
+      <div class="ps-line" aria-hidden="true"></div>
+      <div class="ps-content">
+        <div class="ps-label">CAPTURE</div>
+        <p class="ps-desc">Cinematic multi-camera coverage throughout. Key moments, crowd energy, BTS operations, speaker sessions. We don't miss what matters.</p>
+      </div>
+    </div>
+
+    <div class="ps-item" role="listitem" tabindex="0">
+      <div class="ps-num">05</div>
+      <div class="ps-line" aria-hidden="true"></div>
+      <div class="ps-content">
+        <div class="ps-label">DELIVER</div>
+        <p class="ps-desc">Professional edit, colour grade, and final delivery. Social cuts, full films, highlight reels — formatted for every platform you need.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     ABOUT — honest positioning
+═══════════════════════════════════════ -->
+<section id="about" aria-labelledby="about-h">
+  <div class="sec-label reveal">06 — About</div>
+  <div class="about-layout reveal">
+    <div class="about-left">
+      <div class="about-left-inner">
+        <div class="about-big" aria-hidden="true">EVNTR</div>
+        <h2 class="about-statement" id="about-h">
+          Growing<br/>
+          fast.<br/>
+          <em>Executing</em><br/>
+          well.
+        </h2>
+        <p class="about-body">
+          EVNTR.LIVE is the production team of 3DOTCREATIVES — built to close a gap in event production between agencies that are too big to care and freelancers who lack the infrastructure to deliver. We are a focused team that takes on the right projects, gives them full attention, and delivers professional results every time.
+        </p>
+        <p class="about-body" style="margin-top:16px;">
+          Our work spans automotive events, brand activations, government programmes, and corporate productions. Every project in our portfolio was made by us, for real clients, with real deliverables.
+        </p>
+      </div>
+    </div>
+    <div class="about-divider" aria-hidden="true"></div>
+    <div class="about-right">
+      <div class="about-val">
+        <div class="about-val-t">Authenticity Over Hype</div>
+        <p class="about-val-d">We don't claim to have done work we haven't done. Every project shown is real. Every capability listed is something we have delivered.</p>
+      </div>
+      <div class="about-val">
+        <div class="about-val-t">Execution Over Claims</div>
+        <p class="about-val-d">Our work speaks. We show up early, plan thoroughly, and deliver on time. The footage is the proof.</p>
+      </div>
+      <div class="about-val">
+        <div class="about-val-t">Growing Intentionally</div>
+        <p class="about-val-d">We take on projects we can do properly. We grow because our clients come back and bring others. That's the only kind of growth we trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     CONTACT
+═══════════════════════════════════════ -->
+<section id="contact" aria-labelledby="contact-h">
+  <div class="contact-layout">
+    <div class="reveal">
+      <div class="sec-label">07 — Get In Touch</div>
+      <h2 class="contact-h" id="contact-h">
+        LET'S<br/>BUILD<br/>IT.
+      </h2>
+      <p class="contact-sub">
+        Tell us about your event. We'll tell you honestly whether we're the right fit. No pressure, no pitch deck.
+      </p>
+      <div class="contact-info">
+        <div class="ci-row">
+          <div class="ci-label">WhatsApp</div>
+          <div class="ci-val">
+            <a href="https://wa.me/917296902012" target="_blank" rel="noopener" style="color:var(--text); transition:color .25s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">
+              +91 72969 02012
+            </a>
+          </div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Email</div>
+          <div class="ci-val">
+            <a href="mailto:team@3dotcreatives.in" style="color:var(--text); transition:color .25s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">
+              team@3dotcreatives.in
+            </a>
+          </div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Customer Care</div>
+          <div class="ci-val">
+            <a href="mailto:evntrlive3dot@gmail.com" style="color:var(--text); transition:color .25s;" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text)'">
+              evntrlive3dot@gmail.com
+            </a>
+          </div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Based In</div>
+          <div class="ci-val" style="color:var(--muted);">India</div>
+        </div>
+        <div class="ci-row">
+          <div class="ci-label">Response Time</div>
+          <div class="ci-val" style="color:var(--muted);">Within 24 hours</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal">
+      <form class="cform" id="cform" novalidate aria-label="Project enquiry form">
+        <label for="cf-name" class="sr-only">Full Name</label>
+        <input type="text" id="cf-name" name="name" class="cform-in" placeholder="Full Name" required autocomplete="name"/>
+
+        <label for="cf-org" class="sr-only">Organisation</label>
+        <input type="text" id="cf-org" name="org" class="cform-in" placeholder="Organisation (optional)" autocomplete="organization"/>
+
+        <label for="cf-email" class="sr-only">Email Address</label>
+        <input type="email" id="cf-email" name="email" class="cform-in" placeholder="Email Address" required autocomplete="email"/>
+
+        <label for="cf-type" class="sr-only">Event Type</label>
+        <select id="cf-type" name="type" class="cform-sel" aria-label="Select event type">
+          <option value="" disabled selected>Event Type</option>
+          <option value="automotive">Automotive Event</option>
+          <option value="brand">Brand Activation</option>
+          <option value="government">Government / Civic Event</option>
+          <option value="corporate">Corporate Event</option>
+          <option value="hospitality">Hospitality / Launch</option>
+          <option value="content">Content Production Only</option>
+          <option value="other">Other</option>
+        </select>
+
+        <label for="cf-msg" class="sr-only">Tell us about your event</label>
+        <textarea id="cf-msg" name="message" class="cform-ta" placeholder="Tell us about your event — what, where, when..."></textarea>
+
+        <div id="cf-err" class="cform-err" role="alert" aria-live="polite"></div>
+
+        <button type="submit" class="cform-submit" id="cf-submit">SEND ENQUIRY →</button>
+      </form>
+
+      <div class="cform-success" id="cf-success" role="status" aria-live="polite">
+        <div class="cform-success-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="#D8FF3E" stroke-width="1.5">
+            <polyline points="4 10 8 14 16 6"/>
+          </svg>
+        </div>
+        <div class="cform-success-t">ENQUIRY RECEIVED</div>
+        <div class="cform-success-d">We'll be in touch within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════ -->
+<footer id="footer" role="contentinfo">
+  <div class="foot-top">
+    <div>
+      <div class="foot-brand-name">EVNTR.<br/>LIVE</div>
+      <p class="foot-brand-d">Event production &amp; media team. Real projects. Professional delivery. Powered by 3DOTCREATIVES.</p>
+    </div>
+    <div>
+      <div class="foot-col-t">Navigate</div>
+      <ul class="foot-links">
+        <li><a href="#work">Our Work</a></li>
+        <li><a href="#execution">How We Operate</a></li>
+        <li><a href="#capabilities">Capabilities</a></li>
+        <li><a href="#process">Our Process</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="foot-col-t">Contact</div>
+      <ul class="foot-links">
+        <li><a href="https://wa.me/917296902012" target="_blank" rel="noopener">+91 72969 02012</a></li>
+        <li><a href="mailto:team@3dotcreatives.in">team@3dotcreatives.in</a></li>
+        <li><a href="mailto:evntrlive3dot@gmail.com">evntrlive3dot@gmail.com</a></li>
+        <li><a href="#contact">Start a Project</a></li>
+      </ul>
+      <div style="margin-top:28px;">
+        <div class="foot-col-t">Based In</div>
+        <div style="font-size:13px;color:var(--muted);">India</div>
+      </div>
+    </div>
+  </div>
+  <div class="foot-bottom">
+    <div class="foot-copy">&copy; 2025 EVNTR.LIVE &mdash; A 3DOTCREATIVES PRODUCTION.</div>
+    <div class="foot-social" role="list" aria-label="Social media">
+      <a href="https://www.instagram.com/evntr.live/" target="_blank" rel="noopener" role="listitem" aria-label="Instagram">INSTAGRAM</a>
+      <a href="https://wa.me/917296902012" target="_blank" rel="noopener" role="listitem" aria-label="WhatsApp">WHATSAPP</a>
+      <a href="mailto:team@3dotcreatives.in" role="listitem" aria-label="Email">EMAIL US</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ══════════════════════════════════════
+     VIDEO MODAL — showreel
+═══════════════════════════════════════ -->
+<div id="vid-modal" role="dialog" aria-modal="true" aria-label="Showreel" aria-hidden="true">
+  <div class="vm-inner">
+    <video id="vm-video" preload="none" playsinline aria-label="3DOTCREATIVES showreel — Boost Culture">
+      <source id="vm-src" src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/boostculture_dlzj5d.mp4" type="video/mp4"/>
+    </video>
+    <div class="vm-controls" id="vm-ctrls">
+      <button class="vc-btn" id="vc-pp" aria-label="Pause video" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/>
+        </svg>
+      </button>
+      <div class="vc-prog" id="vc-prog" role="progressbar" aria-label="Video progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <div class="vc-fill" id="vc-fill"></div>
+      </div>
+      <button class="vc-btn" id="vc-mute" aria-label="Toggle mute" aria-pressed="false">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+        </svg>
+      </button>
+      <button class="vc-btn" id="vc-fs" aria-label="Fullscreen">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+          <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+        </svg>
+      </button>
+    </div>
+    <button class="vm-close" id="vm-close" aria-label="Close video">
+      <div class="vm-x" aria-hidden="true"></div> CLOSE
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+/* ──────────────────────────────
+   UTILS
+────────────────────────────── */
+const $ = (s,c=document) => c.querySelector(s);
+const $$ = (s,c=document) => [...c.querySelectorAll(s)];
+
+/* ──────────────────────────────
+   LOADER
+────────────────────────────── */
+(function(){
+  const loader = $('#loader');
+  const bar = $('#ld-bar');
+  const pct = $('#ld-pct');
+  let p = 0;
+  document.body.style.overflow = 'hidden';
+  const iv = setInterval(() => {
+    p += Math.random()*20 + 6;
+    if(p >= 100){
+      p = 100; clearInterval(iv);
+      setTimeout(() => {
+        loader.classList.add('out');
+        document.body.style.overflow = '';
+        initAnims();
+      }, 350);
+    }
+    bar.style.width = p + '%';
+    pct.textContent = Math.round(p) + '%';
+  }, 70);
+})();
+
+/* ──────────────────────────────
+   CURSOR
+────────────────────────────── */
+(function(){
+  const dot = $('#cur-dot');
+  const ring = $('#cur-ring');
+  let cx=0, cy=0, rx=0, ry=0;
+  document.addEventListener('mousemove', e => { cx=e.clientX; cy=e.clientY; dot.style.cssText=`left:${cx}px;top:${cy}px`; });
+  (function animRing(){
+    rx += (cx-rx)*.11; ry += (cy-ry)*.11;
+    ring.style.cssText=`left:${rx}px;top:${ry}px`;
+    requestAnimationFrame(animRing);
+  })();
+  const interactives = 'a,button,[tabindex="0"],.proj-card,.cap-card,.ps-item,.global-city,.about-val';
+  $$( interactives ).forEach(el => {
+    el.addEventListener('mouseenter', ()=>document.body.classList.add('hov'));
+    el.addEventListener('mouseleave', ()=>document.body.classList.remove('hov'));
+  });
+})();
+
+/* ──────────────────────────────
+   NAV
+────────────────────────────── */
+(function(){
+  const nav = $('#nav');
+  const hbg = $('#hbg');
+  const mobNav = $('#mob-nav');
+  let open = false;
+
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('on', window.scrollY > 50);
+  }, {passive:true});
+
+  function toggleMenu(v){
+    open = v;
+    mobNav.classList.toggle('open', v);
+    hbg.setAttribute('aria-expanded', v);
+    mobNav.setAttribute('aria-hidden', !v);
+    document.body.style.overflow = v ? 'hidden' : '';
+    const ss = $$('span',hbg);
+    if(v){ ss[0].style.transform='rotate(45deg) translate(4px,4px)'; ss[1].style.opacity='0'; ss[2].style.transform='rotate(-45deg) translate(4px,-4px)'; }
+    else { ss[0].style.transform=''; ss[1].style.opacity=''; ss[2].style.transform=''; }
+  }
+
+  hbg.addEventListener('click', () => toggleMenu(!open));
+  $$('.mlink').forEach(l => l.addEventListener('click', () => toggleMenu(false)));
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && open) toggleMenu(false); });
+
+  // smooth scroll
+  $$('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const t = document.querySelector(a.getAttribute('href'));
+      if(t){ e.preventDefault(); t.scrollIntoView({behavior:'smooth',block:'start'}); }
+    });
+  });
+})();
+
+/* ──────────────────────────────
+   HERO VIDEO CONTROLS
+────────────────────────────── */
+(function(){
+  const v = $('#hero-vid');
+  const mb = $('#hmute');
+  const pb = $('#hpause');
+  const icons = {
+    mutedOn: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`,
+    mutedOff: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`,
+    play: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>`,
+    pause: `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`
+  };
+  mb.addEventListener('click', () => {
+    v.muted = !v.muted;
+    mb.innerHTML = v.muted ? icons.mutedOn : icons.mutedOff;
+    mb.setAttribute('aria-pressed', v.muted);
+    mb.setAttribute('aria-label', v.muted ? 'Unmute video' : 'Mute video');
+  });
+  let paused = false;
+  pb.addEventListener('click', () => {
+    paused = !paused;
+    paused ? v.pause() : v.play();
+    pb.innerHTML = paused ? icons.play : icons.pause;
+    pb.setAttribute('aria-pressed', paused);
+    pb.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+  });
+})();
+
+/* ──────────────────────────────
+   PROJECT DATA (real projects only)
+────────────────────────────── */
+const PROJECTS = [
+  {
+    type: 'Automotive Event',
+    title: 'AUTONARTA KOTA',
+    vidSrc: 'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/kota_003_zmqo1q.mp4',
+    desc: 'AutoNarta Kota was an automotive event produced and filmed by EVNTR.LIVE. Our team handled end-to-end production including venue coordination, camera setup, live direction, and cinematic post-production delivery.',
+    tags: ['Automotive Event', 'Event Production', 'Cinematic Film', 'Multi-Camera Coverage', 'Post Production'],
+    gallery: [
+      { type:'video', src:'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/kota_003_zmqo1q.mp4', label:'Event Coverage — Kota' },
+      { type:'image', src:'assets/images/DSC00574.jpg.jpeg', label:'Kota — Car Showcase' },
+      { type:'image', src:'assets/images/DSC00563.jpg.jpeg', label:'Kota — Event Crowd' },
+      { type:'image', src:'assets/images/DSC00569.jpg.jpeg', label:'Kota — Automotive Display' }
+    ]
+  },
+  {
+    type: 'Brand Activation',
+    title: 'BOOST CULTURE',
+    vidSrc: 'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/boostculture_dlzj5d.mp4',
+    desc: 'Boost Culture was a brand activation event captured and produced by EVNTR.LIVE. We delivered full event cinematography, real-time content capture, and a cinematic highlight film for social media and brand use.',
+    tags: ['Brand Activation', 'Cinematic Event Film', 'Social Media Content', 'Live Coverage'],
+    gallery: [
+      { type:'video', src:'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/boostculture_dlzj5d.mp4', label:'Boost Culture — Full Coverage' },
+      { type:'video', src:'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/Bts_lqn8r6.mp4', label:'BTS — Production Crew' }
+    ]
+  },
+  {
+    type: 'Live Event Production',
+    title: 'EVENT PRODUCTION',
+    vidSrc: 'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/T_002_qudxo9.mp4',
+    desc: 'EVNTR.LIVE provided full event production and cinematic coverage for this live event. Multi-camera operation, real-time direction, and professional delivery were our core deliverables.',
+    tags: ['Live Event', 'Production', 'Multi-Camera', 'Cinematic Coverage', 'Content Delivery'],
+    gallery: [
+      { type:'video', src:'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/T_002_qudxo9.mp4', label:'Event — Full Coverage' },
+      { type:'video', src:'https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/Bts_lqn8r6.mp4', label:'BTS — Our Crew' }
+    ]
+  }
+];
+
+/* ──────────────────────────────
+   PROJECT MODAL
+────────────────────────────── */
+(function(){
+  const modal = $('#proj-modal');
+  const closeBtn = $('#pm-close');
+  const pmVid = $('#pm-vid');
+  const pmVidSrc = $('#pm-vid-src');
+
+  function openProject(idx){
+    const p = PROJECTS[idx];
+    if(!p) return;
+
+    $('#pm-type').textContent = p.type;
+    $('#pm-title').textContent = p.title;
+    $('#pm-desc').textContent = p.desc;
+
+    // tags
+    const tagsEl = $('#pm-tags');
+    tagsEl.innerHTML = p.tags.map(t=>`<div class="pm-tag">${t}</div>`).join('');
+
+    // gallery
+    const galleryEl = $('#pm-gallery');
+    galleryEl.innerHTML = p.gallery.map(g => {
+      if(g.type==='video'){
+        return `<div style="position:relative;overflow:hidden;background:#0C0C0C;">
+          <video autoplay muted loop playsinline style="width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.85) contrast(1.06) saturate(.85);">
+            <source src="${g.src}" type="video/mp4"/>
+          </video>
+          <div style="position:absolute;bottom:12px;left:14px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);background:rgba(6,6,6,.75);padding:3px 9px;">${g.label}</div>
+        </div>`;
+      } else {
+        return `<div style="position:relative;overflow:hidden;">
+          <img src="${g.src}" alt="${g.label}" style="width:100%;aspect-ratio:16/9;object-fit:cover;filter:brightness(.85) contrast(1.06) saturate(.85);" loading="lazy"/>
+          <div style="position:absolute;bottom:12px;left:14px;font-family:'IBM Plex Mono',monospace;font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);background:rgba(6,6,6,.75);padding:3px 9px;">${g.label}</div>
+        </div>`;
+      }
+    }).join('');
+
+    // hero video
+    pmVidSrc.src = p.vidSrc;
+    pmVid.load();
+    pmVid.play().catch(()=>{});
+
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    modal.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+
+  function closeProject(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow = '';
+    pmVid.pause();
+  }
+
+  $$('.proj-card').forEach(card => {
+    card.addEventListener('click', ()=> openProject(parseInt(card.dataset.project)));
+    card.addEventListener('keydown', e => {
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); openProject(parseInt(card.dataset.project)); }
+    });
+  });
+  closeBtn.addEventListener('click', closeProject);
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && modal.classList.contains('open')) closeProject(); });
+  modal.addEventListener('click', e => { if(e.target===modal) closeProject(); });
+})();
+
+/* ──────────────────────────────
+   VIDEO SHOWREEL MODAL
+────────────────────────────── */
+(function(){
+  const modal = $('#vid-modal');
+  const video = $('#vm-video');
+  const openBtn = $('#h-reel');
+  const closeBtn = $('#vm-close');
+  const ppBtn = $('#vc-pp');
+  const muteBtn = $('#vc-mute');
+  const fsBtn = $('#vc-fs');
+  const prog = $('#vc-prog');
+  const fill = $('#vc-fill');
+
+  function open(){
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    video.play().catch(()=>{});
+    closeBtn.focus();
+  }
+  function close(){
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    video.pause(); video.currentTime=0;
+    openBtn.focus();
+  }
+
+  openBtn.addEventListener('click', open);
+  closeBtn.addEventListener('click', close);
+  modal.addEventListener('click', e => { if(e.target===modal) close(); });
+  document.addEventListener('keydown', e => { if(e.key==='Escape' && modal.classList.contains('open')) close(); });
+
+  ppBtn.addEventListener('click', () => {
+    if(video.paused){ video.play(); ppBtn.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>`; ppBtn.setAttribute('aria-label','Pause video'); }
+    else { video.pause(); ppBtn.innerHTML=`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>`; ppBtn.setAttribute('aria-label','Play video'); }
+  });
+  muteBtn.addEventListener('click', () => {
+    video.muted=!video.muted;
+    muteBtn.setAttribute('aria-pressed', video.muted);
+    muteBtn.innerHTML = video.muted
+      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>`;
+  });
+  fsBtn.addEventListener('click', () => {
+    const inner = $('.vm-inner');
+    document.fullscreenElement ? document.exitFullscreen() : inner.requestFullscreen().catch(()=>{});
+  });
+  video.addEventListener('timeupdate', () => {
+    if(video.duration){ const p=(video.currentTime/video.duration)*100; fill.style.width=p+'%'; prog.setAttribute('aria-valuenow',Math.round(p)); }
+  });
+  prog.addEventListener('click', e => {
+    const r=prog.getBoundingClientRect();
+    video.currentTime = ((e.clientX-r.left)/r.width)*video.duration;
+  });
+})();
+
+/* ──────────────────────────────
+   CONTACT FORM
+────────────────────────────── */
+(function(){
+  const form = $('#cform');
+  const sub = $('#cf-submit');
+  const err = $('#cf-err');
+  const success = $('#cf-success');
+
+  function setErr(msg){ err.textContent=msg; err.style.display='block'; err.focus(); }
+  function clearErr(){ err.style.display='none'; }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault(); clearErr();
+    const name    = $('#cf-name').value.trim();
+    const org     = $('#cf-org').value.trim();
+    const email   = $('#cf-email').value.trim();
+    const type    = $('#cf-type').value;
+    const message = $('#cf-msg').value.trim();
+
+    if(!name){ setErr('Please enter your name.'); $('#cf-name').focus(); return; }
+    if(!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setErr('Please enter a valid email.'); $('#cf-email').focus(); return; }
+    if(!type){ setErr('Please select an event type.'); $('#cf-type').focus(); return; }
+
+    sub.textContent = 'OPENING WHATSAPP...';
+    sub.disabled = true;
+
+    const lines = [
+      '🎬 *New Enquiry — EVNTR.LIVE*',
+      '',
+      `*Name:* ${name}`,
+      org ? `*Organisation:* ${org}` : null,
+      `*Email:* ${email}`,
+      `*Event Type:* ${type}`,
+      message ? `*Details:* ${message}` : null,
+      '',
+      '_Sent via evntr.live website_'
+    ].filter(l => l !== null).join('\n');
+
+    const waUrl = 'https://wa.me/917296902012?text=' + encodeURIComponent(lines);
+
+    setTimeout(() => {
+      window.open(waUrl, '_blank', 'noopener');
+      form.style.display = 'none';
+      success.classList.add('show');
+    }, 600);
+  });
+
+  $$('.cform-in,.cform-ta,.cform-sel',form).forEach(el => el.addEventListener('focus', clearErr));
+})();
+
+/* ──────────────────────────────
+   PROCESS — hover states
+────────────────────────────── */
+(function(){
+  $$('.ps-item').forEach(item => {
+    item.addEventListener('mouseenter', ()=>$$('.ps-item').forEach(i=>i.classList.remove('vis')));
+    item.addEventListener('mouseenter', ()=>item.classList.add('vis'));
+    item.addEventListener('keydown', e => {
+      if(e.key==='Enter'||e.key===' '){ $$('.ps-item').forEach(i=>i.classList.remove('vis')); item.classList.add('vis'); }
+    });
+  });
+})();
+
+/* ──────────────────────────────
+   SCROLL ANIMATIONS
+────────────────────────────── */
+function initAnims(){
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Hero entrance
+  gsap.fromTo('#hero-h1', {opacity:0, y:36}, {opacity:1, y:0, duration:1.1, ease:'power3.out', delay:.3});
+  gsap.fromTo('.hero-chip', {opacity:0, x:-16}, {opacity:1, x:0, duration:.8, ease:'power3.out', delay:.5});
+  gsap.fromTo('.hero-sub', {opacity:0, y:16}, {opacity:1, y:0, duration:.8, ease:'power3.out', delay:.65});
+  gsap.fromTo('.hero-actions', {opacity:0, y:16}, {opacity:1, y:0, duration:.8, ease:'power3.out', delay:.85});
+
+  // Generic reveal-up
+  $$('.reveal').forEach(el => {
+    gsap.fromTo(el, {opacity:0, y:28}, {
+      opacity:1, y:0, duration:.9, ease:'power3.out',
+      scrollTrigger:{ trigger:el, start:'top 86%', toggleActions:'play none none none' }
+    });
+  });
+
+  // Project cards
+  gsap.fromTo('.proj-card', {opacity:0, y:20}, {
+    opacity:1, y:0, duration:.8, ease:'power3.out', stagger:.1,
+    scrollTrigger:{ trigger:'.work-grid', start:'top 82%', toggleActions:'play none none none' }
+  });
+
+  // Capabilities
+  gsap.fromTo('.cap-card', {opacity:0, y:18}, {
+    opacity:1, y:0, duration:.7, ease:'power3.out', stagger:.06,
+    scrollTrigger:{ trigger:'.cap-grid', start:'top 82%', toggleActions:'play none none none' }
+  });
+
+  // Process steps
+  gsap.fromTo('.ps-item', {opacity:0, x:-16}, {
+    opacity:.35, x:0, duration:.7, ease:'power2.out', stagger:.08,
+    scrollTrigger:{ trigger:'.process-steps', start:'top 82%', toggleActions:'play none none none' }
+  });
+
+  // exec vids
+  gsap.fromTo('.exec-vid-wrap', {opacity:0, scale:.97}, {
+    opacity:1, scale:1, duration:.9, ease:'power3.out', stagger:.12,
+    scrollTrigger:{ trigger:'.exec-right', start:'top 82%', toggleActions:'play none none none' }
+  });
+}
+
+/* ──────────────────────────────
+   FOCUS TRAP — modals
+────────────────────────────── */
+(function(){
+  function trap(modal, e){
+    if(!modal.classList.contains('open')) return;
+    const focusable = $$('button,a,input,select,textarea,[tabindex]:not([tabindex="-1"])',modal);
+    if(!focusable.length) return;
+    if(e.key==='Tab'){
+      if(e.shiftKey && document.activeElement===focusable[0]){ e.preventDefault(); focusable[focusable.length-1].focus(); }
+      else if(!e.shiftKey && document.activeElement===focusable[focusable.length-1]){ e.preventDefault(); focusable[0].focus(); }
+    }
+  }
+  const pm = $('#proj-modal'), vm = $('#vid-modal'), mn = $('#mob-nav');
+  document.addEventListener('keydown', e => {
+    if(pm.classList.contains('open')) trap(pm,e);
+    else if(vm.classList.contains('open')) trap(vm,e);
+    else if(mn.classList.contains('open')) trap(mn,e);
+  });
+})();
+
+/* ──────────────────────────────
+   HERO VIDEO FALLBACK
+────────────────────────────── */
+(function(){
+  const hv = $('#hero-vid');
+  hv.addEventListener('error', ()=>{
+    hv.style.display='none';
+    const h = $('#hero');
+    h.style.backgroundImage='url(assets/images/concert_crowd.png)';
+    h.style.backgroundSize='cover';
+    h.style.backgroundPosition='center';
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capabilities — 3dotcreatives · Hospitality Creative Studio</title>
+  <meta name="description" content="Restaurant photography, food films, influencer campaigns, social content systems, and growth strategy for hospitality businesses in Rajasthan and beyond." />
+  <meta property="og:title" content="Capabilities — 3dotcreatives" />
+  <meta property="og:image" content="https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-1200,q-85" />
+  <link rel="canonical" href="https://3dotcreatives.com/capabilities" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/pages/case-study.css" />
+  <style>
+    /* Page hero */
+    .srv-hero {
+      background: #F4F1EB;
+      padding: calc(64px + 80px) 80px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+    }
+    .srv-hero__eyebrow { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-text-meta); display:block; margin-bottom:20px; }
+    .srv-hero__h1 { font-family:var(--font-display); font-weight:300; font-size:clamp(3rem,5.5vw,5rem); line-height:0.97; letter-spacing:-0.025em; color:var(--color-text-primary); }
+    .srv-hero__sub { font-family:var(--font-sans); font-size:0.9375rem; line-height:1.72; color:var(--color-text-secondary); max-width:44ch; }
+
+    /* Service sections */
+    .srv-row { padding: 120px 80px; position:relative; overflow:hidden; }
+    .srv-row--ivory { background: #F4F1EB; }
+    .srv-row--dark { background: #161412; }
+    .srv-row--warm { background: #1A1512; }
+    .srv-row__bg-num {
+      position:absolute; top:-20px; right:80px;
+      font-family:var(--font-display); font-weight:300; font-size:20rem;
+      line-height:1; color:rgba(26,23,20,0.04); pointer-events:none;
+      user-select:none; z-index:0;
+    }
+    .srv-row--dark .srv-row__bg-num,
+    .srv-row--warm .srv-row__bg-num { color:rgba(244,241,235,0.04); }
+    .srv-row__inner { position:relative; z-index:1; display:grid; grid-template-columns:5fr 7fr; gap:80px; align-items:center; max-width:1360px; margin:0 auto; }
+    .srv-row__eyebrow { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-text-meta); display:block; margin-bottom:16px; }
+    .srv-row--dark .srv-row__eyebrow,
+    .srv-row--warm .srv-row__eyebrow { color:rgba(196,149,74,0.60); }
+    .srv-row__h2 { font-family:var(--font-display); font-weight:300; font-size:clamp(2.25rem,4vw,3.5rem); line-height:1.05; letter-spacing:-0.02em; color:var(--color-text-primary); margin:0 0 20px; }
+    .srv-row--dark .srv-row__h2,
+    .srv-row--warm .srv-row__h2 { color:#F4F1EB; }
+    .srv-row__body { font-family:var(--font-sans); font-size:0.9375rem; line-height:1.72; color:var(--color-text-secondary); max-width:44ch; margin:0 0 28px; }
+    .srv-row--dark .srv-row__body,
+    .srv-row--warm .srv-row__body { color:rgba(244,241,235,0.55); }
+    .srv-tags { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+    .srv-tag {
+      font-family:var(--font-mono); font-size:8px; letter-spacing:0.12em; text-transform:uppercase;
+      padding:6px 12px; border:1px solid rgba(26,23,20,0.18); color:var(--color-text-secondary);
+    }
+    .srv-row--dark .srv-tag,
+    .srv-row--warm .srv-tag { border-color:rgba(244,241,235,0.20); color:rgba(244,241,235,0.55); }
+    .srv-img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; }
+
+    /* Process */
+    .srv-process { background:#F4F1EB; padding:120px 80px; }
+    .srv-process-inner { max-width:1360px; margin:0 auto; }
+    .srv-process__h2 { font-family:var(--font-display); font-weight:300; font-size:clamp(2rem,3.5vw,3rem); color:var(--color-text-primary); margin:0 0 80px; max-width:16ch; }
+    .srv-steps { display:grid; grid-template-columns:repeat(5,1fr); gap:0; }
+    .srv-step { padding:32px 32px 32px 0; border-right:1px solid rgba(26,23,20,0.10); }
+    .srv-step:last-child { border-right:none; }
+    .srv-step__num { font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; color:rgba(26,23,20,0.30); display:block; margin-bottom:16px; }
+    .srv-step__title { font-family:var(--font-display); font-weight:300; font-style:italic; font-size:1.375rem; color:var(--color-text-primary); margin:0 0 12px; }
+    .srv-step__body { font-family:var(--font-sans); font-size:0.875rem; line-height:1.7; color:var(--color-text-secondary); }
+
+    /* Proof section */
+    .srv-proof { background:#161412; padding:160px 80px; }
+    .srv-proof-inner { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; max-width:1360px; margin:0 auto; }
+    .srv-proof__eyebrow { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(196,149,74,0.60); display:block; margin-bottom:36px; }
+    .srv-proof__num { font-family:var(--font-display); font-weight:300; font-size:clamp(5rem,9vw,9rem); line-height:0.9; letter-spacing:-0.04em; color:#C4954A; font-variant-numeric:tabular-nums; display:block; margin-bottom:10px; }
+    .srv-proof__sublabel { font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(244,241,235,0.28); display:block; }
+    .srv-proof__rule { width:40px; height:1px; background:#C4954A; margin:40px 0; }
+    .srv-proof__body { font-family:var(--font-sans); font-size:0.9375rem; line-height:1.72; color:rgba(244,241,235,0.55); max-width:42ch; margin:0 0 40px; }
+
+    /* CTA section */
+    .srv-cta { background:#4E1F28; padding:180px 80px; text-align:center; overflow:hidden; position:relative; }
+    .srv-cta__glow { position:absolute; top:-200px; left:50%; transform:translateX(-50%); width:700px; height:700px; background:radial-gradient(circle,rgba(196,149,74,0.07) 0%,transparent 70%); pointer-events:none; }
+    .srv-cta__inner { position:relative; z-index:1; max-width:800px; margin:0 auto; }
+    .srv-cta__eyebrow { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:rgba(196,149,74,0.55); display:block; margin-bottom:28px; }
+    .srv-cta__h2 { font-family:var(--font-display); font-weight:300; font-size:clamp(3rem,5.5vw,5rem); line-height:1.02; letter-spacing:-0.02em; color:#F4F1EB; margin:0 0 24px; }
+    .srv-cta__sub { font-family:var(--font-sans); font-size:0.9375rem; color:rgba(244,241,235,0.45); max-width:48ch; margin:0 auto 56px; }
+    .srv-cta__btns { display:flex; gap:20px; justify-content:center; flex-wrap:wrap; }
+    .srv-cta__btn {
+      display:inline-block; padding:16px 32px; font-family:var(--font-mono); font-size:10px; letter-spacing:0.16em; text-transform:uppercase; text-decoration:none; transition:background 0.25s ease;
+    }
+    .srv-cta__btn--brass { border:1px solid rgba(196,149,74,0.55); color:#C4954A; }
+    .srv-cta__btn--brass:hover { background:rgba(196,149,74,0.08); }
+    .srv-cta__btn--ivory { border:1px solid rgba(244,241,235,0.25); color:rgba(244,241,235,0.65); }
+    .srv-cta__btn--ivory:hover { background:rgba(244,241,235,0.06); }
+
+    @media (max-width:1024px) {
+      .srv-hero,.srv-row,.srv-process,.srv-proof,.srv-cta { padding-left:48px; padding-right:48px; }
+      .srv-steps { grid-template-columns:repeat(3,1fr); }
+      .srv-step:nth-child(3) { border-right:none; }
+      .srv-step:nth-child(4) { border-right:1px solid rgba(26,23,20,0.10); }
+    }
+    @media (max-width:767px) {
+      .srv-hero { grid-template-columns:1fr; gap:24px; padding:calc(64px+48px) 20px 48px; }
+      .srv-row { padding:80px 20px; }
+      .srv-row__inner { grid-template-columns:1fr; gap:32px; }
+      .srv-row__bg-num { display:none; }
+      .srv-process,.srv-proof,.srv-cta { padding-left:20px; padding-right:20px; padding-top:80px; padding-bottom:80px; }
+      .srv-steps { grid-template-columns:1fr; }
+      .srv-step { border-right:none; border-bottom:1px solid rgba(26,23,20,0.10); padding:24px 0; }
+      .srv-step:last-child { border-bottom:none; }
+      .srv-proof-inner { grid-template-columns:1fr; }
+      .srv-proof__num { font-size:clamp(4rem,18vw,6rem); }
+      .srv-cta__h2 { font-size:2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+  <div class="loader-brand"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></div>
+</div>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav id="nav" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+    <div class="nav-links">
+      <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html" aria-current="page">Capabilities</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-cta"><a href="https://wa.me/917296902012" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a></div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true">
+  <div class="mobile-menu__links">
+    <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+    <a href="capabilities.html">Capabilities</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="mobile-menu__footer">3DOTCREATIVES · NATHDWARA, RAJASTHAN</div>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <div style="background:#F4F1EB;">
+    <div class="srv-hero" style="max-width:1360px; margin:0 auto;">
+      <div>
+        <span class="srv-hero__eyebrow">HOW WE WORK</span>
+        <h1 class="srv-hero__h1">What we do.<br>What it delivers.</h1>
+      </div>
+      <div>
+        <p class="srv-hero__sub">
+          We don't sell packages. We build content systems for restaurants and hospitality businesses that want to grow through genuine creative work.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SERVICE 01 — FOOD -->
+  <section class="srv-row srv-row--ivory" data-section-theme="light" aria-labelledby="srv-01">
+    <span class="srv-row__bg-num" aria-hidden="true">01</span>
+    <div class="srv-row__inner">
+      <div>
+        <span class="srv-row__eyebrow reveal">01 / FOOD & PRODUCT</span>
+        <h2 class="srv-row__h2 reveal reveal-delay-1" id="srv-01">Make the food irresistible.</h2>
+        <p class="srv-row__body reveal reveal-delay-2">
+          Food photography and product films that make your dishes look exactly as good as they taste. Shot with the editorial quality of a food magazine, produced for the speed of social media.
+        </p>
+        <div class="srv-tags reveal reveal-delay-3">
+          <span class="srv-tag">Food Photography</span>
+          <span class="srv-tag">Product Films</span>
+          <span class="srv-tag">Menu Shoots</span>
+          <span class="srv-tag">Trending Reels</span>
+        </div>
+      </div>
+      <div class="reveal-image">
+        <img class="srv-img"
+             src="https://ik.imagekit.io/h6dbnznrl/17.jpg?tr=f-webp,w-900,ar-4-3,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/17.jpg?tr=f-webp,w-600,ar-4-3,q-85 600w,
+                     https://ik.imagekit.io/h6dbnznrl/17.jpg?tr=f-webp,w-900,ar-4-3,q-85 900w"
+             sizes="(max-width:767px) 100vw, 55vw"
+             alt="Food photography" loading="lazy" width="900" height="675" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE 02 — SPACE -->
+  <section class="srv-row srv-row--dark" data-section-theme="dark" aria-labelledby="srv-02">
+    <span class="srv-row__bg-num" aria-hidden="true">02</span>
+    <div class="srv-row__inner">
+      <div>
+        <span class="srv-row__eyebrow reveal">02 / SPACE & AMBIENCE</span>
+        <h2 class="srv-row__h2 reveal reveal-delay-1" id="srv-02">Make the space desirable.</h2>
+        <p class="srv-row__body reveal reveal-delay-2">
+          Ambience photography and lifestyle films that show your restaurant as an experience, not just a venue. The kind of content that makes people say "I want to be there."
+        </p>
+        <div class="srv-tags reveal reveal-delay-3">
+          <span class="srv-tag">Ambience Photography</span>
+          <span class="srv-tag">Lifestyle Films</span>
+          <span class="srv-tag">Interior Direction</span>
+        </div>
+      </div>
+      <div class="reveal-image">
+        <img class="srv-img"
+             src="https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-900,ar-4-3,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-600,ar-4-3,q-85 600w,
+                     https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-900,ar-4-3,q-85 900w"
+             sizes="(max-width:767px) 100vw, 55vw"
+             alt="Ambience photography" loading="lazy" width="900" height="675" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE 03 — CAMPAIGNS -->
+  <section class="srv-row srv-row--ivory" data-section-theme="light" aria-labelledby="srv-03">
+    <span class="srv-row__bg-num" aria-hidden="true">03</span>
+    <div class="srv-row__inner">
+      <div>
+        <span class="srv-row__eyebrow reveal">03 / CAMPAIGNS & ATTENTION</span>
+        <h2 class="srv-row__h2 reveal reveal-delay-1" id="srv-03">Engineer cultural attention.</h2>
+        <p class="srv-row__body reveal reveal-delay-2">
+          Influencer campaigns, launch events, and content that gets people talking. We identify the right creators, brief them properly, and build campaigns around genuine cultural moments.
+        </p>
+        <div class="srv-tags reveal reveal-delay-3">
+          <span class="srv-tag">Influencer Campaigns</span>
+          <span class="srv-tag">Launch Events</span>
+          <span class="srv-tag">Festival Content</span>
+          <span class="srv-tag">Viral Strategy</span>
+        </div>
+      </div>
+      <div class="reveal-image">
+        <img class="srv-img"
+             src="https://ik.imagekit.io/h6dbnznrl/DSC07235.jpg?tr=f-webp,w-900,ar-4-3,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/DSC07235.jpg?tr=f-webp,w-600,ar-4-3,q-85 600w,
+                     https://ik.imagekit.io/h6dbnznrl/DSC07235.jpg?tr=f-webp,w-900,ar-4-3,q-85 900w"
+             sizes="(max-width:767px) 100vw, 55vw"
+             alt="Campaign — people in restaurant" loading="lazy" width="900" height="675" />
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE 04 — SOCIAL -->
+  <section class="srv-row srv-row--warm" data-section-theme="dark" aria-labelledby="srv-04">
+    <span class="srv-row__bg-num" aria-hidden="true">04</span>
+    <div class="srv-row__inner">
+      <div>
+        <span class="srv-row__eyebrow reveal">04 / SOCIAL SYSTEMS</span>
+        <h2 class="srv-row__h2 reveal reveal-delay-1" id="srv-04">Keep the brand alive.</h2>
+        <p class="srv-row__body reveal reveal-delay-2">
+          A consistent content calendar that keeps your restaurant visible between campaigns. Social posts, stories, festival content, and brand moments — planned, produced, and scheduled.
+        </p>
+        <div class="srv-tags reveal reveal-delay-3">
+          <span class="srv-tag">Social Content Calendar</span>
+          <span class="srv-tag">Creative Direction</span>
+          <span class="srv-tag">Brand Strategy</span>
+        </div>
+      </div>
+      <div class="reveal-image">
+        <div class="srv-img" style="display:grid; grid-template-columns:1fr 1fr; gap:4px; aspect-ratio:4/3; overflow:hidden;">
+          <img src="https://ik.imagekit.io/h6dbnznrl/1.webp?tr=f-webp,w-300,q-85" alt="Social content" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          <img src="https://ik.imagekit.io/h6dbnznrl/8.webp?tr=f-webp,w-300,q-85" alt="Social content" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          <img src="https://ik.imagekit.io/h6dbnznrl/10.webp?tr=f-webp,w-300,q-85" alt="Social content" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" />
+          <img src="https://ik.imagekit.io/h6dbnznrl/11.webp?tr=f-webp,w-300,q-85" alt="Social content" loading="lazy" style="width:100%; height:100%; object-fit:cover; display:block;" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICE 05 — PERFORMANCE -->
+  <section class="srv-row srv-row--ivory" data-section-theme="light" aria-labelledby="srv-05">
+    <span class="srv-row__bg-num" aria-hidden="true">05</span>
+    <div class="srv-row__inner">
+      <div>
+        <span class="srv-row__eyebrow reveal">05 / PERFORMANCE</span>
+        <h2 class="srv-row__h2 reveal reveal-delay-1" id="srv-05">Turn attention into reservations.</h2>
+        <p class="srv-row__body reveal reveal-delay-2">
+          Content strategy and paid media that turns an engaged social audience into actual customers. We work backwards from your commercial goal — tables filled, orders placed, brand preference built.
+        </p>
+        <div class="srv-tags reveal reveal-delay-3">
+          <span class="srv-tag">Paid Media</span>
+          <span class="srv-tag">Performance Campaigns</span>
+          <span class="srv-tag">Content Strategy</span>
+        </div>
+      </div>
+      <div class="reveal-image">
+        <img class="srv-img"
+             src="https://ik.imagekit.io/h6dbnznrl/13.jpg?tr=f-webp,w-900,ar-4-3,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/13.jpg?tr=f-webp,w-600,ar-4-3,q-85 600w,
+                     https://ik.imagekit.io/h6dbnznrl/13.jpg?tr=f-webp,w-900,ar-4-3,q-85 900w"
+             sizes="(max-width:767px) 100vw, 55vw"
+             alt="Restaurant table — performance" loading="lazy" width="900" height="675" />
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="srv-process" data-section-theme="light">
+    <div class="srv-process-inner">
+      <h2 class="srv-process__h2 reveal">What working with us actually looks like.</h2>
+      <div class="srv-steps">
+        <div class="srv-step reveal">
+          <span class="srv-step__num">01</span>
+          <h3 class="srv-step__title">Understand</h3>
+          <p class="srv-step__body">We study your restaurant, your crowd, your market position, and what content is working for similar venues right now.</p>
+        </div>
+        <div class="srv-step reveal reveal-delay-1">
+          <span class="srv-step__num">02</span>
+          <h3 class="srv-step__title">Brief</h3>
+          <p class="srv-step__body">One shared brief. What we shoot, what the campaign achieves, and what success looks like — agreed before we touch a camera.</p>
+        </div>
+        <div class="srv-step reveal reveal-delay-2">
+          <span class="srv-step__num">03</span>
+          <h3 class="srv-step__title">Produce</h3>
+          <p class="srv-step__body">Photography, reels, and campaign content produced with full creative control and post-production included.</p>
+        </div>
+        <div class="srv-step reveal reveal-delay-3">
+          <span class="srv-step__num">04</span>
+          <h3 class="srv-step__title">Distribute</h3>
+          <p class="srv-step__body">Social scheduling, influencer coordination, festival calendar, and paid amplification where it makes commercial sense.</p>
+        </div>
+        <div class="srv-step reveal reveal-delay-3">
+          <span class="srv-step__num">05</span>
+          <h3 class="srv-step__title">Review</h3>
+          <p class="srv-step__body">Monthly review of what performed and what we do differently next month. The work doesn't stop at delivery.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROOF -->
+  <section class="srv-proof" data-section-theme="dark">
+    <div class="srv-proof-inner">
+      <div>
+        <span class="srv-proof__eyebrow reveal">PROOF · SHAKE PLUS</span>
+        <span class="srv-proof__num reveal reveal-delay-1">₹2,00,000</span>
+        <span class="srv-proof__sublabel reveal reveal-delay-1">APPROXIMATELY, IN ONE DAY</span>
+        <div class="srv-proof__rule reveal reveal-delay-2"></div>
+        <p class="srv-proof__body reveal reveal-delay-2">
+          One idea. One micro-influencer campaign. One day that generated approximately ₹2,00,000 in sales for Shake Plus. We don't claim a return on ad spend. We show you what happened when the door opened.
+        </p>
+        <a href="work/2-lakh-one-day.html" class="underline-cta underline-cta--ivory reveal reveal-delay-3">
+          Read the campaign story →
+        </a>
+      </div>
+      <div class="reveal-image" style="display:flex; align-items:center; justify-content:center;">
+        <div style="width:min(calc(50vw - 80px), 380px); aspect-ratio:9/16; max-height:70vh; overflow:hidden;">
+          <video muted loop playsinline
+                 poster="https://ik.imagekit.io/h6dbnznrl/DSC07233.jpg?tr=f-webp,w-400,q-80"
+                 data-src="https://ik.imagekit.io/h6dbnznrl/VID_20251009_234052_925.mp4"
+                 style="width:100%; height:100%; object-fit:cover; display:block;"
+                 aria-label="Campaign video">
+          </video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="srv-cta" data-section-theme="dark">
+    <div class="srv-cta__glow" aria-hidden="true"></div>
+    <div class="srv-cta__inner">
+      <span class="srv-cta__eyebrow reveal">START A PROJECT</span>
+      <h2 class="srv-cta__h2 reveal reveal-delay-1">Ready to build your content system?</h2>
+      <p class="srv-cta__sub reveal reveal-delay-2">One conversation. We'll tell you exactly what we'd do for your restaurant.</p>
+      <div class="srv-cta__btns reveal reveal-delay-3">
+        <a href="contact.html" class="srv-cta__btn srv-cta__btn--brass">Start a Project →</a>
+        <a href="https://wa.me/917296902012" target="_blank" rel="noopener" class="srv-cta__btn srv-cta__btn--ivory">WhatsApp →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+      <p class="footer-tagline">Hospitality Creative Studio</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html">Capabilities</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="https://wa.me/917296902012" target="_blank" rel="noopener">+91 72969 02012</a>
+      <span>Nathdwara, Rajasthan</span>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 3dotcreatives · Nathdwara, Rajasthan</span></div>
+</footer>
+<a href="https://wa.me/917296902012" target="_blank" rel="noopener" class="whatsapp-sticky" aria-label="WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+</a>
+
+<script src="js/main.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var els=document.querySelectorAll('.reveal,.reveal-image');
+  var obs=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){en.target.classList.add('is-visible');obs.unobserve(en.target);}});},{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  els.forEach(function(el){obs.observe(el);});
+  var vids=document.querySelectorAll('video[data-src]');
+  var vObs=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){var v=en.target;v.src=v.dataset.src;v.load();v.play().catch(function(){});vObs.unobserve(v);}});},{rootMargin:'200px 0px'});
+  vids.forEach(function(v){vObs.observe(v);});
+}());
+</script>
+</body>
+</html>

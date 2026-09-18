@@ -1,0 +1,1520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="3DotCreatives — Luxury Hospitality Media House. We build desire, distribution and direct bookings for heritage palaces, luxury resorts and boutique hotels across India." />
+  <meta name="keywords" content="luxury hotel photography, heritage hotel marketing, hospitality content production, hotel videography India, Rajasthan hotel films, luxury resort branding" />
+  <meta property="og:title" content="3DotCreatives — Luxury Hospitality Media House" />
+  <meta property="og:description" content="We don't create content. We create desire, distribution and demand for luxury hotels." />
+  <title>3DotCreatives — Luxury Hospitality Media House</title>
+  <link rel="preconnect" href="https://res.cloudinary.com" />
+  <link rel="dns-prefetch" href="https://res.cloudinary.com" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="preload" as="video" href="https://res.cloudinary.com/dtymagpoi/video/upload/Backgroundvideo_z4c8nl.mp4" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════ CUSTOM CURSOR ═══════════════════════════════ -->
+  <div class="cursor" id="cursor">
+    <div class="cursor-inner"></div>
+    <div class="cursor-text" id="cursorText"></div>
+  </div>
+
+  <!-- ═══════════════════════════════ LOADER ═══════════════════════════════ -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <img src="3dotcreatives'logo.png" alt="3DotCreatives" class="loader-logo-img" />
+      </div>
+      <div class="loader-line"></div>
+      <p class="loader-subtitle">Crafting Luxury Experiences</p>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ NAVIGATION ═══════════════════════════════ -->
+  <nav class="nav" id="nav">
+    <div class="nav-logo">
+      <a href="#hero" id="nav-logo-link">
+        <img src="3dotcreatives'logo.png" alt="3DotCreatives" class="nav-logo-img" />
+      </a>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#properties" class="nav-link" data-cursor="Explore">Properties</a></li>
+      <li><a href="#filmvault" class="nav-link" data-cursor="Watch">Films</a></li>
+      <li><a href="#growth" class="nav-link" data-cursor="Discover">Growth</a></li>
+      <li><a href="#eshora" class="nav-link nav-eshora" data-cursor="Enter">Eshora</a></li>
+      <li><a href="#journal" class="nav-link" data-cursor="Read">Journal</a></li>
+      <li><a href="#contact" class="nav-link nav-cta" data-cursor="Connect">Contact</a></li>
+    </ul>
+    <button class="nav-menu-btn" id="menuBtn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <button class="mobile-close" id="mobileClose">✕</button>
+    <div class="mobile-menu-logo">
+      <img src="3dotcreatives'logo.png" alt="3DotCreatives" class="mobile-logo-img" />
+    </div>
+    <ul>
+      <li><a href="#properties" class="mobile-nav-link" onclick="closeMobileMenu()">Properties</a></li>
+      <li><a href="#filmvault" class="mobile-nav-link" onclick="closeMobileMenu()">Films</a></li>
+      <li><a href="#growth" class="mobile-nav-link" onclick="closeMobileMenu()">Growth</a></li>
+      <li><a href="#eshora" class="mobile-nav-link" onclick="closeMobileMenu()">Eshora</a></li>
+      <li><a href="#journal" class="mobile-nav-link" onclick="closeMobileMenu()">Journal</a></li>
+      <li><a href="#contact" class="mobile-nav-link" onclick="closeMobileMenu()">Contact</a></li>
+    </ul>
+    <div class="mobile-menu-contact">
+      <a href="mailto:team@3dotcreatives.in" class="mobile-contact-link">team@3dotcreatives.in</a>
+      <a href="https://wa.me/917296902012" class="mobile-contact-link" target="_blank" rel="noopener">+91 72969 02012</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ HERO SECTION ═══════════════════════════════ -->
+  <section class="hero" id="hero">
+    <div class="hero-video-wrap">
+      <video class="hero-video" id="heroVideo" autoplay muted loop playsinline preload="auto" fetchpriority="high">
+        <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Backgroundvideo_z4c8nl.mp4" type="video/mp4" />
+      </video>
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-eyebrow">Luxury Hospitality Media House</div>
+      <h1 class="hero-title">
+        <span class="line" data-delay="0.1">We Build Desire,</span>
+        <span class="line italic" data-delay="0.3">Distribution</span>
+        <span class="line" data-delay="0.5">&amp; Direct Bookings.</span>
+      </h1>
+      <p class="hero-sub">Luxury hotels don't sell rooms. They sell experiences.<br>We create the experiences worth selling.</p>
+      <div class="hero-btns">
+        <a href="#filmvault" class="btn btn-primary" id="watchFilmsBtn" data-cursor="Watch">Watch Our Films</a>
+        <a href="#properties" class="btn btn-ghost" id="exploreBtn" data-cursor="Explore">Explore Properties</a>
+      </div>
+    </div>
+
+    <div class="hero-scroll-hint">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+
+    <div class="hero-sound-btn" id="soundBtn" title="Toggle Sound">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+        <line x1="23" y1="9" x2="17" y2="15" id="muteX1"></line>
+        <line x1="17" y1="9" x2="23" y2="15" id="muteX2"></line>
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PHILOSOPHY STRIP ═══════════════════════════════ -->
+  <section class="marquee-strip">
+    <div class="marquee-track">
+      <span>Cinematic Films</span><span class="dot-sep">·</span>
+      <span>Heritage Photography</span><span class="dot-sep">·</span>
+      <span>Brand Storytelling</span><span class="dot-sep">·</span>
+      <span>Growth Strategy</span><span class="dot-sep">·</span>
+      <span>Social Architecture</span><span class="dot-sep">·</span>
+      <span>Direct Bookings</span><span class="dot-sep">·</span>
+      <span>Demand Creation</span><span class="dot-sep">·</span>
+      <span>Cinematic Films</span><span class="dot-sep">·</span>
+      <span>Heritage Photography</span><span class="dot-sep">·</span>
+      <span>Brand Storytelling</span><span class="dot-sep">·</span>
+      <span>Growth Strategy</span><span class="dot-sep">·</span>
+      <span>Social Architecture</span><span class="dot-sep">·</span>
+      <span>Direct Bookings</span><span class="dot-sep">·</span>
+      <span>Demand Creation</span><span class="dot-sep">·</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ TRUSTED BY ═══════════════════════════════ -->
+  <section class="trusted section-pad">
+    <div class="container">
+      <p class="trusted-label">Trusted By Heritage, Boutique &amp; Luxury Hospitality Brands</p>
+      <div class="trusted-logos">
+        <div class="trusted-logo" data-cursor="Open Story" onclick="openPropertyStory('chomu')">Chomu Palace</div>
+        <div class="trusted-logo" data-cursor="Open Story" onclick="openPropertyStory('alsisar')">Alsisar Mahal</div>
+        <div class="trusted-logo" data-cursor="Open Story" onclick="openPropertyStory('badnore')">Badnore Haveli</div>
+        <div class="trusted-logo" data-cursor="Open Story" onclick="openPropertyStory('chandravilla')">Chandravilla</div>
+        <div class="trusted-logo" data-cursor="Open Story" onclick="openPropertyStory('justa')">Justa Spectrum</div>
+        <div class="trusted-logo" data-cursor="Open Story" onclick="openPropertyStory('radisson')">Radisson</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PROPERTIES MAP ═══════════════════════════════ -->
+  <section class="properties-map section-pad" id="properties">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Portfolio</span>
+        <h2 class="section-title">Properties We've<br><em>Touched</em></h2>
+        <p class="section-sub">Each property is a story. Each story builds a legacy.</p>
+      </div>
+
+      <div class="map-container">
+        <div class="india-map-wrap">
+          <div class="india-map-svg-wrap">
+<svg class="india-map-img" viewBox="0 0 420 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Properties across India">
+  <defs>
+    <radialGradient id="mapGlow" cx="40%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#c9a96e" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#0a0907" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="420" height="500" fill="#0f0e0b"/>
+  <rect width="420" height="500" fill="url(#mapGlow)"/>
+  <path d="M170,30 L200,25 L240,28 L270,40 L290,55 L305,80 L310,105
+           L295,125 L300,148 L320,168 L330,195 L325,220 L310,238
+           L295,255 L280,278 L265,305 L248,328 L230,352 L215,375
+           L205,395 L198,415 L192,432 L185,415 L175,395 L165,378
+           L150,355 L135,332 L120,308 L105,285 L95,262 L88,240
+           L82,215 L80,190 L85,165 L95,142 L110,122 L118,100
+           L125,80 L135,60 L150,42 Z"
+        fill="none" stroke="#c9a96e" stroke-width="0.8" stroke-opacity="0.35"/>
+  <line x1="0" y1="166" x2="420" y2="166" stroke="#c9a96e" stroke-width="0.3" stroke-opacity="0.08"/>
+  <line x1="0" y1="333" x2="420" y2="333" stroke="#c9a96e" stroke-width="0.3" stroke-opacity="0.08"/>
+  <line x1="140" y1="0" x2="140" y2="500" stroke="#c9a96e" stroke-width="0.3" stroke-opacity="0.08"/>
+  <line x1="280" y1="0" x2="280" y2="500" stroke="#c9a96e" stroke-width="0.3" stroke-opacity="0.08"/>
+  <text x="210" y="490" font-size="7" fill="#c9a96e" fill-opacity="0.3" text-anchor="middle" font-family="Inter,sans-serif" letter-spacing="0.15em">INDIA</text>
+</svg>
+</div>
+          <div class="map-pin" style="left:28%;top:32%;" data-property="chomu" data-cursor="Explore">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Chomu Palace</div>
+          </div>
+          <div class="map-pin" style="left:26%;top:30%;" data-property="alsisar" data-cursor="Explore">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Alsisar Mahal</div>
+          </div>
+          <div class="map-pin" style="left:30%;top:36%;" data-property="badnore" data-cursor="Explore">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Badnore Haveli</div>
+          </div>
+          <div class="map-pin" style="left:31%;top:39%;" data-property="chandravilla" data-cursor="Explore">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Chandravilla</div>
+          </div>
+          <div class="map-pin" style="left:29%;top:34%;" data-property="justa" data-cursor="Explore">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Justa Spectrum</div>
+          </div>
+          <div class="map-pin" style="left:33%;top:31%;" data-property="radisson" data-cursor="Explore">
+            <div class="pin-dot"></div>
+            <div class="pin-label">Radisson</div>
+          </div>
+        </div>
+        <!-- Property preview card -->
+        <div class="map-preview" id="mapPreview">
+          <div class="map-preview-media">
+            <video class="map-preview-video" id="mapPreviewVideo" muted loop playsinline></video>
+            <img class="map-preview-img" id="mapPreviewImg" src="" alt="" />
+            <div class="map-preview-placeholder">
+              <span>Select a property on the map</span>
+            </div>
+          </div>
+          <div class="map-preview-info">
+            <h3 class="map-preview-name" id="mapPreviewName">Select a property</h3>
+            <div class="map-preview-tags" id="mapPreviewTags"></div>
+            <a class="map-preview-cta" id="mapPreviewCta" href="#" data-cursor="Open Story">Open Story →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FEATURED PROPERTY ═══════════════════════════════ -->
+  <section class="featured-property" id="featuredProperty">
+    <div class="fp-media">
+      <video autoplay muted loop playsinline class="fp-video" preload="metadata">
+        <source src="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla_qpohmm.mp4" type="video/mp4" />
+      </video>
+      <div class="fp-overlay"></div>
+    </div>
+    <div class="fp-content">
+      <span class="fp-eyebrow">Featured Property · 08 Films</span>
+      <h2 class="fp-title">Chandravilla</h2>
+      <div class="fp-services">
+        <span>Cinematic Film Series</span>
+        <span>Photography</span>
+        <span>Social Strategy</span>
+        <span>Brand Storytelling</span>
+        <span>Growth Strategy</span>
+      </div>
+      <p class="fp-desc">A boutique sanctuary. Eight films. Four shoot days. The most comprehensively documented luxury villa in Rajasthan — built to drive desire and direct bookings for years.</p>
+      <div class="fp-action-row">
+        <a href="#" class="btn btn-gold" data-cursor="Open Story" onclick="openPropertyStory('chandravilla');return false;">Open Full Story →</a>
+        <a href="#filmvault" class="btn btn-ghost" data-cursor="Watch">Watch All Films</a>
+      </div>
+    </div>
+  </section>
+
+  
+  <!-- ═══════════════════════════════ CHANDRAVILLA KOTHAIRA — EDITORIAL GALLERY ═══════════════════════════════ -->
+  <section class="cv-editorial" id="chandravilla-editorial">
+    <div class="container">
+      <div class="cve-header">
+        <span class="section-eyebrow">Visual Anthology · Chandravilla Kothaira</span>
+        <h2 class="cve-title">Eight Films.<br><em>One Sanctuary.</em></h2>
+        <p class="cve-sub">The most comprehensively documented luxury villa in Rajasthan.<br>Forty-two assets. Four shoot days. A visual identity built to endure.</p>
+      </div>
+    </div>
+
+    <!-- Row 1: Hero wide + Portrait -->
+    <div class="cve-grid">
+      <div class="cve-row cve-row--hero">
+        <div class="cve-cell cve-cell--large">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Chandravilla — Morning Arrival" loading="lazy" />
+          <div class="cve-caption">Morning Arrival · Chandravilla</div>
+        </div>
+        <div class="cve-cell cve-cell--portrait">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_8/q_auto/f_jpg/Over_All_sgvroz.jpg" alt="Chandravilla — The Courtyard" loading="lazy" />
+          <div class="cve-caption">The Courtyard</div>
+        </div>
+      </div>
+
+      <!-- Editorial Pullquote -->
+      <div class="cve-pullquote">
+        <blockquote>
+          <em>"Not a photoshoot.<br>A complete visual identity system<br>built from the ground up."</em>
+        </blockquote>
+        <cite>— 3DotCreatives, Chandravilla Production Notes</cite>
+      </div>
+
+      <!-- Row 2: Triptych -->
+      <div class="cve-row cve-row--trio">
+        <div class="cve-cell">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/Sequence_01_1_h3pfpy.jpg" alt="Chandravilla — Sequence I" loading="lazy" />
+          <div class="cve-caption">Sequence I · The Approach</div>
+        </div>
+        <div class="cve-cell cve-cell--tall">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_5/q_auto/f_jpg/Chandra_Villaamp4_d5sdzb.jpg" alt="Chandravilla — The Experience Film" loading="lazy" />
+          <div class="cve-caption">The Experience Film</div>
+        </div>
+        <div class="cve-cell">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_6/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Chandravilla — Architecture" loading="lazy" />
+          <div class="cve-caption">Architecture · Evening Light</div>
+        </div>
+      </div>
+
+      <!-- Row 3: Cinematic panorama -->
+      <div class="cve-row cve-row--wide">
+        <div class="cve-cell cve-cell--panorama">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_2/q_auto/f_jpg/Over_All_sgvroz.jpg" alt="Chandravilla — Grand Film Overview" loading="lazy" />
+          <div class="cve-panorama-label">
+            <span class="cve-panorama-eye">The Grand Film</span>
+            <span class="cve-panorama-title">Chandravilla — Complete Cinematic Production</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: BTS Pair + stat side -->
+      <div class="cve-row cve-row--bts">
+        <div class="cve-cell cve-cell--bts">
+          <img src="Chandravillakotharia/images/chandravillanightview.JPG" alt="Chandravilla — Night Vista" loading="lazy" />
+          <div class="cve-badge">Behind The Scenes</div>
+          <div class="cve-caption">Production Day · Technical Rig</div>
+        </div>
+        <div class="cve-cell cve-cell--bts">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_2/q_auto/f_jpg/chandravilla02_lv8rya.jpg" alt="Chandravilla — Camera Ops" loading="lazy" />
+          <div class="cve-badge">Behind The Scenes</div>
+          <div class="cve-caption">Camera Operations · Sunrise Setup</div>
+        </div>
+        <div class="cve-bts-manifesto">
+          <p>"We were at Chandravilla before the sun rose. We left after the stars appeared. Four days. Eight films. Forty-two assets. One story told the way it deserved to be."</p>
+          <span>— Production Notes, Chandravilla Kothaira</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats + CTA bar -->
+    <div class="cve-footer container">
+      <div class="cve-stats">
+        <div class="cve-stat"><span class="cve-stat-num">08</span><span class="cve-stat-label">Films Produced</span></div>
+        <div class="cve-stat"><span class="cve-stat-num">42+</span><span class="cve-stat-label">Assets Created</span></div>
+        <div class="cve-stat"><span class="cve-stat-num">04</span><span class="cve-stat-label">Shoot Days</span></div>
+        <div class="cve-stat"><span class="cve-stat-num">∞</span><span class="cve-stat-label">Seasons Of Use</span></div>
+      </div>
+      <a href="#" class="btn btn-gold" data-cursor="Open Story" onclick="openPropertyStory('chandravilla');return false;">Open Full Story →</a>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CHANDRAVILLA — REAL PHOTOGRAPHY ═══════════════════════════════ -->
+  <section class="cv-photography" id="chandravilla-photography">
+    <div class="container">
+      <div class="cvp-header">
+        <span class="section-eyebrow">The Real Sanctuary · Photography Collection</span>
+        <h2 class="cvp-title">Where The Mountains<br><em>Meet Mornings.</em></h2>
+        <p class="cvp-sub">Raw, unfiltered moments from Chandravilla Kothaira — Rajasthan's most intimate luxury villa nestled in the Aravalli hills.</p>
+      </div>
+    </div>
+
+    <!-- Cinematic photo layout -->
+    <div class="cvp-grid">
+
+      <!-- Row 1: Full-width hero shot -->
+      <div class="cvp-row cvp-row--hero">
+        <div class="cvp-cell cvp-cell--full" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/chandravillamountainview.png" alt="Chandravilla — Aravalli Mountain View" loading="lazy" />
+          <div class="cvp-caption-overlay">
+            <span class="cvp-caption-eye">The View</span>
+            <span class="cvp-caption-text">Aravalli Mountains · Kotharia, Rajasthan</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 2: Night + Portrait -->
+      <div class="cvp-row cvp-row--split">
+        <div class="cvp-cell cvp-cell--dark" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/chandravillanightview.JPG" alt="Chandravilla — Illuminated Night Vista" loading="lazy" />
+          <div class="cvp-label">
+            <span>Dusk to Night</span>
+            <p>The villa glows at golden hour</p>
+          </div>
+        </div>
+        <div class="cvp-cell cvp-cell--portrait" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/serenitychair.png" alt="Chandravilla — Royal Serenity Chair" loading="lazy" />
+          <div class="cvp-label">
+            <span>A Touch of Royal Serenity</span>
+            <p>Heritage-crafted interiors</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pullquote -->
+      <div class="cvp-pullquote">
+        <blockquote>"Wake up to birdsong.<br>Fall asleep to Aravalli silence.<br><em>This is not a stay. It is a story."</em></blockquote>
+      </div>
+
+      <!-- Row 3: Triptych -->
+      <div class="cvp-row cvp-row--trio">
+        <div class="cvp-cell" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/serenitybad.png" alt="Chandravilla — Crafted Bedroom" loading="lazy" />
+          <div class="cvp-label">
+            <span>Crafted for Calm</span>
+            <p>Each room, a sanctuary</p>
+          </div>
+        </div>
+        <div class="cvp-cell cvp-cell--tall" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/bird&view.png" alt="Chandravilla — Nature & Balcony" loading="lazy" />
+          <div class="cvp-label">
+            <span>Not Just a Stay</span>
+            <p>A story with nature</p>
+          </div>
+        </div>
+        <div class="cvp-cell" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/teracotapaintings.jpg" alt="Chandravilla — Terracota Folk Art" loading="lazy" />
+          <div class="cvp-label">
+            <span>Rajasthani Heritage Art</span>
+            <p>Terracota folk sculpture</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Row 4: Wide pair -->
+      <div class="cvp-row cvp-row--pair">
+        <div class="cvp-cell" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/birdpic.jpg" alt="Chandravilla — Resident White Dove" loading="lazy" />
+          <div class="cvp-label">
+            <span>Wild & Gentle</span>
+            <p>The villa's feathered residents</p>
+          </div>
+        </div>
+        <div class="cvp-cell" data-cursor="Feel">
+          <img src="Chandravillakotharia/images/dogpic.JPG" alt="Chandravilla — Villa Companion" loading="lazy" />
+          <div class="cvp-label">
+            <span>Villa Companion</span>
+            <p>Welcome to a living home</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="cvp-footer container">
+      <p class="cvp-footer-text">Every corner of Chandravilla Kothaira holds a story worth telling.<br>We documented all of them.</p>
+      <a href="#" class="btn btn-gold" data-cursor="Open Story" onclick="openPropertyStory('chandravilla');return false;">Explore The Full Story →</a>
+    </div>
+  </section>
+
+<!-- ═══════════════════════════════ PROPERTY SHOWCASE CARDS ═══════════════════════════════ -->
+  <section class="property-cards section-pad">
+    <div class="container">
+      <div class="pc-grid">
+
+        <article class="pc-card" data-property="chomu" data-cursor="Open Story" onclick="openPropertyStory('chomu')">
+          <div class="pc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_2/q_auto/f_jpg/Chomu_Palce_dv1e8w.jpg" alt="Chomu Palace" loading="lazy" />
+            <video class="pc-hover-video" muted loop playsinline>
+              <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Chomu_Palce_dv1e8w.mp4" type="video/mp4" />
+            </video>
+            <div class="pc-overlay"></div>
+          </div>
+          <div class="pc-info">
+            <span class="pc-tag">Heritage Palace · Jaipur</span>
+            <h3 class="pc-name">Chomu Palace</h3>
+            <div class="pc-deliverables">
+              <span>Film</span><span>Photography</span><span>Campaigns</span>
+            </div>
+            <div class="pc-intelligence">
+              <span>Wedding Market</span>
+              <span>Heritage Experience</span>
+              <span>International Travelers</span>
+            </div>
+          </div>
+          <div class="pc-hover-cta">Open Story →</div>
+        </article>
+
+        <article class="pc-card pc-card--tall" data-property="alsisar" data-cursor="Open Story" onclick="openPropertyStory('alsisar')">
+          <div class="pc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/Alsisarmahal_kvzjex.jpg" alt="Alsisar Mahal" loading="lazy" />
+            <video class="pc-hover-video" muted loop playsinline>
+              <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Alsisarmahal_kvzjex.mp4" type="video/mp4" />
+            </video>
+            <div class="pc-overlay"></div>
+          </div>
+          <div class="pc-info">
+            <span class="pc-tag">Royal Fort · Shekhawati</span>
+            <h3 class="pc-name">Alsisar Mahal</h3>
+            <div class="pc-deliverables">
+              <span>Film</span><span>Drone</span><span>Brand</span>
+            </div>
+            <div class="pc-intelligence">
+              <span>Desert Tourism</span>
+              <span>Heritage Hotels</span>
+              <span>Drone Production</span>
+            </div>
+          </div>
+          <div class="pc-hover-cta">Open Story →</div>
+        </article>
+
+        <article class="pc-card" data-property="badnore" data-cursor="Open Story" onclick="openPropertyStory('badnore')">
+          <div class="pc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/Backgroundvideo_z4c8nl.jpg" alt="Badnore Haveli" loading="lazy" />
+            <div class="pc-overlay"></div>
+          </div>
+          <div class="pc-info">
+            <span class="pc-tag">Royal Haveli · Rajasthan</span>
+            <h3 class="pc-name">Badnore Haveli</h3>
+            <div class="pc-deliverables">
+              <span>Photography</span><span>Social</span><span>Strategy</span>
+            </div>
+            <div class="pc-intelligence">
+              <span>Boutique Travelers</span>
+              <span>Cultural Tourism</span>
+              <span>Visual Identity</span>
+            </div>
+          </div>
+          <div class="pc-hover-cta">Open Story →</div>
+        </article>
+
+        <article class="pc-card" data-property="chandravilla" data-cursor="Open Story" onclick="openPropertyStory('chandravilla')">
+          <div class="pc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Chandravilla" loading="lazy" />
+            <video class="pc-hover-video" muted loop playsinline>
+              <source src="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla_qpohmm.mp4" type="video/mp4" />
+            </video>
+            <div class="pc-overlay"></div>
+          </div>
+          <div class="pc-info">
+            <span class="pc-tag">Boutique Luxury · Kotharia</span>
+            <h3 class="pc-name">Chandravilla</h3>
+            <div class="pc-deliverables">
+              <span>8 Films</span><span>Photography</span><span>Growth</span>
+            </div>
+            <div class="pc-intelligence">
+              <span>42+ Assets</span>
+              <span>Direct Bookings</span>
+              <span>4 Shoot Days</span>
+            </div>
+          </div>
+          <div class="pc-hover-cta">Open Story →</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FILM VAULT ═══════════════════════════════ -->
+  <section class="filmvault section-pad" id="filmvault">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">The Film Vault</span>
+        <h2 class="section-title">Every Frame<br><em>Tells A Story</em></h2>
+        <p class="section-sub">11 films. 6 properties. Hover to preview. Click to watch.</p>
+      </div>
+
+      <!-- Heritage Collection -->
+      <div class="fv-category">
+        <div class="fv-category-header">
+          <span class="fv-cat-label">Heritage Collection</span>
+          <span class="fv-cat-count">03 Films</span>
+        </div>
+        <div class="fv-row">
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Alsisarmahal_kvzjex.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/Alsisarmahal_kvzjex.jpg" alt="Alsisar Mahal Film" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Alsisarmahal_kvzjex.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Alsisar Mahal</h4>
+              <span>Heritage Cinematic Film · Drone Production · 2024</span>
+            </div>
+          </div>
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Chomu_Palce_dv1e8w.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_2/q_auto/f_jpg/Chomu_Palce_dv1e8w.jpg" alt="Chomu Palace Film" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Chomu_Palce_dv1e8w.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Chomu Palace</h4>
+              <span>Heritage Royal Film · Campaign Production · 2024</span>
+            </div>
+          </div>
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Backgroundvideo_z4c8nl.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/Backgroundvideo_z4c8nl.jpg" alt="Badnore Haveli Film" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Backgroundvideo_z4c8nl.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Badnore Haveli</h4>
+              <span>Haveli Cinematic Story · Social Campaign · 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boutique Collection -->
+      <div class="fv-category">
+        <div class="fv-category-header">
+          <span class="fv-cat-label">Boutique Collection — Chandravilla</span>
+          <span class="fv-cat-count">03 Films</span>
+        </div>
+        <div class="fv-row">
+          <div class="fv-item fv-item--featured" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Over_All_sgvroz.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Chandravilla Grand Film" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla_qpohmm.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+              <div class="fv-featured-badge">Grand Film</div>
+            </div>
+            <div class="fv-meta">
+              <h4>Chandravilla — The Grand Film</h4>
+              <span>Complete Cinematic Production · Full Property Overview · 2024</span>
+            </div>
+          </div>
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Sequence_01_1_h3pfpy.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Chandravilla Sequence" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sequence_01_1_h3pfpy.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Chandravilla — The Sequence</h4>
+              <span>Cinematic Edit · Luxury Moments · 2024</span>
+            </div>
+          </div>
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Chandra_Villaamp4_d5sdzb.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Chandravilla Experience" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Chandra_Villaamp4_d5sdzb.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Chandravilla — The Experience</h4>
+              <span>Guest Experience Film · Atmosphere Edit · 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Luxury Resort Collection -->
+      <div class="fv-category">
+        <div class="fv-category-header">
+          <span class="fv-cat-label">Luxury Resort Collection</span>
+          <span class="fv-cat-count">02 Films</span>
+        </div>
+        <div class="fv-row fv-row--two">
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/spectrum_mx7r9h.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/spectrum_mx7r9h.jpg" alt="Justa Spectrum Film" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/spectrum_mx7r9h.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Justa Spectrum</h4>
+              <span>Modern Luxury Film · Urban Hospitality · 2024</span>
+            </div>
+          </div>
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/radddison_kecksg.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/radddison_kecksg.jpg" alt="Radisson Film" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/radddison_kecksg.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Radisson</h4>
+              <span>International Luxury Film · Brand Production · 2024</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BTS Collection -->
+      <div class="fv-category fv-category--bts">
+        <div class="fv-category-header">
+          <span class="fv-cat-label">BTS Collection — Behind The Camera</span>
+          <span class="fv-cat-count">03 Clips</span>
+        </div>
+        <div class="fv-row">
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla02_lv8rya.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_2/q_auto/f_jpg/Sequence_01-1_gp67ix.jpg" alt="BTS Chandravilla" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla02_lv8rya.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Chandravilla — Production Day</h4>
+              <span>BTS · Behind The Camera · Shoot Documentation</span>
+            </div>
+          </div>
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Sequence_01-1_gp67ix.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla01_tvbmhq.jpg" alt="BTS Heritage Shoot" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sequence_01-1_gp67ix.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Heritage Shoot Day</h4>
+              <span>BTS · Camera Operations · Location Scouting</span>
+            </div>
+          </div>
+          <div class="fv-item" data-cursor="Watch" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla01_tvbmhq.mp4">
+            <div class="fv-thumb">
+              <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_2/q_auto/f_jpg/Sequence_01-1_gp67ix.jpg" alt="BTS Villa Sequences" loading="lazy" />
+              <video class="fv-preview-vid" muted loop playsinline>
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla01_tvbmhq.mp4" type="video/mp4" />
+              </video>
+              <div class="fv-play"><svg viewBox="0 0 24 24"><polygon points="5,3 19,12 5,21"/></svg></div>
+            </div>
+            <div class="fv-meta">
+              <h4>Villa Sequences — Setup</h4>
+              <span>BTS · Rig Setup · Technical Production</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ VIDEO LIGHTBOX ═══════════════════════════════ -->
+  <div class="lightbox" id="lightbox">
+    <button class="lightbox-close" id="lightboxClose">✕</button>
+    <video class="lightbox-video" id="lightboxVideo" controls>
+      <source id="lightboxSource" src="" type="video/mp4" />
+    </video>
+  </div>
+
+  <!-- ═══════════════════════════════ FLOATING GALLERY ═══════════════════════════════ -->
+  <section class="floating-gallery section-pad" id="gallery">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Visual Archive</span>
+        <h2 class="section-title">Every Shot<br><em>Is A Statement</em></h2>
+        <p class="section-sub">Hover to preview. Click to explore each property story.</p>
+      </div>
+    </div>
+    <div class="float-gallery-wrap" id="floatGallery">
+
+      <!-- Cluster 1: Heritage -->
+      <div class="float-item fi-1" data-cursor="Open Story" data-depth="1" data-property="chomu" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Chomu_Palce_dv1e8w.mp4" style="--dx:0px;--dy:0px">
+        <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_5/q_auto/f_jpg/Chomu_Palce_dv1e8w.jpg" alt="Heritage Palace" loading="lazy" />
+        <div class="float-hover-reveal">
+          <div class="fhr-cluster">Heritage Collection</div>
+          <div class="fhr-name">Chomu Palace</div>
+          <div class="fhr-services">Film · Photography · Campaigns</div>
+          <div class="fhr-cta">Open Story →</div>
+        </div>
+        <div class="float-caption">Heritage Palace · Rajasthan</div>
+      </div>
+
+      <div class="float-item fi-2" data-cursor="Open Story" data-depth="2" data-property="chandravilla" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla_qpohmm.mp4" style="--dx:30px;--dy:-20px">
+        <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_6/q_auto/f_jpg/Over_All_sgvroz.jpg" alt="Royal Luxury" loading="lazy" />
+        <div class="float-hover-reveal">
+          <div class="fhr-cluster">Boutique Collection</div>
+          <div class="fhr-name">Chandravilla</div>
+          <div class="fhr-services">8 Films · Photography · Growth</div>
+          <div class="fhr-cta">Open Story →</div>
+        </div>
+        <div class="float-caption">Royal Morning · Chandravilla</div>
+      </div>
+
+      <div class="float-item fi-3" data-cursor="Open Story" data-depth="3" data-property="chandravilla" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Over_All_sgvroz.mp4" style="--dx:-20px;--dy:10px">
+        <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Chandravilla Pool" loading="lazy" />
+        <div class="float-hover-reveal">
+          <div class="fhr-cluster">Boutique Collection</div>
+          <div class="fhr-name">Chandravilla</div>
+          <div class="fhr-services">Infinity Pool · Brand Film</div>
+          <div class="fhr-cta">Open Story →</div>
+        </div>
+        <div class="float-caption">Infinity Pool · Chandravilla</div>
+      </div>
+
+      <div class="float-item fi-4" data-cursor="Open Story" data-depth="1" data-property="alsisar" data-video="https://res.cloudinary.com/dtymagpoi/video/upload/Alsisarmahal_kvzjex.mp4" style="--dx:10px;--dy:25px">
+        <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/Alsisarmahal_kvzjex.jpg" alt="Alsisar Night" loading="lazy" />
+        <div class="float-hover-reveal">
+          <div class="fhr-cluster">Heritage Collection</div>
+          <div class="fhr-name">Alsisar Mahal</div>
+          <div class="fhr-services">Drone Film · Heritage · Brand</div>
+          <div class="fhr-cta">Open Story →</div>
+        </div>
+        <div class="float-caption">Starlit Courtyard · Alsisar</div>
+      </div>
+
+      <div class="float-item fi-5" data-cursor="Open Story" data-depth="2" data-property="radisson" style="--dx:-15px;--dy:-15px">
+        <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/radddison_kecksg.jpg" alt="Radisson Luxury Suite" loading="lazy" />
+        <div class="float-hover-reveal">
+          <div class="fhr-cluster">International Collection</div>
+          <div class="fhr-name">Radisson</div>
+          <div class="fhr-services">Cinematic Film · Brand Photography</div>
+          <div class="fhr-cta">Open Story →</div>
+        </div>
+        <div class="float-caption">Luxury Suite · Heritage</div>
+      </div>
+
+      <div class="float-item fi-6" data-cursor="Open Story" data-depth="3" data-property="badnore" style="--dx:20px;--dy:5px">
+        <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/Backgroundvideo_z4c8nl.jpg" alt="Badnore Aerial" loading="lazy" />
+        <div class="float-hover-reveal">
+          <div class="fhr-cluster">Heritage Collection</div>
+          <div class="fhr-name">Badnore Haveli</div>
+          <div class="fhr-services">Photography · Social Strategy</div>
+          <div class="fhr-cta">Open Story →</div>
+        </div>
+        <div class="float-caption">Aerial View · Badnore</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ BEFORE vs AFTER ═══════════════════════════════ -->
+  <section class="before-after section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">The Transformation</span>
+        <h2 class="section-title">We Don't Just Shoot.<br><em>We Transform.</em></h2>
+      </div>
+      <div class="ba-grid">
+        <div class="ba-card ba-before">
+          <div class="ba-label">Before</div>
+          <ul>
+            <li>Basic phone photography</li>
+            <li>No brand consistency</li>
+            <li>Generic captions</li>
+            <li>Low engagement rate</li>
+            <li>OTA dependency 90%+</li>
+            <li>No visual story</li>
+          </ul>
+        </div>
+        <div class="ba-arrow">
+          <div class="ba-arrow-inner">
+            <span>3Dot</span>
+            <div class="ba-arrow-line"></div>
+            <span>Production</span>
+          </div>
+        </div>
+        <div class="ba-card ba-after">
+          <div class="ba-label ba-label-gold">After</div>
+          <ul>
+            <li>Cinematic luxury films</li>
+            <li>Consistent visual identity</li>
+            <li>Editorial storytelling</li>
+            <li>3-5x engagement growth</li>
+            <li>Direct bookings increased</li>
+            <li>Brand desire created</li>
+          </ul>
+        </div>
+      </div>
+      <div class="ba-metrics">
+        <div class="ba-metric">
+          <span class="bam-num" data-count="340">0</span><span class="bam-sym">%</span>
+          <span class="bam-label">Avg. Engagement Growth</span>
+        </div>
+        <div class="ba-metric">
+          <span class="bam-num" data-count="20">0</span><span class="bam-sym">+</span>
+          <span class="bam-label">Luxury Properties Served</span>
+        </div>
+        <div class="ba-metric">
+          <span class="bam-num" data-count="500">0</span><span class="bam-sym">+</span>
+          <span class="bam-label">Luxury Assets Produced</span>
+        </div>
+        <div class="ba-metric">
+          <span class="bam-num" data-count="10">0</span><span class="bam-sym">M+</span>
+          <span class="bam-label">Content Views Generated</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ GUEST JOURNEY ═══════════════════════════════ -->
+  <section class="guest-journey section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">A Day In The Journey</span>
+        <h2 class="section-title">We Capture Every<br><em>Emotion</em></h2>
+      </div>
+      <div class="gj-timeline">
+        <div class="gj-item" data-cursor="Feel">
+          <div class="gj-time">05:30</div>
+          <div class="gj-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_5/q_auto/f_jpg/Chomu_Palce_dv1e8w.jpg" alt="Sunrise" loading="lazy" />
+          </div>
+          <div class="gj-content">
+            <h4>Sunrise Rituals</h4>
+            <p>Palace gates open. Golden light floods the courtyard. We're already there, capturing the moment before the moment.</p>
+          </div>
+        </div>
+        <div class="gj-item" data-cursor="Feel">
+          <div class="gj-time">08:00</div>
+          <div class="gj-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_6/q_auto/f_jpg/Over_All_sgvroz.jpg" alt="Breakfast" loading="lazy" />
+          </div>
+          <div class="gj-content">
+            <h4>Royal Breakfast</h4>
+            <p>Silver service. Heritage recipes. The morning light creates magic we chase with every frame.</p>
+          </div>
+        </div>
+        <div class="gj-item" data-cursor="Feel">
+          <div class="gj-time">14:00</div>
+          <div class="gj-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Pool" loading="lazy" />
+          </div>
+          <div class="gj-content">
+            <h4>Afternoon Leisure</h4>
+            <p>Infinity edges disappear into the horizon. Luxury is silence, water, and perfect light.</p>
+          </div>
+        </div>
+        <div class="gj-item" data-cursor="Feel">
+          <div class="gj-time">19:30</div>
+          <div class="gj-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/Alsisarmahal_kvzjex.jpg" alt="Evening" loading="lazy" />
+          </div>
+          <div class="gj-content">
+            <h4>Starlit Evenings</h4>
+            <p>Lanterns glow. Stars emerge. Heritage comes alive in the night. We capture what cameras usually miss.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ GROWTH SYSTEM ═══════════════════════════════ -->
+  <section class="growth section-pad" id="growth">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">The Growth System</span>
+        <h2 class="section-title">From Content<br><em>To Revenue</em></h2>
+        <p class="section-sub">A full-stack hospitality growth ecosystem — not just content, not just shoots.</p>
+      </div>
+      <div class="growth-flow">
+        <div class="gf-step" data-cursor="Learn">
+          <div class="gf-icon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="50%" y="55%" text-anchor="middle" font-size="12" fill="currentColor">01</text></svg>
+          </div>
+          <h4>Guest Experience</h4>
+          <p>Immersive on-property moments that become content gold.</p>
+        </div>
+        <div class="gf-arrow">↓</div>
+        <div class="gf-step" data-cursor="Learn">
+          <div class="gf-icon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="50%" y="55%" text-anchor="middle" font-size="12" fill="currentColor">02</text></svg>
+          </div>
+          <h4>Cinematic Production</h4>
+          <p>Films, photography and editorial content produced to world standards.</p>
+        </div>
+        <div class="gf-arrow">↓</div>
+        <div class="gf-step" data-cursor="Learn">
+          <div class="gf-icon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="50%" y="55%" text-anchor="middle" font-size="12" fill="currentColor">03</text></svg>
+          </div>
+          <h4>Strategic Distribution</h4>
+          <p>Precision placement across social, digital, OTA and owned channels.</p>
+        </div>
+        <div class="gf-arrow">↓</div>
+        <div class="gf-step" data-cursor="Learn">
+          <div class="gf-icon">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="50%" y="55%" text-anchor="middle" font-size="12" fill="currentColor">04</text></svg>
+          </div>
+          <h4>Direct Bookings</h4>
+          <p>Revenue that bypasses commission. Guests that return. Loyalty built.</p>
+        </div>
+        <div class="gf-arrow">↓</div>
+        <a href="#eshora" class="gf-step gf-step--eshora" data-cursor="Enter">
+          <div class="gf-icon gf-icon--gold">
+            <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18" stroke="currentColor" stroke-width="1.5" fill="none"/><text x="50%" y="55%" text-anchor="middle" font-size="11" fill="currentColor">∞</text></svg>
+          </div>
+          <h4>Eshora Ecosystem</h4>
+          <p>The future of hospitality growth. Something bigger is being built.</p>
+        </a>
+      </div>
+
+      <!-- Hotel Growth Calculator -->
+      <div class="calculator" id="calculator">
+        <div class="calc-header">
+          <span class="section-eyebrow">Growth Calculator</span>
+          <h3>Calculate Your<br><em>Revenue Opportunity</em></h3>
+        </div>
+        <div class="calc-form">
+          <div class="calc-field">
+            <label>Number of Rooms</label>
+            <input type="number" id="calcRooms" value="40" min="1" max="500" />
+          </div>
+          <div class="calc-field">
+            <label>Current Occupancy (%)</label>
+            <input type="number" id="calcOccupancy" value="55" min="1" max="100" />
+          </div>
+          <div class="calc-field">
+            <label>Average Daily Rate (₹)</label>
+            <input type="number" id="calcADR" value="6500" min="100" />
+          </div>
+        </div>
+        <button class="calc-btn" id="calcBtn" data-cursor="Calculate">Calculate Revenue Opportunity</button>
+        <div class="calc-results" id="calcResults" style="display:none">
+          <div class="calc-result-item">
+            <span class="calc-result-label">Current Annual Revenue</span>
+            <span class="calc-result-val" id="calcCurrent">₹0</span>
+          </div>
+          <div class="calc-result-item highlight">
+            <span class="calc-result-label">Revenue Being Left On Table</span>
+            <span class="calc-result-val" id="calcLeakage">₹0</span>
+          </div>
+          <div class="calc-result-item">
+            <span class="calc-result-label">3Dot Growth Potential</span>
+            <span class="calc-result-val" id="calcPotential">₹0</span>
+          </div>
+          <a href="#contact" class="btn btn-gold" style="margin-top:2rem" data-cursor="Connect">See How We Fix This →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ WHY HOTELS CHOOSE US ═══════════════════════════════ -->
+  <section class="why-us section-pad" id="whyus">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Why Hotels Choose 3DotCreatives</span>
+        <h2 class="section-title">Not Just<br><em>Creators.</em></h2>
+        <p class="section-sub">We think like hospitality strategists, shoot like cinematographers, and deliver like business partners.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card">
+          <div class="why-num">01</div>
+          <h3>Hospitality Understanding</h3>
+          <p>We know RevPAR, ADR, OTA dependency, and what actually moves direct bookings. We speak the language of hotel owners, not just creative directors.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">02</div>
+          <h3>Revenue Thinking</h3>
+          <p>Every asset we create has a distribution strategy. Content without distribution is decoration. We build for results, not portfolios.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">03</div>
+          <h3>Luxury Positioning</h3>
+          <p>We know the difference between expensive and luxurious. We position your property in the mind of the right guest before they ever arrive.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">04</div>
+          <h3>Storytelling Systems</h3>
+          <p>Not one photo shoot. Not one film. A complete visual identity system that works across every touchpoint, every season, every campaign.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">05</div>
+          <h3>Direct Booking Focus</h3>
+          <p>Our goal is always the same — reduce OTA dependency, increase direct revenue, and build a guest relationship that lasts beyond a single stay.</p>
+        </div>
+        <div class="why-card">
+          <div class="why-num">06</div>
+          <h3>Obsession Over Output</h3>
+          <p>The drone permit at Chomu at 5am. The underwater rig at Chandravilla. The 4am setup at Alsisar. The detail that makes the difference.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOUNDER / BTS ═══════════════════════════════ -->
+  <section class="founder section-pad">
+    <div class="founder-media">
+      <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla01_tvbmhq.jpg" alt="The Eye Behind The Lens" loading="lazy" />
+      <div class="founder-overlay"></div>
+    </div>
+    <div class="founder-content">
+      <span class="section-eyebrow">The Eye Behind The Lens</span>
+      <h2 class="founder-title">We Don't<br>Just Shoot.<br><em>We Obsess.</em></h2>
+      <p class="founder-desc">Every property deserves its best version. We travel before the sun rises, scout locations in fading light, and edit through the night — because luxury deserves nothing less.</p>
+      <p class="founder-desc">From the drone permits at Chomu Palace to the underwater rigs at Chandravilla, from the golden hour rush at Alsisar to the pre-dawn setup at Badnore — we are the team that shows up before anyone else does.</p>
+      <div class="founder-philosophy">
+        <div class="fp-rule">No fake luxury</div>
+        <div class="fp-rule">No stock storytelling</div>
+        <div class="fp-rule">Architecture matters</div>
+        <div class="fp-rule">Human emotions first</div>
+        <div class="fp-rule">Story before marketing</div>
+        <div class="fp-rule">Taste before trends</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ BTS GALLERY ═══════════════════════════════ -->
+  <section class="bts section-pad">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Behind The Scenes</span>
+        <h2 class="section-title">The Work<br><em>Behind The Work</em></h2>
+        <p class="section-sub">Click to watch. Every production has a story behind the story.</p>
+      </div>
+      <div class="bts-grid">
+        <div class="bts-item bts-item--video" data-cursor="Watch BTS">
+          <video autoplay muted loop playsinline preload="none">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla02_lv8rya.mp4" type="video/mp4" />
+          </video>
+          <div class="bts-label">Chandravilla Production Day</div>
+          <div class="bts-play-hint">▶ Click to Watch Full Clip</div>
+        </div>
+        <div class="bts-item" data-cursor="Expand">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_2/q_auto/f_jpg/Sequence_01-1_gp67ix.jpg" alt="Drone Operations" loading="lazy" />
+          <div class="bts-label">Drone Operations · Heritage</div>
+        </div>
+        <div class="bts-item" data-cursor="Expand">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla01_tvbmhq.jpg" alt="Production Setup" loading="lazy" />
+          <div class="bts-label">Cinema Camera Setup</div>
+        </div>
+        <div class="bts-item bts-item--video" data-cursor="Watch BTS">
+          <video autoplay muted loop playsinline preload="none">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sequence_01-1_gp67ix.mp4" type="video/mp4" />
+          </video>
+          <div class="bts-label">Heritage Shoot Day</div>
+          <div class="bts-play-hint">▶ Click to Watch Full Clip</div>
+        </div>
+        <div class="bts-item bts-item--video" data-cursor="Watch BTS">
+          <video autoplay muted loop playsinline preload="none">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/chandravilla01_tvbmhq.mp4" type="video/mp4" />
+          </video>
+          <div class="bts-label">Villa Setup — Technical Rig</div>
+          <div class="bts-play-hint">▶ Click to Watch Full Clip</div>
+        </div>
+        <div class="bts-item" data-cursor="Expand">
+          <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_6/q_auto/f_jpg/Over_All_sgvroz.jpg" alt="Location Scouting" loading="lazy" />
+          <div class="bts-label">Pre-Dawn Location Scout</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ MANIFESTO ═══════════════════════════════ -->
+  <section class="manifesto section-pad" id="manifesto">
+    <div class="container">
+      <div class="manifesto-inner">
+        <div class="manifesto-left">
+          <span class="section-eyebrow">The 3DotCreatives Manifesto</span>
+          <h2 class="manifesto-headline">We Don't<br>Chase Trends.<br><em>We Chase</em><br>Memory.</h2>
+          <p class="manifesto-sub">Because bookings start long before reservations happen. Because the story is told before the guest arrives.</p>
+        </div>
+        <div class="manifesto-beliefs">
+          <div class="mb-item">
+            <span class="mb-num">01</span>
+            <div class="mb-content">
+              <h3 class="mb-title">Luxury is not expensive furniture.</h3>
+              <p class="mb-body">Luxury is emotion. It's the feeling a guest has at 11pm, scrolling through your photos, deciding this is exactly where they need to be.</p>
+            </div>
+          </div>
+          <div class="mb-item">
+            <span class="mb-num">02</span>
+            <div class="mb-content">
+              <h3 class="mb-title">We don't create content for algorithms.</h3>
+              <p class="mb-body">We create hospitality stories that people remember. Algorithms change. Memory doesn't. We build for memory.</p>
+            </div>
+          </div>
+          <div class="mb-item">
+            <span class="mb-num">03</span>
+            <div class="mb-content">
+              <h3 class="mb-title">Taste before trends. Always.</h3>
+              <p class="mb-body">Every frame is a deliberate act of taste. Not what's popular. What's true. What's beautiful. What's worth keeping.</p>
+            </div>
+          </div>
+          <div class="mb-item">
+            <span class="mb-num">04</span>
+            <div class="mb-content">
+              <h3 class="mb-title">Revenue is a byproduct of desire.</h3>
+              <p class="mb-body">Direct bookings don't come from better pricing. They come from better storytelling. We build the desire that makes price secondary.</p>
+            </div>
+          </div>
+          <div class="mb-item">
+            <span class="mb-num">05</span>
+            <div class="mb-content">
+              <h3 class="mb-title">Architecture before aesthetics.</h3>
+              <p class="mb-body">A beautiful photo is a moment. A beautiful content system is a business asset. We build systems, not just moments.</p>
+            </div>
+          </div>
+          <div class="mb-item">
+            <span class="mb-num">06</span>
+            <div class="mb-content">
+              <h3 class="mb-title">We obsess so you don't have to.</h3>
+              <p class="mb-body">From drone permits at 4am to editing rooms at midnight — we carry the obsession so your property receives the result it deserves.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ESHORA REVEAL ═══════════════════════════════ -->
+  <section class="eshora section-pad" id="eshora">
+    <div class="eshora-bg">
+      <video autoplay muted loop playsinline>
+        <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Backgroundvideo_z4c8nl.mp4" type="video/mp4" />
+      </video>
+      <div class="eshora-overlay"></div>
+    </div>
+    <div class="eshora-content">
+      <div class="eshora-eyebrow">Coming Soon</div>
+      <h2 class="eshora-title">Something<br><em>Bigger</em><br>Is Coming.</h2>
+      <div class="eshora-statements">
+        <p>Not another OTA.</p>
+        <p>Not another booking platform.</p>
+        <p>Not another marketing agency.</p>
+      </div>
+      <div class="eshora-reveal">
+        <p class="eshora-big">A hospitality ecosystem.</p>
+        <div class="eshora-pillars">
+          <span>Powered by creators.</span>
+          <span>Powered by partnerships.</span>
+          <span>Powered by distribution.</span>
+        </div>
+      </div>
+      <div class="eshora-logo-mark">ESHORA</div>
+      <form class="eshora-form" id="eshoraForm" action="https://formspree.io/f/mgobzzoe" method="POST">
+        <input type="hidden" name="_subject" value="Eshora Early Access Request" />
+        <input type="email" name="email" placeholder="Enter your email for early access" class="eshora-input" id="eshoraEmail" required />
+        <input type="text" name="property" placeholder="Property Name" class="eshora-input" id="eshoraProperty" />
+        <button type="submit" class="btn btn-gold" data-cursor="Access">Request Early Access</button>
+      </form>
+      <p class="eshora-note">Selected properties &amp; partners only. Limited access.</p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ JOURNAL ═══════════════════════════════ -->
+  <section class="journal section-pad" id="journal">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Hospitality Intelligence</span>
+        <h2 class="section-title">The Journal</h2>
+        <p class="section-sub">Not blogs. Research-grade thinking for luxury hospitality.</p>
+      </div>
+      <div class="journal-grid">
+        <article class="journal-card journal-card--featured" data-cursor="Read" onclick="openJournalArticle('direct-bookings')">
+          <div class="jc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_5/q_auto/f_jpg/Chomu_Palce_dv1e8w.jpg" alt="Direct Bookings" loading="lazy" />
+          </div>
+          <div class="jc-content">
+            <span class="jc-category">Revenue Intelligence</span>
+            <h3>Why Luxury Hotels Lose ₹40 Lakhs In Direct Bookings Every Year</h3>
+            <p>The OTA commission trap is real. Heritage properties with world-class experiences continue to pay 18-22% commission on every booking. Here's how visual storytelling changes that equation.</p>
+            <span class="jc-link" data-cursor="Read">Read Research →</span>
+          </div>
+        </article>
+        <article class="journal-card" data-cursor="Read" onclick="openJournalArticle('luxury-psychology')">
+          <div class="jc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/Alsisarmahal_kvzjex.jpg" alt="Heritage Marketing" loading="lazy" />
+          </div>
+          <div class="jc-content">
+            <span class="jc-category">Brand Strategy</span>
+            <h3>The Psychology Of The ₹25,000/Night Guest</h3>
+            <span class="jc-link" data-cursor="Read">Read →</span>
+          </div>
+        </article>
+        <article class="journal-card" data-cursor="Read" onclick="openJournalArticle('aman-storytelling')">
+          <div class="jc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/chandravilla_qpohmm.jpg" alt="Visual Storytelling" loading="lazy" />
+          </div>
+          <div class="jc-content">
+            <span class="jc-category">Visual Storytelling</span>
+            <h3>How Aman-Level Storytelling Works For Heritage Properties</h3>
+            <span class="jc-link" data-cursor="Read">Read →</span>
+          </div>
+        </article>
+        <article class="journal-card" data-cursor="Read" onclick="openJournalArticle('instagram-architecture')">
+          <div class="jc-media">
+            <img src="https://res.cloudinary.com/dtymagpoi/video/upload/so_3/q_auto/f_jpg/radddison_kecksg.jpg" alt="Instagram Hotels" loading="lazy" />
+          </div>
+          <div class="jc-content">
+            <span class="jc-category">Social Architecture</span>
+            <h3>Instagram For Luxury Hotels: The Architecture That Works</h3>
+            <span class="jc-link" data-cursor="Read">Read →</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ JOURNAL ARTICLE MODAL ═══════════════════════════════ -->
+  <div class="journal-modal" id="journalModal">
+    <div class="jm-inner" id="journalModalInner">
+      <button class="jm-close" onclick="closeJournalModal()">✕ Close</button>
+      <div class="jm-content" id="journalModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════ CONTACT / INQUIRY ═══════════════════════════════ -->
+  <section class="contact section-pad" id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Luxury Inquiry</span>
+        <h2 class="section-title">Let's Build<br><em>Your Story</em></h2>
+        <p class="section-sub">Selected partnerships only. We work with properties serious about growth.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-form-wrap">
+          <form class="contact-form" id="contactForm" action="https://formspree.io/f/mgobzzoe" method="POST">
+            <input type="hidden" name="_subject" value="New Discovery Call Request" />
+            <div class="cf-row">
+              <div class="cf-field">
+                <label>Property Name</label>
+                <input type="text" name="property" id="cf-property" placeholder="Chomu Palace, Udaipur" required />
+              </div>
+              <div class="cf-field">
+                <label>Your Role</label>
+                <select name="role" id="cf-role">
+                  <option value="">Select Role</option>
+                  <option>Owner / Founder</option>
+                  <option>General Manager</option>
+                  <option>Marketing Head</option>
+                  <option>Revenue Manager</option>
+                  <option>Investor</option>
+                </select>
+              </div>
+            </div>
+            <div class="cf-row">
+              <div class="cf-field">
+                <label>Location</label>
+                <input type="text" name="location" id="cf-location" placeholder="Jaipur, Rajasthan" />
+              </div>
+              <div class="cf-field">
+                <label>Number of Rooms</label>
+                <input type="number" name="rooms" id="cf-rooms" placeholder="40" />
+              </div>
+            </div>
+            <div class="cf-row">
+              <div class="cf-field">
+                <label>Current Occupancy (%)</label>
+                <input type="number" name="occupancy" id="cf-occupancy" placeholder="55" />
+              </div>
+              <div class="cf-field">
+                <label>Instagram Handle</label>
+                <input type="text" name="instagram" id="cf-instagram" placeholder="@yourhotel" />
+              </div>
+            </div>
+            <div class="cf-field cf-full">
+              <label>What's your biggest challenge right now?</label>
+              <textarea name="challenge" id="cf-challenge" rows="3" placeholder="Low direct bookings, poor visual content, no brand story..."></textarea>
+            </div>
+            <div class="cf-field cf-full">
+              <label>Email</label>
+              <input type="email" name="email" id="cf-email" placeholder="gm@yourproperty.com" required />
+            </div>
+            <button type="submit" class="btn btn-gold btn-full" data-cursor="Submit">Book Discovery Call →</button>
+          </form>
+          <div class="contact-success" id="contactSuccess" style="display:none">
+            <div class="cs-icon">✦</div>
+            <h3>Your Story Begins.</h3>
+            <p>We'll reach out within 24 hours. Exceptional things take time.</p>
+          </div>
+        </div>
+        <div class="contact-info">
+          <div class="ci-block">
+            <span class="ci-label">Business Email</span>
+            <a href="mailto:team@3dotcreatives.in" class="ci-val" data-cursor="Email">team@3dotcreatives.in</a>
+          </div>
+          <div class="ci-block">
+            <span class="ci-label">Customer Care</span>
+            <a href="mailto:the3dotcreatives@gmail.com" class="ci-val" data-cursor="Email">the3dotcreatives@gmail.com</a>
+          </div>
+          <div class="ci-block">
+            <span class="ci-label">Call / WhatsApp</span>
+            <a href="https://wa.me/917296902012" class="ci-val" data-cursor="Chat" target="_blank" rel="noopener">+91 72969 02012</a>
+          </div>
+          <div class="ci-block">
+            <span class="ci-label">Based In</span>
+            <span class="ci-val">Rajasthan, India · Serving Globally</span>
+          </div>
+          <div class="ci-block">
+            <span class="ci-label">Follow</span>
+            <div class="ci-social">
+              <a href="https://www.instagram.com/3dotcreatives" data-cursor="Follow" target="_blank" rel="noopener">Instagram ↗</a>
+              <a href="https://www.linkedin.com/company/3dotcreatives" data-cursor="Follow" target="_blank" rel="noopener">LinkedIn ↗</a>
+              <a href="https://www.youtube.com/@3dotcreatives" data-cursor="Follow" target="_blank" rel="noopener">YouTube ↗</a>
+            </div>
+          </div>
+          <div class="ci-eshora-hint">
+            <span>Also building</span>
+            <a href="#eshora" data-cursor="Enter">Eshora →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CINEMATIC FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-film">
+      <video autoplay muted loop playsinline class="footer-video" preload="metadata">
+        <source src="https://res.cloudinary.com/dtymagpoi/video/upload/VILLA_002mp4_kmemyj.mp4" type="video/mp4" />
+      </video>
+      <div class="footer-film-overlay"></div>
+    </div>
+    <div class="footer-content">
+      <p class="footer-quote">Great Hotels Are Remembered<br><em>Long Before They Are Booked.</em></p>
+      <div class="footer-logo">
+        <img src="3dotcreatives'logo.png" alt="3DotCreatives" class="footer-logo-img" />
+      </div>
+      <p class="footer-tagline">Luxury Hospitality Media House</p>
+      <div class="footer-contact-row">
+        <a href="mailto:team@3dotcreatives.in" class="footer-contact-link" data-cursor="Email">team@3dotcreatives.in</a>
+        <span class="footer-contact-sep">·</span>
+        <a href="https://wa.me/917296902012" class="footer-contact-link" data-cursor="Chat" target="_blank" rel="noopener">+91 72969 02012</a>
+      </div>
+      <a href="#eshora" class="footer-eshora" data-cursor="Enter">ESHORA ↗</a>
+      <div class="footer-bottom">
+        <span>© 2025 3DotCreatives. All rights reserved.</span>
+        <span>
+          <a href="#" onclick="openJournalArticle('privacy');return false;" style="color:inherit;text-decoration:none;">Privacy</a>
+          · 
+          <a href="#" onclick="openJournalArticle('terms');return false;" style="color:inherit;text-decoration:none;">Terms</a>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════ PROPERTY STORY MODAL ═══════════════════════════════ -->
+  <div class="story-modal" id="storyModal">
+    <button class="story-modal-close" id="storyModalClose">✕</button>
+    <div class="story-modal-inner" id="storyModalInner">
+      <!-- Populated dynamically by JS -->
+    </div>
+  </div>
+
+  <script src="js/main.js"></script>
+
+  <script>
+    // Journal article content system
+    const journalArticles = {
+      'direct-bookings': {
+        category: 'Revenue Intelligence',
+        title: 'Why Luxury Hotels Lose ₹40 Lakhs In Direct Bookings Every Year',
+        body: `<p>The OTA commission trap is real. Heritage properties with world-class experiences continue to pay 18–22% commission on every booking while competitors who invested in visual storytelling have reduced that dependency dramatically.</p>
+        <h3>The Math Is Brutal</h3>
+        <p>For a 40-room heritage hotel averaging ₹8,000/night at 65% occupancy, annual revenue is approximately ₹7.6 crore. At 20% OTA commission on 80% of bookings, that's ₹1.2 crore leaving the property annually — every year.</p>
+        <h3>What Visual Storytelling Actually Does</h3>
+        <p>When a guest discovers your hotel through a cinematic film on social media rather than an OTA listing, they arrive with desire already built. They book directly because they want <em>your</em> hotel, not just a hotel in your location. The commission disappears. The relationship deepens.</p>
+        <h3>The 3Dot Approach</h3>
+        <p>We build content systems that generate desire at the awareness stage — before a guest ever reaches an OTA. A well-placed cinematic film reduces the OTA's role to confirmation, not discovery. And that changes everything.</p>`
+      },
+      'luxury-psychology': {
+        category: 'Brand Strategy',
+        title: 'The Psychology Of The ₹25,000/Night Guest',
+        body: `<p>The guest who pays ₹25,000 a night for a heritage palace experience is not buying a room. They are buying a story they can tell at dinner for the next three years.</p>
+        <h3>What Drives Premium Decisions</h3>
+        <p>Research consistently shows that luxury hospitality decisions are driven by emotional anticipation — the feeling of the experience before it happens. This feeling is almost entirely created by visual content. Great photography and film are not marketing; they are the product being sold.</p>
+        <h3>The Instagram Scroll Decision</h3>
+        <p>Most ₹25,000/night decisions are made during a late-night scroll. The guest sees a film. They feel something. They investigate. They book. The entire decision happens through content before a single conversation with your front desk.</p>`
+      },
+      'aman-storytelling': {
+        category: 'Visual Storytelling',
+        title: 'How Aman-Level Storytelling Works For Heritage Properties',
+        body: `<p>Aman's marketing budget is not what makes their content extraordinary. It is their understanding that every frame must earn its place.</p>
+        <h3>The Aman Principle</h3>
+        <p>Aman creates content that shows absence rather than presence. Silence. Space. Stillness. The feeling of being away from everything. Heritage properties in India have a natural advantage here — most have authentic silence, genuine space, and irreplaceable atmosphere. The challenge is capturing it correctly.</p>
+        <h3>What Heritage Properties Often Get Wrong</h3>
+        <p>Most heritage hotel content tries to show everything — every room, every amenity, every meal. Aman shows one moment, extraordinarily. That one moment creates more desire than a hundred catalogue images.</p>
+        <h3>The 3Dot Framework</h3>
+        <p>We identify the 3–5 moments in your property that are genuinely irreplaceable — moments that cannot exist anywhere else. Those moments become the foundation of every film, every photograph, every campaign.</p>`
+      },
+      'instagram-architecture': {
+        category: 'Social Architecture',
+        title: 'Instagram For Luxury Hotels: The Architecture That Works',
+        body: `<p>Instagram for luxury hotels is not about posting frequently. It is about posting intentionally, building a visual identity so consistent that guests recognize your property before they read the caption.</p>
+        <h3>The Visual Identity System</h3>
+        <p>Every luxury hotel's Instagram should have a signature: a color palette, a compositional style, a time of day, a mood. When a potential guest scrolls your grid, they should feel the same thing every time — your property's specific, irreplaceable atmosphere.</p>
+        <h3>Content Architecture That Converts</h3>
+        <p>We recommend a 3:1:1 content ratio for heritage hotels. Three atmospheric/storytelling posts for every one amenity showcase and one promotional post. Desire-building content must vastly outnumber selling content for the account to feel luxurious rather than commercial.</p>
+        <h3>The Reels Opportunity</h3>
+        <p>Short-form video is currently the highest-reach content format on Instagram. Heritage hotels that invest in monthly Reels production see 3–8x the reach of static content. At 3DotCreatives, every shoot produces 3–5 Reels-ready clips alongside the primary deliverables.</p>`
+      },
+      'privacy': {
+        category: 'Legal',
+        title: 'Privacy Policy',
+        body: `<p>3DotCreatives ("we", "us") is committed to protecting your privacy. Information you submit through our contact forms is used solely to respond to your inquiry and evaluate potential partnerships.</p>
+        <p>We do not sell, trade, or rent your personal information to third parties. All communication is treated with the confidentiality expected in luxury hospitality partnerships.</p>
+        <p>For questions, contact: <a href="mailto:team@3dotcreatives.in" style="color:var(--gold)">team@3dotcreatives.in</a></p>`
+      },
+      'terms': {
+        category: 'Legal',
+        title: 'Terms of Service',
+        body: `<p>By engaging 3DotCreatives for production services, you agree that all creative assets produced remain the intellectual property of 3DotCreatives until full payment is received, at which point usage rights as defined in your project agreement transfer to you.</p>
+        <p>All projects are subject to our standard production agreement which will be shared prior to engagement. For questions, contact: <a href="mailto:team@3dotcreatives.in" style="color:var(--gold)">team@3dotcreatives.in</a></p>`
+      }
+    };
+
+    function openJournalArticle(key) {
+      const article = journalArticles[key];
+      if (!article) return;
+      const modal = document.getElementById('journalModal');
+      document.getElementById('journalModalContent').innerHTML = `
+        <span class="jm-category">${article.category}</span>
+        <h2 class="jm-title">${article.title}</h2>
+        <div class="jm-body">${article.body}</div>
+        <div class="jm-cta-row">
+          <a href="#contact" class="btn btn-gold" onclick="closeJournalModal()" data-cursor="Connect">Discuss With Us →</a>
+        </div>
+      `;
+      modal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeJournalModal() {
+      document.getElementById('journalModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    document.getElementById('journalModal').addEventListener('click', function(e) {
+      if (e.target === this) closeJournalModal();
+    });
+  </script>
+
+</body>
+</html>

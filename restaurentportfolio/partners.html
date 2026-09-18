@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Production Portfolio — 3dotcreatives · Restaurant & Hotel Photography · Nathdwara</title>
+  <meta name="description" content="Premium restaurant, café and hotel production portfolio by 3dotcreatives. Cinematic photography, reels and brand content for hospitality businesses across Rajasthan." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+
+  <style>
+    /* ═══════════════════════════════════════
+       PORTFOLIO PAGE — EDITORIAL CREAM THEME
+    ══════════════════════════════════════════ */
+
+    /* Override page background to warm cream */
+    body {
+      background: #F4EFE6;
+      color: #1C1A17;
+    }
+
+    /* ── NAV override for cream bg ─────────── */
+    #nav { background: rgba(244,239,230,0.92); border-bottom-color: rgba(28,26,23,0.08); }
+    #nav .nav-logo img { filter: invert(1) sepia(0.3) brightness(0.2); }
+    #nav .nav-links a { color: #3A3730; }
+    #nav .nav-links a:hover, #nav .nav-links a.active { color: #1C1A17; }
+    #nav .nav-links a::after { background: #1C1A17; }
+    #nav.scrolled { background: rgba(244,239,230,0.97); }
+
+    /* ── TYPOGRAPHY TOKENS ─────────────────── */
+    .port-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8A7F70;
+      display: block;
+      margin-bottom: var(--space-4);
+    }
+
+    .port-display {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #1C1A17;
+    }
+
+    .port-body {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: #5A5548;
+      line-height: 1.75;
+    }
+
+    /* ── HERO ──────────────────────────────── */
+    .port-hero {
+      padding: calc(var(--nav-height) + 80px) 0 0;
+      background: #F4EFE6;
+      overflow: hidden;
+    }
+
+    .port-hero-inner {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: var(--space-16);
+      align-items: start;
+      padding-bottom: 80px;
+    }
+
+    .port-hero-left {}
+
+    .port-hero-title {
+      font-size: clamp(3.5rem, 7vw, 6.5rem);
+      margin-bottom: var(--space-7);
+      max-width: 14ch;
+    }
+
+    .port-hero-title em {
+      font-style: italic;
+      color: #7A6E5C;
+    }
+
+    .port-hero-text {
+      max-width: 44ch;
+      margin-bottom: var(--space-8);
+    }
+
+    .port-hero-stats {
+      display: flex;
+      gap: var(--space-8);
+    }
+
+    .port-stat {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .port-stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.5rem;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: #1C1A17;
+    }
+
+    .port-stat-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9A8F7E;
+    }
+
+    /* ── SCATTERED CARDS ────────────────────── */
+    .port-hero-cards {
+      position: relative;
+      height: 520px;
+    }
+
+    .port-card {
+      position: absolute;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #E8E2D9;
+      box-shadow: 0 4px 24px rgba(28,26,23,0.12), 0 1px 4px rgba(28,26,23,0.06);
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), box-shadow 0.4s ease;
+    }
+
+    .port-card:hover {
+      box-shadow: 0 12px 40px rgba(28,26,23,0.2);
+      z-index: 10 !important;
+    }
+
+    .port-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .port-card-label {
+      position: absolute;
+      bottom: 10px;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      background: rgba(0,0,0,0.3);
+      padding: 3px 8px;
+      border-radius: 4px;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Card positions — editorial scattered */
+    .port-card--a { width: 200px; height: 270px; top: 0; left: 40px; transform: rotate(-3deg); z-index: 3; }
+    .port-card--b { width: 250px; height: 320px; top: 20px; left: 200px; transform: rotate(1.5deg); z-index: 4; }
+    .port-card--c { width: 190px; height: 250px; top: 10px; left: 410px; transform: rotate(-1.5deg); z-index: 3; }
+    .port-card--d { width: 220px; height: 180px; top: 300px; left: 0; transform: rotate(2deg); z-index: 2; }
+    .port-card--e { width: 170px; height: 220px; top: 290px; left: 230px; transform: rotate(-2.5deg); z-index: 5; }
+    .port-card--f { width: 200px; height: 165px; top: 340px; left: 380px; transform: rotate(1deg); z-index: 2; }
+
+    /* ── DIVIDER LINE ───────────────────────── */
+    .port-divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(28,26,23,0.1);
+      margin: 0;
+    }
+
+    /* ── EDITORIAL SECTION ──────────────────── */
+    .port-editorial {
+      padding: 100px 0;
+      background: #F4EFE6;
+    }
+
+    .port-editorial-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .port-editorial-grid.reverse { direction: rtl; }
+    .port-editorial-grid.reverse > * { direction: ltr; }
+
+    .port-ed-title {
+      font-size: clamp(2.5rem, 4vw, 3.75rem);
+      margin-bottom: var(--space-6);
+    }
+
+    .port-ed-title em { font-style: italic; color: #8A7055; }
+
+    .port-ed-body { margin-bottom: var(--space-5); }
+
+    .port-ed-detail {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin-top: var(--space-6);
+      padding-top: var(--space-6);
+      border-top: 1px solid rgba(28,26,23,0.1);
+    }
+
+    .port-ed-detail-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #8A7055;
+      flex-shrink: 0;
+    }
+
+    .port-ed-detail-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8A7F70;
+    }
+
+    /* Photo side */
+    .port-ed-photo {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .port-ed-photo img {
+      width: 100%;
+      aspect-ratio: 4/5;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .port-ed-photo:hover img { transform: scale(1.04); }
+
+    .port-ed-photo-accent {
+      position: absolute;
+      bottom: -20px;
+      right: -20px;
+      width: 160px;
+      height: 160px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 4px solid #F4EFE6;
+      box-shadow: 0 8px 24px rgba(28,26,23,0.15);
+    }
+
+    .port-ed-photo-accent img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      aspect-ratio: auto;
+    }
+
+    /* ── STRIP QUOTE ────────────────────────── */
+    .port-quote {
+      padding: 80px 0;
+      background: #EAE4D9;
+      text-align: center;
+    }
+
+    .port-quote-mark {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 5rem;
+      line-height: 0.5;
+      color: rgba(28,26,23,0.15);
+      display: block;
+      margin-bottom: var(--space-4);
+    }
+
+    .port-quote-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.75rem, 3.5vw, 3rem);
+      font-weight: 300;
+      font-style: italic;
+      color: #1C1A17;
+      max-width: 28ch;
+      margin: 0 auto var(--space-5);
+      line-height: 1.3;
+    }
+
+    .port-quote-attr {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #9A8F7E;
+    }
+
+    /* ── MASONRY GALLERY ────────────────────── */
+    .port-gallery {
+      padding: 100px 0;
+      background: #F4EFE6;
+    }
+
+    .port-gallery-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 48px;
+    }
+
+    .port-gallery-title {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+    }
+
+    .port-gallery-title em { font-style: italic; color: #8A7055; }
+
+    .port-gallery-count {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #9A8F7E;
+    }
+
+    /* Bento-style gallery */
+    .port-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 60px;
+      gap: 12px;
+    }
+
+    .port-bento-item {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #E8E2D9;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .port-bento-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .port-bento-item:hover img { transform: scale(1.06); }
+
+    .port-bento-item::after {
+      content: attr(data-label);
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 12px 14px 10px;
+      background: linear-gradient(to top, rgba(28,26,23,0.6) 0%, transparent 100%);
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .port-bento-item:hover::after { opacity: 1; }
+
+    /* Grid spans */
+    .pb-a  { grid-column: 1/5;   grid-row: 1/6; }
+    .pb-b  { grid-column: 5/9;   grid-row: 1/5; }
+    .pb-c  { grid-column: 9/13;  grid-row: 1/4; }
+    .pb-d  { grid-column: 9/13;  grid-row: 4/6; }
+    .pb-e  { grid-column: 1/4;   grid-row: 6/10; }
+    .pb-f  { grid-column: 4/8;   grid-row: 5/10; }
+    .pb-g  { grid-column: 8/13;  grid-row: 6/10; }
+    .pb-h  { grid-column: 5/9;   grid-row: 1/4; } /* duplicate — unused, reuse slot */
+    .pb-i  { grid-column: 1/5;   grid-row: 10/14; }
+    .pb-j  { grid-column: 5/9;   grid-row: 10/14; }
+    .pb-k  { grid-column: 9/13;  grid-row: 10/13; }
+    .pb-l  { grid-column: 9/13;  grid-row: 13/15; }
+    .pb-m  { grid-column: 1/4;   grid-row: 14/18; }
+    .pb-n  { grid-column: 4/9;   grid-row: 14/18; }
+    .pb-o  { grid-column: 9/13;  grid-row: 15/19; }
+
+    /* ── HOTEL FEATURE ──────────────────────── */
+    .port-hotel {
+      padding: 100px 0;
+      background: #EAE4D9;
+    }
+
+    .port-hotel-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .port-hotel-title {
+      font-size: clamp(2.5rem, 4vw, 4rem);
+      margin-bottom: var(--space-6);
+    }
+
+    .port-hotel-title em { font-style: italic; color: #8A7055; }
+
+    .port-hotel-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .port-hotel-img {
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+    }
+
+    .port-hotel-img.tall { aspect-ratio: 3/4; grid-row: span 2; }
+
+    .port-hotel-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .port-hotel-img:hover img { transform: scale(1.05); }
+
+    /* ── LIFESTYLE STRIP ────────────────────── */
+    .port-lifestyle {
+      padding: 100px 0;
+      background: #F4EFE6;
+    }
+
+    .port-lifestyle-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .port-lifestyle-item {
+      border-radius: 20px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .port-lifestyle-item img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.22,1,0.36,1);
+    }
+
+    .port-lifestyle-item:hover img { transform: scale(1.04); }
+
+    .port-lifestyle-caption {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      right: 20px;
+    }
+
+    .port-lifestyle-caption-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      margin-bottom: 4px;
+    }
+
+    .port-lifestyle-caption-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 300;
+      color: rgba(255,255,255,0.9);
+      font-style: italic;
+      line-height: 1.2;
+    }
+
+    .port-lifestyle-item::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(28,26,23,0.6) 0%, transparent 55%);
+      z-index: 1;
+    }
+
+    .port-lifestyle-caption { z-index: 2; }
+
+    /* ── CTA SECTION ────────────────────────── */
+    .port-cta {
+      padding: 120px 0;
+      background: #1C1A17;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    .port-cta::before {
+      content: '';
+      position: absolute;
+      top: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(196,149,74,0.08) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .port-cta-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(196,149,74,0.6);
+      display: block;
+      margin-bottom: var(--space-5);
+    }
+
+    .port-cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 6vw, 5.5rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+      color: #F4EFE6;
+      margin-bottom: var(--space-5);
+    }
+
+    .port-cta-title em { font-style: italic; color: rgba(196,149,74,0.8); }
+
+    .port-cta-sub {
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      color: rgba(244,239,230,0.45);
+      max-width: 48ch;
+      margin: 0 auto var(--space-10);
+      line-height: 1.7;
+    }
+
+    /* ── FOOTER override ─────────────────────── */
+    #footer { background: #111009; }
+
+    /* ── RESPONSIVE ─────────────────────────── */
+    @media (max-width: 1024px) {
+      .port-hero-inner { grid-template-columns: 1fr; gap: 60px; }
+      .port-hero-cards { height: 380px; }
+      .port-card--a { width: 160px; height: 210px; }
+      .port-card--b { width: 190px; height: 250px; left: 160px; }
+      .port-card--c { width: 150px; height: 200px; left: 320px; }
+      .port-card--d { width: 170px; height: 140px; top: 230px; }
+      .port-card--e { width: 140px; height: 175px; top: 220px; left: 185px; }
+      .port-card--f { display: none; }
+      .port-editorial-grid { grid-template-columns: 1fr; gap: 40px; }
+      .port-editorial-grid.reverse { direction: ltr; }
+      .port-hotel-inner { grid-template-columns: 1fr; }
+      .port-lifestyle-row { grid-template-columns: 1fr 1fr; }
+      .port-bento { grid-auto-rows: 48px; }
+    }
+
+    @media (max-width: 640px) {
+      .port-hero-cards { height: 300px; }
+      .port-card--a { width: 130px; height: 170px; left: 0; }
+      .port-card--b { width: 150px; height: 200px; left: 120px; }
+      .port-card--c { display: none; }
+      .port-card--d { top: 185px; left: 0; width: 140px; height: 110px; }
+      .port-card--e { top: 180px; left: 150px; width: 120px; height: 115px; }
+      .port-lifestyle-row { grid-template-columns: 1fr; }
+      .port-hotel-grid { grid-template-columns: 1fr; }
+      .port-hotel-img.tall { aspect-ratio: 4/3; grid-row: auto; }
+      .port-bento { display: flex; flex-wrap: wrap; gap: 8px; }
+      .port-bento-item { width: calc(50% - 4px); height: 200px; border-radius: 12px; }
+      [class*="pb-"] { grid-column: auto; grid-row: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- LOADER -->
+  <div id="page-loader" role="status" aria-label="Loading">
+    <div class="loader-dots">
+      <div class="loader-dot" style="background:#8A7055;"></div>
+      <div class="loader-dot" style="background:#8A7055;"></div>
+      <div class="loader-dot" style="background:#8A7055;"></div>
+    </div>
+    <div class="loader-brand"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></div>
+  </div>
+
+  <div id="scroll-progress" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!-- ── NAVIGATION ────────────────────────── -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo" aria-label="3dotcreatives — Home">
+        <img src="3dotcreativeslogo.png" alt="3dotcreatives" />
+      </a>
+      <div class="nav-links" role="menubar">
+        <a href="work.html" role="menuitem">Work</a>
+        <a href="shake-plus.html" role="menuitem">Growth Stories</a>
+        <a href="partners.html" class="active" role="menuitem">Our Partners</a>
+        <a href="capabilities.html" role="menuitem">Capabilities</a>
+        <a href="about.html" role="menuitem">About</a>
+        <a href="contact.html" role="menuitem">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <a href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20want%20production%20for%20my%20restaurant." target="_blank" rel="noopener" class="btn btn-whatsapp" id="nav-wa-btn">
+          <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp Us
+        </a>
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu" role="dialog" aria-label="Mobile navigation" aria-modal="true">
+    <nav class="mobile-menu-links">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="shake-plus.html">Growth Stories</a>
+      <a href="partners.html">Our Partners</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="https://wa.me/917296902012" target="_blank" rel="noopener" style="color: var(--color-whatsapp);">WhatsApp Us</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span style="color:rgba(242,237,229,0.25);font-size:10px;font-family:var(--font-mono);letter-spacing:0.12em;text-transform:uppercase;">Nathdwara · Rajasthan</span>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       HERO — SCATTERED CARDS
+  ══════════════════════════════════════════ -->
+  <section class="port-hero" aria-label="Portfolio hero">
+    <div class="container">
+      <div class="port-hero-inner">
+
+        <!-- Left: Headline -->
+        <div>
+          <span class="port-eyebrow reveal">Production Portfolio · 3dotcreatives</span>
+          <h1 class="port-display port-hero-title reveal reveal-delay-1">
+            We make your<br>restaurant <em>impossible<br>to ignore.</em>
+          </h1>
+          <p class="port-body port-hero-text reveal reveal-delay-2">
+            Cinematic photography, reels, and brand content for restaurants, cafés and hotels across Rajasthan. Every frame crafted to make people stop, feel something, and book a table.
+          </p>
+          <div class="port-hero-stats reveal reveal-delay-3">
+            <div class="port-stat">
+              <span class="port-stat-num">100+</span>
+              <span class="port-stat-label">Shoots<br>Completed</span>
+            </div>
+            <div class="port-stat">
+              <span class="port-stat-num">10M+</span>
+              <span class="port-stat-label">Impressions<br>Generated</span>
+            </div>
+            <div class="port-stat">
+              <span class="port-stat-num">#1</span>
+              <span class="port-stat-label">Restaurant<br>Built</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Scattered photo cards -->
+        <div class="port-hero-cards reveal reveal-delay-2" aria-hidden="true">
+          <div class="port-card port-card--a">
+            <img src="https://ik.imagekit.io/uu5ybpenz/ambience/2.webp" alt="Restaurant ambience" fetchpriority="high" />
+            <span class="port-card-label">Ambience</span>
+          </div>
+          <div class="port-card port-card--b">
+            <img src="https://ik.imagekit.io/uu5ybpenz/09.jpg?updatedAt=1784274586615" alt="Hotel property" fetchpriority="high" />
+            <span class="port-card-label">Hotel</span>
+          </div>
+          <div class="port-card port-card--c">
+            <img src="https://ik.imagekit.io/uu5ybpenz/peoples/cafeambience.webp" alt="Café" fetchpriority="high" />
+            <span class="port-card-label">Café</span>
+          </div>
+          <div class="port-card port-card--d">
+            <img src="https://ik.imagekit.io/uu5ybpenz/ambience/7.webp" alt="Interior" loading="lazy" />
+            <span class="port-card-label">Interior</span>
+          </div>
+          <div class="port-card port-card--e">
+            <img src="https://ik.imagekit.io/uu5ybpenz/food/DSC04033.webp" alt="Food" loading="lazy" />
+            <span class="port-card-label">Food</span>
+          </div>
+          <div class="port-card port-card--f">
+            <img src="https://ik.imagekit.io/uu5ybpenz/12.jpg" alt="Hotel room" loading="lazy" />
+            <span class="port-card-label">Property</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <div class="port-divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       EDITORIAL — CAFÉ PRODUCTION
+  ══════════════════════════════════════════ -->
+  <section class="port-editorial" aria-labelledby="ed1-title">
+    <div class="container">
+      <div class="port-editorial-grid">
+        <!-- Text -->
+        <div>
+          <span class="port-eyebrow reveal">Café & Restaurant</span>
+          <h2 class="port-display port-ed-title reveal reveal-delay-1" id="ed1-title">
+            Every reel<br>creates <em>craving.</em>
+          </h2>
+          <p class="port-body port-ed-body reveal reveal-delay-2">
+            The difference between a café that fills up on weekends and one that has a queue every day is the content. We shoot with professional cinema cameras, natural light, and a patience that makes food look exactly as good as it tastes.
+          </p>
+          <p class="port-body port-ed-body reveal reveal-delay-2">
+            From styled food shots to atmospheric wide-angle interiors — each frame is deliberate. We don't spray and pray. We think before we shoot, and it shows.
+          </p>
+          <div class="port-ed-detail reveal reveal-delay-3">
+            <div class="port-ed-detail-dot"></div>
+            <span class="port-ed-detail-text">Official Media Partner of Shake Plus · Nathdwara's #1 Café</span>
+          </div>
+          <div class="port-ed-detail reveal reveal-delay-3">
+            <div class="port-ed-detail-dot"></div>
+            <span class="port-ed-detail-text">2+ Years · 100+ Reels · 10M+ Impressions</span>
+          </div>
+          <div style="margin-top: var(--space-8);" class="reveal">
+            <a href="shake-plus.html" class="btn btn-secondary" id="ed1-cta" style="border-color: rgba(28,26,23,0.2); color: #1C1A17;">
+              Read the Shake Plus Story
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Photo -->
+        <div class="port-ed-photo reveal reveal-delay-1">
+          <img src="https://ik.imagekit.io/uu5ybpenz/peoples/cafe-interior.webp" alt="Café interior production" loading="lazy" />
+          <div class="port-ed-photo-accent">
+            <img src="https://ik.imagekit.io/uu5ybpenz/food/DSC04033.webp" alt="Food photography" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="port-divider"></div>
+
+  <!-- ═══════════════════════════════════════
+       QUOTE STRIP
+  ══════════════════════════════════════════ -->
+  <div class="port-quote" aria-label="Studio philosophy">
+    <span class="port-quote-mark" aria-hidden="true">"</span>
+    <p class="port-quote-text">
+      Great content doesn't just show the food.<br>It makes you feel the room.
+    </p>
+    <span class="port-quote-attr">3dotcreatives · Production Philosophy</span>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+       FULL GALLERY — BENTO GRID
+  ══════════════════════════════════════════ -->
+  <section class="port-gallery" id="gallery" aria-labelledby="gallery-title">
+    <div class="container">
+      <div class="port-gallery-header">
+        <div>
+          <span class="port-eyebrow reveal">Full Production Portfolio</span>
+          <h2 class="port-display port-gallery-title reveal reveal-delay-1" id="gallery-title">
+            The work<br><em>speaks for itself.</em>
+          </h2>
+        </div>
+        <span class="port-gallery-count reveal">22 images</span>
+      </div>
+
+      <div class="port-bento reveal">
+        <div class="port-bento-item pb-a" data-label="Hotel · Exterior">
+          <img src="https://ik.imagekit.io/uu5ybpenz/03.jpg?updatedAt=1784274554639" alt="Hotel exterior" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-b" data-label="Hotel · Entrance">
+          <img src="https://ik.imagekit.io/uu5ybpenz/05.jpg?updatedAt=1784274526104" alt="Hotel entrance" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-c" data-label="Property · Architecture">
+          <img src="https://ik.imagekit.io/uu5ybpenz/11.jpg" alt="Architecture" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-d" data-label="Ambience · Evening">
+          <img src="https://ik.imagekit.io/uu5ybpenz/ambience/6.webp" alt="Evening ambience" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-e" data-label="Café · Lifestyle">
+          <img src="https://ik.imagekit.io/uu5ybpenz/peoples/cafeambience.webp" alt="Café lifestyle" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-f" data-label="Hotel · Interior Space">
+          <img src="https://ik.imagekit.io/uu5ybpenz/08.jpg" alt="Hotel interior" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-g" data-label="Property · View">
+          <img src="https://ik.imagekit.io/uu5ybpenz/13.jpg?updatedAt=1784274592723" alt="Property view" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-i" data-label="Hotel · Suite">
+          <img src="https://ik.imagekit.io/uu5ybpenz/12.jpg" alt="Hotel suite" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-j" data-label="Property · Detail">
+          <img src="https://ik.imagekit.io/uu5ybpenz/14.jpg?updatedAt=1784274550557" alt="Property detail" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-k" data-label="Ambience · Atmosphere">
+          <img src="https://ik.imagekit.io/uu5ybpenz/ambience/9.webp" alt="Atmosphere" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-l" data-label="Food · Editorial">
+          <img src="https://ik.imagekit.io/uu5ybpenz/food/DSC04033.webp" alt="Food" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-m" data-label="Hotel · Exterior">
+          <img src="https://ik.imagekit.io/uu5ybpenz/16.jpg?updatedAt=1784274446693" alt="Hotel exterior" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-n" data-label="Café · Exterior">
+          <img src="https://ik.imagekit.io/uu5ybpenz/peoples/cafe-exterior%20(2).webp" alt="Café exterior" loading="lazy" />
+        </div>
+        <div class="port-bento-item pb-o" data-label="Property · Night">
+          <img src="https://ik.imagekit.io/uu5ybpenz/18.jpg" alt="Property night" loading="lazy" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       HOTEL FEATURE — EDITORIAL REVERSE
+  ══════════════════════════════════════════ -->
+  <section class="port-hotel" aria-labelledby="hotel-title">
+    <div class="container">
+      <div class="port-hotel-inner">
+
+        <!-- Photo grid -->
+        <div class="port-hotel-grid reveal">
+          <div class="port-hotel-img tall">
+            <img src="https://ik.imagekit.io/uu5ybpenz/04.jpg" alt="Hotel" loading="lazy" />
+          </div>
+          <div class="port-hotel-img">
+            <img src="https://ik.imagekit.io/uu5ybpenz/15.jpg" alt="Hotel" loading="lazy" />
+          </div>
+          <div class="port-hotel-img">
+            <img src="https://ik.imagekit.io/uu5ybpenz/17.jpg?updatedAt=1784274513591" alt="Hotel" loading="lazy" />
+          </div>
+          <div class="port-hotel-img" style="grid-column: 1/-1;">
+            <img src="https://ik.imagekit.io/uu5ybpenz/20.jpg?updatedAt=1784274299916" alt="Property" loading="lazy" style="aspect-ratio:16/7; object-fit:cover; width:100%; display:block; border-radius:12px;" />
+          </div>
+        </div>
+
+        <!-- Text -->
+        <div>
+          <span class="port-eyebrow reveal">Hotel & Property</span>
+          <h2 class="port-display port-hotel-title reveal reveal-delay-1" id="hotel-title">
+            Properties that<br>deserve to be <em>seen.</em>
+          </h2>
+          <p class="port-body reveal reveal-delay-2" style="margin-bottom: var(--space-5);">
+            A great hotel or resort experience starts before the guest arrives. The photographs on your listing page, Google profile, or social media are your first impression — and first impressions decide bookings.
+          </p>
+          <p class="port-body reveal reveal-delay-2" style="margin-bottom: var(--space-8);">
+            We shoot hotel properties with the same cinematic attention we bring to restaurant shoots — golden hour lighting, wide atmosphere shots, detail closeups, and the kind of room photography that makes people want to be there instantly.
+          </p>
+          <a href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20want%20hotel%20photography%20for%20my%20property."
+             target="_blank" rel="noopener"
+             class="btn btn-whatsapp" id="hotel-cta">
+            <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Book a Hotel Shoot
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       LIFESTYLE STRIP
+  ══════════════════════════════════════════ -->
+  <section class="port-lifestyle" aria-labelledby="life-title">
+    <div class="container">
+      <span class="port-eyebrow reveal">Café · People · Lifestyle</span>
+      <h2 class="port-display reveal reveal-delay-1" id="life-title"
+          style="font-size: clamp(2rem, 3.5vw, 3.5rem); margin-bottom: 0;">
+        The <em>feeling</em> of being there.
+      </h2>
+      <div class="port-lifestyle-row">
+        <div class="port-lifestyle-item reveal">
+          <img src="https://ik.imagekit.io/uu5ybpenz/peoples/cafeambience.webp" alt="Café ambience" loading="lazy" />
+          <div class="port-lifestyle-caption">
+            <div class="port-lifestyle-caption-label">Café · Ambience</div>
+            <div class="port-lifestyle-caption-title">The atmosphere that keeps them coming back.</div>
+          </div>
+        </div>
+        <div class="port-lifestyle-item reveal reveal-delay-1">
+          <img src="https://ik.imagekit.io/uu5ybpenz/peoples/cafe-exterior%20(2).webp" alt="Café exterior" loading="lazy" />
+          <div class="port-lifestyle-caption">
+            <div class="port-lifestyle-caption-label">Café · Exterior</div>
+            <div class="port-lifestyle-caption-title">First impression is the entrance.</div>
+          </div>
+        </div>
+        <div class="port-lifestyle-item reveal reveal-delay-2">
+          <img src="https://ik.imagekit.io/uu5ybpenz/ambience/7.webp" alt="Interior" loading="lazy" />
+          <div class="port-lifestyle-caption">
+            <div class="port-lifestyle-caption-label">Interior · Golden Hour</div>
+            <div class="port-lifestyle-caption-title">Light makes every space extraordinary.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════
+       CTA
+  ══════════════════════════════════════════ -->
+  <section class="port-cta" aria-labelledby="cta-title">
+    <div class="container container--narrow">
+      <span class="port-cta-eyebrow reveal">Work with us</span>
+      <h2 class="port-cta-title reveal reveal-delay-1" id="cta-title">
+        Your restaurant<br>deserves <em>this.</em>
+      </h2>
+      <p class="port-cta-sub reveal reveal-delay-2">
+        One WhatsApp message. No corporate process. We'll discuss your brand, understand your space, and tell you exactly what we'd do — within 2 hours.
+      </p>
+      <div class="reveal reveal-delay-3" style="display:flex; gap: var(--space-4); justify-content:center; flex-wrap:wrap; position:relative; z-index:1;">
+        <a href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20saw%20your%20portfolio%20and%20I%20want%20production%20for%20my%20restaurant."
+           target="_blank" rel="noopener" class="btn btn-whatsapp" id="cta-main-wa">
+          <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Book a Production Shoot
+        </a>
+        <a href="capabilities.html" class="btn btn-secondary" style="border-color:rgba(255,255,255,0.2);color:#F4EFE6;" id="cta-services">
+          View All Services
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="3dotcreativeslogo.png" alt="3dotcreatives" />
+        <p class="footer-tagline">Premium production for<br>restaurants, cafés & hotels.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Navigate</p>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="work.html">Our Work</a>
+          <a href="shake-plus.html">Shake Plus Story</a>
+          <a href="partners.html">Our Partners</a>
+          <a href="capabilities.html">Capabilities</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <a href="https://wa.me/917296902012" target="_blank" rel="noopener">+91 72969 02012</a>
+        </div>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          Nathdwara, Rajasthan, India
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2025 3dotcreatives · Nathdwara, Rajasthan · All rights reserved</p>
+    </div>
+  </footer>
+
+  <a id="whatsapp-sticky" href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20want%20production%20for%20my%20restaurant." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <script src="js/main.js" defer></script>
+  <script>
+    /* Subtle parallax tilt on hero cards */
+    document.addEventListener('mousemove', e => {
+      const cards = document.querySelectorAll('.port-card');
+      const cx = window.innerWidth / 2;
+      const cy = window.innerHeight / 2;
+      const dx = (e.clientX - cx) / cx;
+      const dy = (e.clientY - cy) / cy;
+      cards.forEach((card, i) => {
+        const depth = [3,5,4,2,6,3][i] || 3;
+        const origRot = [-3, 1.5, -1.5, 2, -2.5, 1][i] || 0;
+        card.style.transform = `rotate(${origRot + dx * depth * 0.5}deg) translate(${dx * depth}px, ${dy * depth}px)`;
+      });
+    });
+  </script>
+</body>
+</html>

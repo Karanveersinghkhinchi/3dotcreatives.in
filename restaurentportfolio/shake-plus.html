@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shake Plus — Growth Story · 3dotcreatives</title>
+  <meta name="description" content="How 3dotcreatives helped Shake Plus become Nathdwara's #1 restaurant. A 2-year partnership story of content, influencer campaigns, community building, and real growth." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/pages/case-study.css" />
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="page-loader">
+    <div class="loader-dots">
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+      <div class="loader-dot"></div>
+    </div>
+    <div class="loader-brand"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></div>
+  </div>
+
+  <!-- SCROLL PROGRESS -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- CURSOR -->
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+      <div class="nav-links">
+        <a href="work.html">Work</a>
+        <a href="shake-plus.html" class="active">Growth Stories</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div id="mobile-menu">
+    <nav class="mobile-menu-links">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="mobile-menu-footer">
+      <span style="color:rgba(242,237,229,0.25); font-size: 10px; font-family: var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase;">Nathdwara · Rajasthan</span>
+    </div>
+  </div>
+
+  <!-- -- CHAPTER NAVIGATION ----------- -->
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <a href="#ch-arrival" class="chapter-dot active" data-chapter="0">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Arrival</span>
+    </a>
+    <a href="#ch-challenge" class="chapter-dot" data-chapter="1">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Challenge</span>
+    </a>
+    <a href="#ch-strategy" class="chapter-dot" data-chapter="2">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Strategy</span>
+    </a>
+    <a href="#ch-content" class="chapter-dot" data-chapter="3">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Content</span>
+    </a>
+    <a href="#ch-campaign" class="chapter-dot" data-chapter="4">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Campaign</span>
+    </a>
+    <a href="#ch-website" class="chapter-dot" data-chapter="5">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Website</span>
+    </a>
+    <a href="#ch-proof" class="chapter-dot" data-chapter="6">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Results</span>
+    </a>
+    <a href="#ch-next" class="chapter-dot" data-chapter="7">
+      <div class="chapter-dot-bullet"></div>
+      <span class="chapter-dot-label">Next</span>
+    </a>
+  </nav>
+
+  <!-- -----------------------------------
+       CHAPTER 01 — ARRIVAL (Hero)
+  ---------------------------------------- -->
+  <section id="ch-arrival" class="case-hero" data-chapter-section="0">
+    <div class="case-hero-bg">
+      <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus01_jr9zpk.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="case-hero-overlay" aria-hidden="true"></div>
+
+    <div class="case-hero-inner">
+      <span class="case-hero-badge">
+        <span>?</span> Growth Story No. 01 · 2022 – Present
+      </span>
+      <img src="shakepluslogo.webp" alt="Shake Plus" class="case-hero-logo" />
+      <h1 class="case-hero-title reveal">
+        When we met<br>Shake Plus, they had<br>great food and a<br><em style="color: var(--color-accent-brass);">quiet Instagram.</em>
+      </h1>
+      <p class="case-hero-subtitle reveal reveal-delay-2">
+        This is the story of how we turned a local café into<br>Nathdwara's most talked-about restaurant.
+      </p>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 02 — THE CHALLENGE
+  ---------------------------------------- -->
+  <section id="ch-challenge" class="case-chapter case-chapter-alt" data-chapter-section="1">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 02</span>
+      <h2 class="case-chapter-title reveal">
+        The Challenge.<br><em style="color: var(--color-accent-terra);">What was actually missing.</em>
+      </h2>
+      <p class="case-chapter-body reveal reveal-delay-1">
+        Great food doesn't find its own audience anymore. When Shake Plus came to us, the product was exceptional. The storytelling didn't exist yet. Four specific gaps were keeping them invisible online.
+      </p>
+
+      <div class="challenge-grid">
+        <div class="challenge-item reveal">
+          <span class="challenge-item-icon">???</span>
+          <div class="challenge-item-text">
+            <strong style="display:block; margin-bottom:4px; color: var(--color-text-primary);">No Visual Identity for Content</strong>
+            Every post looked different. No consistent colour palette, no lighting style, no signature framing. The feed felt random, not intentional.
+          </div>
+        </div>
+        <div class="challenge-item reveal reveal-delay-1">
+          <span class="challenge-item-icon">??</span>
+          <div class="challenge-item-text">
+            <strong style="display:block; margin-bottom:4px; color: var(--color-text-primary);">No Content Calendar</strong>
+            Posting when inspired, not when strategic. Long gaps between posts meant the algorithm penalised them every time they went quiet.
+          </div>
+        </div>
+        <div class="challenge-item reveal reveal-delay-2">
+          <span class="challenge-item-icon">??</span>
+          <div class="challenge-item-text">
+            <strong style="display:block; margin-bottom:4px; color: var(--color-text-primary);">No Influencer Presence</strong>
+            Zero creator partnerships. Zero UGC. The brand existed in a bubble — known only to people who had already walked through the door.
+          </div>
+        </div>
+        <div class="challenge-item reveal reveal-delay-3">
+          <span class="challenge-item-icon">??</span>
+          <div class="challenge-item-text">
+            <strong style="display:block; margin-bottom:4px; color: var(--color-text-primary);">No Online Discoverability</strong>
+            An unoptimised Google Business Profile meant they weren't showing up when people searched "café Nathdwara" — their biggest source of new customers.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 03 — THE STRATEGY
+  ---------------------------------------- -->
+  <section id="ch-strategy" class="case-chapter-dark" data-chapter-section="2">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 03</span>
+      <h2 class="case-chapter-title case-chapter-title-inverted reveal">
+        The Strategy.<br>Three principles. No shortcuts.
+      </h2>
+      <p class="case-chapter-body case-chapter-body-inverted reveal reveal-delay-1">
+        We didn't start with tactics. We started with positioning. Before a single reel was shot, we agreed on three principles that would guide every decision.
+      </p>
+
+      <div class="strategy-cards">
+        <div class="strategy-card reveal">
+          <div class="strategy-card-num">01</div>
+          <div class="strategy-card-title">Content that creates craving</div>
+          <div class="strategy-card-desc">
+            Every piece of content had one job: make someone want to be there right now. Food-first cinematography. Golden-hour lighting. Close-up textures. Sound design. We made the phone screen feel warm.
+          </div>
+        </div>
+
+        <div class="strategy-card reveal reveal-delay-1">
+          <div class="strategy-card-num">02</div>
+          <div class="strategy-card-title">Community before campaigns</div>
+          <div class="strategy-card-desc">
+            Before paying for a single ad or influencer, we built an organic community. Comments replied to. Stories reshared. Local conversations joined. The foundation had to be real before the amplification could work.
+          </div>
+        </div>
+
+        <div class="strategy-card reveal reveal-delay-2">
+          <div class="strategy-card-num">03</div>
+          <div class="strategy-card-title">Presence before promotion</div>
+          <div class="strategy-card-desc">
+            Google Business Profile optimised. Menu photography done. Website built. Every touchpoint that a potential customer might land on — cleaned up, elevated, and consistent — before we ran a single campaign.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 04 — CONTENT LIBRARY
+  ---------------------------------------- -->
+  <section id="ch-content" class="case-chapter" data-chapter-section="3">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 04</span>
+      <h2 class="case-chapter-title reveal">
+        The Content.<br><em style="color: var(--color-accent-terra);">Every frame, intentional.</em>
+      </h2>
+      <p class="case-chapter-body reveal reveal-delay-1">
+        11 reels. Dozens of food photographs. Each one built around a specific objective — not just "make something beautiful," but "make something that does a specific job."
+      </p>
+
+      <div class="content-library-grid">
+
+        <!-- Reel 1 -->
+        <div class="content-library-item reveal">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Product Launch</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media portrait" style="cursor:pointer;" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus01_jr9zpk.mp4')">
+              <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus01_jr9zpk.mp4">
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus01_jr9zpk.mp4" type="video/mp4"/>
+              </video>
+              <span class="insta-reel-badge">? Reel</span>
+              <div class="play-overlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food photo 1 -->
+        <div class="content-library-item reveal reveal-delay-1">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Editorial Photography</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media">
+              <img src="food/DSC05585 - Copy.webp" alt="Shake Plus food photography" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 2 -->
+        <div class="content-library-item reveal reveal-delay-2">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Engagement Drive</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media portrait" style="cursor:pointer;" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus02_ftzvoa.mp4')">
+              <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus02_ftzvoa.mp4">
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus02_ftzvoa.mp4" type="video/mp4"/>
+              </video>
+              <span class="insta-reel-badge">? Reel</span>
+              <div class="play-overlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food photo 2 -->
+        <div class="content-library-item reveal">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Craving Shot</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media">
+              <img src="food/DSC05578.webp" alt="Shake Plus food close-up" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 3 -->
+        <div class="content-library-item reveal reveal-delay-1">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Vibes Campaign</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media portrait" style="cursor:pointer;" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus03_dsxjou.mp4')">
+              <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus03_dsxjou.mp4">
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus03_dsxjou.mp4" type="video/mp4"/>
+              </video>
+              <span class="insta-reel-badge">? Reel</span>
+              <div class="play-overlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Food photo 3 -->
+        <div class="content-library-item reveal reveal-delay-2">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Seasonal Menu</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media">
+              <img src="food/DSC05584.webp" alt="Shake Plus seasonal dish" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 4 -->
+        <div class="content-library-item reveal">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Brand Story</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media portrait" style="cursor:pointer;" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus04_l069aa.mp4')">
+              <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus04_l069aa.mp4">
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus04_l069aa.mp4" type="video/mp4"/>
+              </video>
+              <span class="insta-reel-badge">? Reel</span>
+              <div class="play-overlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ambience -->
+        <div class="content-library-item reveal reveal-delay-1">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Café Ambience</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media">
+              <img src="peoples/cafe-interior (2).webp" alt="Shake Plus interior" loading="lazy" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Reel 5 -->
+        <div class="content-library-item reveal reveal-delay-2">
+          <div class="insta-frame">
+            <div class="insta-frame-label">Community Drive</div>
+            <div class="insta-frame-header">
+              <div class="insta-frame-profile">
+                <div class="insta-frame-avatar"><img src="shakepluslogo.webp" alt="" /></div>
+                <div class="insta-frame-info">
+                  <span class="insta-frame-handle">shakeplusnew</span>
+                  <span class="insta-frame-location">?? Nathdwara</span>
+                </div>
+              </div>
+              <div class="insta-frame-dots">···</div>
+            </div>
+            <div class="insta-frame-media portrait" style="cursor:pointer;" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus05_tilrcq.mp4')">
+              <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus05_tilrcq.mp4">
+                <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakeplus05_tilrcq.mp4" type="video/mp4"/>
+              </video>
+              <span class="insta-reel-badge">? Reel</span>
+              <div class="play-overlay"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 05 — INFLUENCER CAMPAIGN
+  ---------------------------------------- -->
+  <section id="ch-campaign" class="case-chapter-dark" data-chapter-section="4">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number" style="color: var(--color-accent-brass);">Chapter 05 — The Biggest Play</span>
+      <h2 class="case-chapter-title case-chapter-title-inverted reveal" style="font-size: clamp(2.5rem, 5vw, 4.5rem);">
+        The Influencer<br>Campaign.<br><em style="color: var(--color-accent-brass);">Community becomes the team.</em>
+      </h2>
+      <p class="case-chapter-body case-chapter-body-inverted reveal reveal-delay-1">
+        We didn't want influencers talking at their audience. We wanted their audience to become the creators. This is how a small café in Nathdwara generated a wave of authentic content that money can't buy.
+      </p>
+
+      <div class="campaign-phases">
+
+        <div class="campaign-phase reveal">
+          <div class="campaign-phase-num">01</div>
+          <div class="campaign-phase-content">
+            <div class="campaign-phase-label">Campaign Brief</div>
+            <div class="campaign-phase-title">The insight that started everything</div>
+            <div class="campaign-phase-body">
+              We noticed that Shake Plus's most passionate customers weren't influencers — they were regulars. People who came every week. Who had stories. Who already felt ownership over the place. What if we gave them a reason to share those stories publicly?
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign-phase reveal">
+          <div class="campaign-phase-num">02</div>
+          <div class="campaign-phase-content">
+            <div class="campaign-phase-label">Creator Outreach</div>
+            <div class="campaign-phase-title">The right creators for the right audience</div>
+            <div class="campaign-phase-body">
+              We activated a mix of local food bloggers, Nathdwara lifestyle accounts, and micro-creators in the surrounding region — people with genuine local credibility, not just follower counts. Authenticity over reach.
+            </div>
+            <div class="ugc-cards">
+              <div class="ugc-card">??? Local food bloggers</div>
+              <div class="ugc-card">?? Nathdwara lifestyle pages</div>
+              <div class="ugc-card">?? Rajasthan travel creators</div>
+              <div class="ugc-card">???????? Family day-outing accounts</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign-phase reveal">
+          <div class="campaign-phase-num">03</div>
+          <div class="campaign-phase-content">
+            <div class="campaign-phase-label">The Big Idea</div>
+            <div class="campaign-phase-title">A video competition. Anyone in Nathdwara could enter.</div>
+            <div class="campaign-phase-body">
+              "Show us your best Shake Plus moment." Anyone could enter. The best café video, shot by any customer on any phone, wins. This was not a typical influencer campaign. This was a community event disguised as a competition — and it worked exactly as intended.
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign-phase reveal">
+          <div class="campaign-phase-num">04</div>
+          <div class="campaign-phase-content">
+            <div class="campaign-phase-label">Community Response</div>
+            <div class="campaign-phase-title">The community showed up</div>
+            <div class="campaign-phase-body">
+              Entries flooded in. People who had never posted about a café before were suddenly creating, sharing, and tagging friends. Each entry became an organic touchpoint that reached entirely new audiences — people who trusted the creator, not the brand.
+            </div>
+            <div class="ugc-cards">
+              <div class="ugc-card">?? Competition entries from customers</div>
+              <div class="ugc-card">?? UGC reshared across stories</div>
+              <div class="ugc-card">?? Comments from 60km+ radius</div>
+              <div class="ugc-card">?? Organic reach spike during campaign week</div>
+              <div class="ugc-card">??? New visitors who "saw us on Instagram"</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="campaign-phase reveal">
+          <div class="campaign-phase-num">05</div>
+          <div class="campaign-phase-content">
+            <div class="campaign-phase-label">Results</div>
+            <div class="campaign-phase-title">Community-generated reach. Zero ad spend.</div>
+            <div class="campaign-phase-body">
+              The campaign produced authentic content that felt like peer recommendation, not advertising. People drove from other cities to visit the café they'd "seen everywhere online." This is the difference between paid reach and earned trust.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 06 — THE WEBSITE
+  ---------------------------------------- -->
+  <section id="ch-website" class="case-chapter case-chapter-alt" data-chapter-section="5">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 06</span>
+      <h2 class="case-chapter-title reveal">
+        The Website.<br><em style="color: var(--color-accent-sage);">Digital presence, elevated.</em>
+      </h2>
+      <p class="case-chapter-body reveal reveal-delay-1">
+        A beautiful Instagram isn't enough if your website lets you down. We built a website for Shake Plus that matched the cinematic quality of their content — and made it easy for new visitors to find them, explore their menu, and plan a visit.
+      </p>
+
+      <!-- Browser mockup -->
+      <div class="browser-frame reveal reveal-delay-2" style="margin-top: var(--space-10); max-width: 800px; margin-left: auto; margin-right: auto;">
+        <div class="browser-bar">
+          <div class="browser-dots">
+            <div class="browser-dot"></div>
+            <div class="browser-dot"></div>
+            <div class="browser-dot"></div>
+          </div>
+          <div class="browser-url">shakeplusnew.in</div>
+        </div>
+        <div class="browser-content">
+          <img src="peoples/cafe-exterior (3).webp" alt="Shake Plus website — exterior café photo" loading="lazy"
+               style="max-height: 400px; object-fit: cover; object-position: center;" />
+        </div>
+      </div>
+
+      <div class="website-callouts">
+        <div class="website-callout reveal">
+          <div class="website-callout-num">01</div>
+          <div class="website-callout-title">Menu Discoverability</div>
+          <div class="website-callout-desc">Full digital menu optimised for mobile — customers could browse before arriving, driving higher-value orders.</div>
+        </div>
+        <div class="website-callout reveal reveal-delay-1">
+          <div class="website-callout-num">02</div>
+          <div class="website-callout-title">Mobile Experience</div>
+          <div class="website-callout-desc">80% of their visitors came from phones. The site was designed mobile-first with fast load times and tap-friendly navigation.</div>
+        </div>
+        <div class="website-callout reveal reveal-delay-2">
+          <div class="website-callout-num">03</div>
+          <div class="website-callout-title">Brand Cohesion</div>
+          <div class="website-callout-desc">Website, Instagram, and physical space all looked like they belonged together — reinforcing a premium, consistent brand identity.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 07 — THE PROOF
+  ---------------------------------------- -->
+  <section id="ch-proof" class="case-chapter" data-chapter-section="6">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 07</span>
+      <h2 class="case-chapter-title reveal" style="text-align: center;">
+        The Proof.<br><em style="color: var(--color-accent-sage);">Verifiable. Screenshot-able. Real.</em>
+      </h2>
+
+      <div class="proof-stats">
+        <div class="proof-stat reveal">
+          <div class="proof-stat-num">#1</div>
+          <div class="proof-stat-label">Restaurant in Nathdwara<br>on Google Search</div>
+        </div>
+        <div class="proof-stat reveal reveal-delay-1">
+          <div class="proof-stat-num">4.8?</div>
+          <div class="proof-stat-label">Average rating across<br>500+ Google reviews</div>
+        </div>
+        <div class="proof-stat reveal reveal-delay-2">
+          <div class="proof-stat-num">2yr+</div>
+          <div class="proof-stat-label">Ongoing partnership &<br>franchise expansion support</div>
+        </div>
+      </div>
+
+      <div class="google-ranking-card reveal">
+        <div class="google-ranking-top">
+          <span class="google-ranking-icon">??</span>
+          <div>
+            <div class="google-ranking-text" style="font-weight: 600; color: var(--color-text-primary); margin-bottom: 2px;">Shake Plus — Nathdwara</div>
+            <div class="google-ranking-text">Google Search · "Best café Nathdwara"</div>
+          </div>
+        </div>
+        <div class="google-ranking-num">#1</div>
+        <div class="google-ranking-label">Top result · Nathdwara · Verified 2024</div>
+        <div style="margin-top: var(--space-4); display: flex; align-items: center; gap: var(--space-2);">
+          <span style="color: #F5A623; font-size: 16px;">?????</span>
+          <span style="font-family: var(--font-sans); font-size: var(--text-sm); color: var(--color-text-secondary);">4.8 · 500+ reviews · Nathdwara's favourite</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 08 — WHAT'S NEXT
+  ---------------------------------------- -->
+  <section id="ch-next" class="case-final-cta" data-chapter-section="7">
+    <div class="container">
+      <span class="section-eyebrow" style="color: var(--color-accent-brass);">In 2 years together</span>
+      <h2 class="case-final-cta-title reveal">
+        We went from making content to building a brand.
+      </h2>
+      <p class="case-final-cta-sub reveal reveal-delay-1">
+        Is your café next?
+      </p>
+      <div style="display:flex; gap:var(--space-4); justify-content:center; flex-wrap:wrap;" class="reveal reveal-delay-2">
+        <a href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20read%20the%20Shake%20Plus%20story%20and%20I%27d%20love%20the%20same%20for%20my%20caf%C3%A9.%20Can%20we%20chat%3F"
+           target="_blank" rel="noopener"
+           class="btn btn-whatsapp" style="font-size: var(--text-md); padding: 16px 36px;">
+          <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Start Your Story — WhatsApp
+        </a>
+        <a href="partners.html" class="btn btn-secondary"
+           style="border-color:rgba(255,255,255,0.2); color:var(--color-text-inverted);">
+          Next Story: Sakhdi ?
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="3dotcreativeslogo.png" alt="3dotcreatives" />
+        <p class="footer-tagline">Turning cafés into<br>local favorites.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Growth Stories</p>
+        <div class="footer-links">
+          <a href="shake-plus.html">Shake Plus</a>
+          <a href="partners.html">Sakhdi Restaurant</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Start Your Story</p>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;color:var(--color-accent-brass)"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <a href="https://wa.me/917296902012" target="_blank" rel="noopener">+91 72969 02012</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:var(--space-10);padding-top:var(--space-6);border-top:1px solid rgba(242,237,229,0.08);text-align:center;">
+      <p class="footer-copy">© 2025 3dotcreatives · Nathdwara, Rajasthan</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Sticky -->
+  <a id="whatsapp-sticky" href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20read%20the%20Shake%20Plus%20story%20and%20I%27m%20interested." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Reel Modal -->
+  <div id="reel-modal" role="dialog" aria-label="Video reel viewer" aria-modal="true">
+    <div class="reel-modal-inner">
+      <button class="reel-modal-close" id="reel-modal-close" aria-label="Close video">?</button>
+      <video id="reel-modal-video" class="reel-modal-video" controls playsinline></video>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script>
+    // Chapter navigation active state on scroll
+    window.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('[data-chapter-section]');
+      const dots = document.querySelectorAll('.chapter-dot');
+
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = entry.target.dataset.chapterSection;
+            dots.forEach(d => d.classList.toggle('active', d.dataset.chapter === idx));
+          }
+        });
+      }, { threshold: 0.4 });
+
+      sections.forEach(s => obs.observe(s));
+
+      // Smooth scroll for chapter nav
+      dots.forEach(dot => {
+        dot.addEventListener('click', e => {
+          e.preventDefault();
+          const target = dot.getAttribute('href');
+          document.querySelector(target)?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+    });
+  </script>
+</body>
+</html>

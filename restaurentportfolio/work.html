@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — 3dotcreatives</title>
+  <meta name="description" content="Selected restaurant and hospitality projects: Shake Plus Nathdwara, Shake Plus Kankroli, Sakhdi. Photography, campaigns, and content systems." />
+  <meta property="og:title" content="Work — 3dotcreatives" />
+  <meta property="og:image" content="https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-1200,q-85" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    .work-hero {
+      background: #F4F1EB;
+      padding: calc(64px + 80px) 80px 80px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: end;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .work-hero__eyebrow {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-text-meta);
+      display: block;
+      margin-bottom: 20px;
+    }
+    .work-hero__h1 {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-size: clamp(3rem, 5.5vw, 5rem);
+      line-height: 0.97;
+      letter-spacing: -0.025em;
+      color: var(--color-text-primary);
+    }
+    .work-hero__sub {
+      font-family: var(--font-sans);
+      font-size: 0.9375rem;
+      line-height: 1.72;
+      color: var(--color-text-secondary);
+      max-width: 40ch;
+    }
+
+    /* Filter bar */
+    .work-filters {
+      background: #F4F1EB;
+      border-top: 1px solid rgba(26,23,20,0.10);
+      border-bottom: 1px solid rgba(26,23,20,0.10);
+      padding: 16px 80px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .work-filters::-webkit-scrollbar { display: none; }
+
+    .work-filter-btn {
+      background: transparent;
+      border: 1px solid rgba(26,23,20,0.18);
+      padding: 8px 20px;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-secondary);
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .work-filter-btn:hover { border-color: var(--color-text-primary); }
+    .work-filter-btn.active {
+      background: #1A1714;
+      color: #F4F1EB;
+      border-color: #1A1714;
+    }
+
+    /* Grid */
+    .work-grid-wrap {
+      background: #F4F1EB;
+      padding: 60px 80px 120px;
+    }
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+
+    /* Card */
+    .work-card {
+      position: relative;
+      overflow: hidden;
+      display: block;
+      text-decoration: none;
+      cursor: pointer;
+      transition: opacity 0.35s ease;
+    }
+    .work-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.16,1,0.3,1);
+    }
+    .work-card:hover img { transform: scale(1.04); }
+
+    .work-card__overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(22,20,18,0);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px;
+      opacity: 0;
+      transition: background 0.35s ease, opacity 0.35s ease;
+    }
+    .work-card:hover .work-card__overlay {
+      background: rgba(22,20,18,0.58);
+      opacity: 1;
+    }
+    .work-card__category {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(244,241,235,0.55);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .work-card__name {
+      font-family: var(--font-display);
+      font-weight: 300;
+      font-style: italic;
+      font-size: 2rem;
+      color: #F4F1EB;
+      line-height: 1.05;
+      display: block;
+      margin-bottom: 8px;
+    }
+    .work-card__cta {
+      font-family: var(--font-sans);
+      font-size: 0.8125rem;
+      color: rgba(244,241,235,0.65);
+    }
+
+    /* Reveal */
+    .work-card { opacity: 0; transform: translateY(20px); animation: cardIn 0.6s ease forwards; }
+    .work-card:nth-child(1) { animation-delay: 0.05s; }
+    .work-card:nth-child(2) { animation-delay: 0.12s; }
+    .work-card:nth-child(3) { animation-delay: 0.18s; }
+    .work-card:nth-child(4) { animation-delay: 0.25s; }
+    .work-card:nth-child(5) { animation-delay: 0.32s; }
+    .work-card:nth-child(6) { animation-delay: 0.38s; }
+    @keyframes cardIn {
+      from { opacity:0; transform:translateY(20px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+
+    /* CTA Strip */
+    .work-cta {
+      background: #161412;
+      padding: 80px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .work-cta__text { }
+    .work-cta__eyebrow { font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:rgba(196,149,74,0.55); display:block; margin-bottom:12px; }
+    .work-cta__h2 { font-family:var(--font-display); font-weight:300; font-size:3rem; line-height:1.05; color:#F4F1EB; margin:0 0 8px; }
+    .work-cta__sub { font-family:var(--font-sans); font-size:0.875rem; color:rgba(244,241,235,0.45); }
+    .work-cta__btn {
+      display:inline-block;
+      border:1px solid rgba(196,149,74,0.55);
+      padding:16px 32px;
+      font-family:var(--font-mono);
+      font-size:10px;
+      letter-spacing:0.16em;
+      text-transform:uppercase;
+      color:#C4954A;
+      text-decoration:none;
+      transition:background 0.25s ease;
+      flex-shrink:0;
+    }
+    .work-cta__btn:hover { background:rgba(196,149,74,0.08); }
+
+    @media (max-width:1024px) {
+      .work-hero, .work-grid-wrap { padding-left:48px; padding-right:48px; }
+      .work-filters { padding-left:48px; padding-right:48px; }
+      .work-cta { padding:60px 48px; }
+    }
+    @media (max-width:767px) {
+      .work-hero { grid-template-columns:1fr; gap:24px; padding:calc(64px + 48px) 20px 48px; }
+      .work-grid-wrap { padding:40px 20px 80px; }
+      .work-grid { grid-template-columns:1fr; gap:16px; }
+      .work-filters { padding:12px 20px; }
+      .work-card__overlay { opacity:1; background:rgba(22,20,18,0.45); }
+      .work-cta { flex-direction:column; gap:32px; padding:48px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+  <div class="loader-brand"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></div>
+</div>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav id="nav" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+    <div class="nav-links" role="menubar">
+      <a href="work.html" aria-current="page">Work</a>
+      <a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="nav-cta"><a href="https://wa.me/917296902012" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a></div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true">
+  <div class="mobile-menu__links">
+    <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+    <a href="capabilities.html">Capabilities</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="mobile-menu__footer">3DOTCREATIVES · NATHDWARA, RAJASTHAN</div>
+</div>
+
+<main>
+
+  <!-- HERO HEADER -->
+  <div style="background:#F4F1EB;">
+    <div class="work-hero">
+      <div>
+        <span class="work-hero__eyebrow">SELECTED WORK</span>
+        <h1 class="work-hero__h1">Photography.<br>Film.<br>Campaigns.</h1>
+      </div>
+      <div>
+        <p class="work-hero__sub">
+          Restaurant and hospitality projects from Nathdwara, Kankroli, and Rajasthan. Food photography, ambience films, influencer campaigns, and content systems.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FILTER BAR -->
+  <div class="work-filters" role="toolbar" aria-label="Filter projects">
+    <button class="work-filter-btn active" data-filter="all">ALL</button>
+    <button class="work-filter-btn" data-filter="restaurants">RESTAURANTS</button>
+    <button class="work-filter-btn" data-filter="photography">PHOTOGRAPHY</button>
+    <button class="work-filter-btn" data-filter="campaigns">CAMPAIGNS</button>
+    <button class="work-filter-btn" data-filter="social">SOCIAL</button>
+    <button class="work-filter-btn" data-filter="film">FILM</button>
+  </div>
+
+  <!-- GRID -->
+  <div class="work-grid-wrap">
+    <div class="work-grid" id="work-grid">
+
+      <!-- Card 1 -->
+      <a href="work/shakeplus.html" class="work-card" data-category="restaurants photography">
+        <img src="https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-700,ar-4-3,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-500,ar-4-3,q-85 500w,
+                     https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-700,ar-4-3,q-85 700w"
+             sizes="(max-width:767px) 100vw, 33vw"
+             alt="Shake Plus — Nathdwara" loading="lazy" width="700" height="525"
+             style="aspect-ratio:4/3;" />
+        <div class="work-card__overlay">
+          <span class="work-card__category">RESTAURANT · NATHDWARA</span>
+          <span class="work-card__name">Shake Plus</span>
+          <span class="work-card__cta">View case study →</span>
+        </div>
+      </a>
+
+      <!-- Card 2 -->
+      <a href="work/shakeplus.html" class="work-card" data-category="photography campaigns">
+        <img src="https://ik.imagekit.io/h6dbnznrl/DSC07235.jpg?tr=f-webp,w-700,ar-3-4,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/DSC07235.jpg?tr=f-webp,w-500,ar-3-4,q-85 500w,
+                     https://ik.imagekit.io/h6dbnznrl/DSC07235.jpg?tr=f-webp,w-700,ar-3-4,q-85 700w"
+             sizes="(max-width:767px) 100vw, 33vw"
+             alt="Shake Plus — Kankroli" loading="lazy" width="700" height="933"
+             style="aspect-ratio:3/4;" />
+        <div class="work-card__overlay">
+          <span class="work-card__category">FRANCHISE · KANKROLI</span>
+          <span class="work-card__name">Shake Plus — Kankroli</span>
+          <span class="work-card__cta">View case study →</span>
+        </div>
+      </a>
+
+      <!-- Card 3 -->
+      <a href="work/sakhdi.html" class="work-card" data-category="restaurants photography">
+        <img src="https://res.cloudinary.com/dtymagpoi/image/upload/f_webp,q_85,w_700,ar_4_3,c_fill/shakdi_new_004"
+             srcset="https://res.cloudinary.com/dtymagpoi/image/upload/f_webp,q_85,w_500,ar_4_3,c_fill/shakdi_new_004 500w,
+                     https://res.cloudinary.com/dtymagpoi/image/upload/f_webp,q_85,w_700,ar_4_3,c_fill/shakdi_new_004 700w"
+             sizes="(max-width:767px) 100vw, 33vw"
+             alt="Sakhdi — Premium dining" loading="lazy" width="700" height="525"
+             style="aspect-ratio:4/3;" />
+        <div class="work-card__overlay">
+          <span class="work-card__category">PREMIUM DINING · RAJASTHAN</span>
+          <span class="work-card__name">Sakhdi</span>
+          <span class="work-card__cta">View case study →</span>
+        </div>
+      </a>
+
+      <!-- Card 4 -->
+      <a href="work/2-lakh-one-day.html" class="work-card" data-category="campaigns film">
+        <img src="https://ik.imagekit.io/h6dbnznrl/DSC07233.jpg?tr=f-webp,w-700,ar-4-3,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/DSC07233.jpg?tr=f-webp,w-500,ar-4-3,q-85 500w,
+                     https://ik.imagekit.io/h6dbnznrl/DSC07233.jpg?tr=f-webp,w-700,ar-4-3,q-85 700w"
+             sizes="(max-width:767px) 100vw, 33vw"
+             alt="₹2,00,000 Campaign" loading="lazy" width="700" height="525"
+             style="aspect-ratio:4/3;" />
+        <div class="work-card__overlay">
+          <span class="work-card__category">CAMPAIGN FILM · NATHDWARA</span>
+          <span class="work-card__name">₹2,00,000 Campaign</span>
+          <span class="work-card__cta">Read the case study →</span>
+        </div>
+      </a>
+
+      <!-- Card 5 -->
+      <a href="work/trending-content.html" class="work-card" data-category="photography film">
+        <img src="https://ik.imagekit.io/h6dbnznrl/20.jpg?tr=f-webp,w-700,ar-4-3,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/20.jpg?tr=f-webp,w-500,ar-4-3,q-85 500w,
+                     https://ik.imagekit.io/h6dbnznrl/20.jpg?tr=f-webp,w-700,ar-4-3,q-85 700w"
+             sizes="(max-width:767px) 100vw, 33vw"
+             alt="Food photography — Shake Plus" loading="lazy" width="700" height="525"
+             style="aspect-ratio:4/3;" />
+        <div class="work-card__overlay">
+          <span class="work-card__category">TRENDING CONTENT</span>
+          <span class="work-card__name">Reels That Performed</span>
+          <span class="work-card__cta">View case study →</span>
+        </div>
+      </a>
+
+      <!-- Card 6 -->
+      <a href="work/shakeplus.html" class="work-card" data-category="social campaigns">
+        <img src="https://ik.imagekit.io/h6dbnznrl/1.webp?tr=f-webp,w-700,q-85"
+             srcset="https://ik.imagekit.io/h6dbnznrl/1.webp?tr=f-webp,w-500,q-85 500w,
+                     https://ik.imagekit.io/h6dbnznrl/1.webp?tr=f-webp,w-700,q-85 700w"
+             sizes="(max-width:767px) 100vw, 33vw"
+             alt="Festival & seasonal content" loading="lazy" width="700" height="700"
+             style="aspect-ratio:4/3; object-fit:cover;" />
+        <div class="work-card__overlay">
+          <span class="work-card__category">FESTIVAL & SEASONAL</span>
+          <span class="work-card__name">Social Content System</span>
+          <span class="work-card__cta">See the brand work →</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- CTA STRIP -->
+  <div class="work-cta">
+    <div class="work-cta__text">
+      <span class="work-cta__eyebrow">YOUR RESTAURANT</span>
+      <h2 class="work-cta__h2">Every restaurant<br>has a story.</h2>
+      <p class="work-cta__sub">We build the content system that tells it.</p>
+    </div>
+    <a href="contact.html" class="work-cta__btn">Start a Project →</a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+      <p class="footer-tagline">Hospitality Creative Studio</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html">Capabilities</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="https://wa.me/917296902012" target="_blank" rel="noopener">+91 72969 02012</a>
+      <span>Nathdwara, Rajasthan</span>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 3dotcreatives · Nathdwara, Rajasthan</span></div>
+</footer>
+<a href="https://wa.me/917296902012" target="_blank" rel="noopener" class="whatsapp-sticky" aria-label="WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+</a>
+
+<script src="js/main.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var btns=document.querySelectorAll('.work-filter-btn');
+  var cards=document.querySelectorAll('.work-card');
+  btns.forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var cat=btn.dataset.filter;
+      btns.forEach(function(b){b.classList.remove('active');});
+      btn.classList.add('active');
+      cards.forEach(function(c){
+        if(cat==='all'||c.dataset.category.indexOf(cat)!==-1){
+          c.style.opacity='1';c.style.pointerEvents='auto';c.style.transform='translateY(0)';
+        } else {
+          c.style.opacity='0.2';c.style.pointerEvents='none';
+        }
+      });
+    });
+  });
+}());
+</script>
+</body>
+</html>

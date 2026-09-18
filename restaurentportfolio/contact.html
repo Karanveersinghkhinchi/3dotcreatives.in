@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact — 3dotcreatives · Start a Project</title>
+  <meta name="description" content="Tell us about your restaurant. We'll respond within 48 hours with exactly what we'd do for you." />
+  <meta property="og:title" content="Contact — 3dotcreatives" />
+  <meta property="og:image" content="https://ik.imagekit.io/h6dbnznrl/DSC03945.JPG?tr=f-webp,w-1200,q-85" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=DM+Sans:opsz,wght@9..40,400;9..40,500&family=DM+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <style>
+    .contact-hero {
+      background: #F4F1EB;
+      padding: calc(64px + 100px) 80px 80px;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 80px;
+      align-items: end;
+      max-width: 1360px;
+      margin: 0 auto;
+    }
+    .contact-hero__eyebrow { font-family:var(--font-mono); font-size:10px; letter-spacing:0.18em; text-transform:uppercase; color:var(--color-text-meta); display:block; margin-bottom:20px; }
+    .contact-hero__h1 { font-family:var(--font-display); font-weight:300; font-size:clamp(3rem,5.5vw,5rem); line-height:0.97; letter-spacing:-0.025em; color:var(--color-text-primary); }
+    .contact-hero__sub { font-family:var(--font-sans); font-size:0.9375rem; line-height:1.72; color:var(--color-text-secondary); max-width:40ch; margin-top:20px; }
+    .contact-hero__info { display:flex; flex-direction:column; gap:24px; }
+    .contact-info-item__label { font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-text-meta); display:block; margin-bottom:6px; }
+    .contact-info-item__value { font-family:var(--font-display); font-weight:300; font-size:1.5rem; color:var(--color-text-primary); }
+
+    /* Form section */
+    .contact-main {
+      background: #F4F1EB;
+      padding: 80px;
+      border-top: 1px solid rgba(26,23,20,0.08);
+    }
+    .contact-main-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 7fr 5fr;
+      gap: 80px;
+    }
+
+    /* Form */
+    .contact-form { }
+    .form-group { margin-bottom: 20px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-label {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-meta);
+      display: block;
+      margin-bottom: 8px;
+    }
+    .form-input,
+    .form-textarea,
+    .form-select {
+      width: 100%;
+      background: rgba(26,23,20,0.04);
+      border: 1px solid rgba(26,23,20,0.15);
+      border-radius: 2px;
+      padding: 14px 18px;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      color: var(--color-text-primary);
+      outline: none;
+      transition: border-color 0.2s ease;
+      appearance: none;
+    }
+    .form-input::placeholder,
+    .form-textarea::placeholder { color: rgba(26,23,20,0.35); }
+    .form-input:focus,
+    .form-textarea:focus,
+    .form-select:focus { border-color: rgba(196,149,74,0.60); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+    .form-select { cursor: pointer; }
+
+    /* Budget pills */
+    .budget-pills { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+    .budget-pill {
+      display: none;
+    }
+    .budget-pill + label {
+      font-family: var(--font-mono);
+      font-size: 8px;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      padding: 8px 16px;
+      border: 1px solid rgba(26,23,20,0.15);
+      color: var(--color-text-secondary);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      border-radius: 2px;
+    }
+    .budget-pill:checked + label {
+      background: #1A1714;
+      color: #F4F1EB;
+      border-color: #1A1714;
+    }
+    .budget-pill + label:hover { border-color: #1A1714; }
+
+    .form-submit {
+      width: 100%;
+      background: transparent;
+      border: 1px solid rgba(196,149,74,0.55);
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #C4954A;
+      cursor: pointer;
+      transition: background 0.25s ease;
+      margin-top: 8px;
+    }
+    .form-submit:hover { background: rgba(196,149,74,0.08); }
+
+    /* Info sidebar */
+    .contact-sidebar { }
+    .contact-sidebar__block { margin-bottom: 56px; }
+    .contact-sidebar__eyebrow { font-family:var(--font-mono); font-size:9px; letter-spacing:0.14em; text-transform:uppercase; color:var(--color-text-meta); display:block; margin-bottom:16px; border-bottom:1px solid rgba(26,23,20,0.08); padding-bottom:16px; }
+    .contact-sidebar__body { font-family:var(--font-sans); font-size:0.875rem; line-height:1.7; color:var(--color-text-secondary); margin-bottom:20px; max-width:30ch; }
+    .contact-sidebar__wa {
+      display:inline-block; border:1px solid rgba(26,23,20,0.25); padding:12px 24px;
+      font-family:var(--font-mono); font-size:9px; letter-spacing:0.12em; text-transform:uppercase;
+      color:var(--color-text-primary); text-decoration:none; transition:background 0.2s ease;
+    }
+    .contact-sidebar__wa:hover { background:rgba(26,23,20,0.04); }
+    .contact-sidebar__detail { font-family:var(--font-sans); font-size:0.875rem; color:var(--color-text-secondary); line-height:1.7; }
+    .contact-sidebar__detail a { color:var(--color-text-primary); }
+    .contact-sidebar__detail a:hover { text-decoration:underline; }
+
+    /* Proof strip */
+    .contact-proof {
+      background: rgba(26,23,20,0.03);
+      border-top: 1px solid rgba(26,23,20,0.08);
+      padding: 24px 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .contact-proof a {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--color-text-meta);
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+    .contact-proof a:hover { color: var(--color-text-primary); }
+
+    @media (max-width:1024px) {
+      .contact-hero, .contact-main { padding-left:48px; padding-right:48px; }
+      .contact-proof { padding-left:48px; padding-right:48px; }
+    }
+    @media (max-width:767px) {
+      .contact-hero { grid-template-columns:1fr; gap:32px; padding:calc(64px + 48px) 20px 48px; }
+      .contact-main { padding:48px 20px; }
+      .contact-main-inner { grid-template-columns:1fr; gap:48px; }
+      .form-row { grid-template-columns:1fr; }
+      .contact-proof { padding:16px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-loader">
+  <div class="loader-dots"><div class="loader-dot"></div><div class="loader-dot"></div><div class="loader-dot"></div></div>
+  <div class="loader-brand"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></div>
+</div>
+<div id="scroll-progress" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+<nav id="nav" role="navigation">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+    <div class="nav-links">
+      <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html">Capabilities</a><a href="about.html">About</a>
+      <a href="contact.html" aria-current="page">Contact</a>
+    </div>
+    <div class="nav-cta"><a href="https://wa.me/917296902012" target="_blank" rel="noopener" class="btn btn-whatsapp">WhatsApp</a></div>
+    <button class="nav-hamburger" id="nav-hamburger" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<div id="mobile-menu" class="mobile-menu" role="dialog" aria-modal="true">
+  <div class="mobile-menu__links">
+    <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+    <a href="capabilities.html">Capabilities</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+  </div>
+  <div class="mobile-menu__footer">3DOTCREATIVES · NATHDWARA, RAJASTHAN</div>
+</div>
+
+<main>
+
+  <!-- HERO -->
+  <div style="background:#F4F1EB;">
+    <div class="contact-hero">
+      <div>
+        <span class="contact-hero__eyebrow">LET'S TALK</span>
+        <h1 class="contact-hero__h1">Start a project.</h1>
+        <p class="contact-hero__sub">We work with restaurants and hospitality businesses across Rajasthan and beyond. Tell us about your restaurant.</p>
+      </div>
+      <div class="contact-hero__info">
+        <div class="contact-info-item">
+          <span class="contact-info-item__label">Studio</span>
+          <span class="contact-info-item__value">Nathdwara, Rajasthan</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-item__label">Response time</span>
+          <span class="contact-info-item__value">Within 48 hours</span>
+        </div>
+        <div class="contact-info-item">
+          <span class="contact-info-item__label">Phone / WhatsApp</span>
+          <span class="contact-info-item__value">
+            <a href="https://wa.me/917296902012" style="color:inherit; text-decoration:none;">+91 72969 02012</a>
+          </span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CONTACT AREA -->
+  <div class="contact-main" style="background:#F4F1EB;">
+    <div class="contact-main-inner">
+
+      <!-- FORM -->
+      <div class="contact-form">
+        <form id="contact-form" action="placeholder" method="POST" novalidate>
+          <!-- Restaurant name -->
+          <div class="form-group">
+            <label class="form-label" for="c-restaurant">Restaurant name</label>
+            <input class="form-input" type="text" id="c-restaurant" name="restaurant" placeholder="Your restaurant's name" />
+          </div>
+          <!-- Location + Instagram -->
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="c-location">Location</label>
+              <input class="form-input" type="text" id="c-location" name="location" placeholder="City / area" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-instagram">Instagram / website</label>
+              <input class="form-input" type="text" id="c-instagram" name="instagram" placeholder="@handle or website URL" />
+            </div>
+          </div>
+          <!-- What looking for -->
+          <div class="form-group">
+            <label class="form-label" for="c-service">What are you looking for?</label>
+            <select class="form-select" id="c-service" name="service">
+              <option value="">Select an option</option>
+              <option value="food-photography">Food Photography</option>
+              <option value="ambience-film">Ambience Film</option>
+              <option value="influencer-campaign">Influencer Campaign</option>
+              <option value="social-system">Social Content System</option>
+              <option value="full-system">Everything — Full Content System</option>
+              <option value="not-sure">Not sure yet</option>
+            </select>
+          </div>
+          <!-- Challenge -->
+          <div class="form-group">
+            <label class="form-label" for="c-challenge">Your biggest challenge right now</label>
+            <textarea class="form-textarea" id="c-challenge" name="challenge" placeholder="What's not working with your current content, or what are you trying to achieve?"></textarea>
+          </div>
+          <!-- Budget -->
+          <div class="form-group">
+            <span class="form-label">Approximate monthly budget</span>
+            <div class="budget-pills">
+              <input type="radio" class="budget-pill" name="budget" id="b1" value="under20k" />
+              <label for="b1">Under ₹20,000</label>
+              <input type="radio" class="budget-pill" name="budget" id="b2" value="20-50k" />
+              <label for="b2">₹20k – ₹50k</label>
+              <input type="radio" class="budget-pill" name="budget" id="b3" value="50k+" />
+              <label for="b3">₹50k+</label>
+              <input type="radio" class="budget-pill" name="budget" id="b4" value="notsure" />
+              <label for="b4">Not sure</label>
+            </div>
+          </div>
+          <!-- How did you hear -->
+          <div class="form-group">
+            <label class="form-label" for="c-source">How did you hear about us?</label>
+            <input class="form-input" type="text" id="c-source" name="source" placeholder="Instagram, WhatsApp, referral…" />
+          </div>
+          <button type="submit" class="form-submit">Send Inquiry →</button>
+        </form>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="contact-sidebar">
+        <div class="contact-sidebar__block">
+          <span class="contact-sidebar__eyebrow">WhatsApp</span>
+          <p class="contact-sidebar__body">For a faster response, message us directly on WhatsApp. We'll reply within a few hours.</p>
+          <a href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%27d%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="contact-sidebar__wa">
+            WhatsApp Us →
+          </a>
+        </div>
+        <div class="contact-sidebar__block">
+          <span class="contact-sidebar__eyebrow">Location</span>
+          <p class="contact-sidebar__detail">
+            Nathdwara, Rajasthan, India<br />
+            <span style="color:var(--color-text-meta); font-size:0.8125rem;">(We travel for shoots)</span>
+          </p>
+        </div>
+        <div class="contact-sidebar__block">
+          <span class="contact-sidebar__eyebrow">Social</span>
+          <p class="contact-sidebar__detail">
+            <a href="https://www.instagram.com/3dotcreatives" target="_blank" rel="noopener">Instagram — @3dotcreatives</a>
+          </p>
+        </div>
+        <div class="contact-sidebar__block">
+          <span class="contact-sidebar__eyebrow">Our most recent result</span>
+          <p class="contact-sidebar__detail">
+            Approximately ₹2,00,000 in one campaign · Shake Plus · Nathdwara<br />
+            <a href="work/2-lakh-one-day.html" style="color:rgba(196,149,74,0.80);">Read the case study →</a>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- PROOF STRIP -->
+  <div class="contact-proof">
+    <a href="work/2-lakh-one-day.html">
+      Approximately ₹2,00,000 in one campaign · Shake Plus · Nathdwara →
+    </a>
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="index.html" class="footer-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+      <p class="footer-tagline">Hospitality Creative Studio</p>
+    </div>
+    <nav class="footer-nav">
+      <a href="work.html">Work</a><a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html">Capabilities</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="footer-contact">
+      <a href="https://wa.me/917296902012" target="_blank" rel="noopener">+91 72969 02012</a>
+      <span>Nathdwara, Rajasthan</span>
+    </div>
+  </div>
+  <div class="footer-bottom"><span>© 2025 3dotcreatives · Nathdwara, Rajasthan</span></div>
+</footer>
+<a href="https://wa.me/917296902012" target="_blank" rel="noopener" class="whatsapp-sticky" aria-label="WhatsApp">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/></svg>
+</a>
+
+<script src="js/main.js" defer></script>
+<script>
+(function(){
+  'use strict';
+  var form=document.getElementById('contact-form');
+  if(form){
+    form.addEventListener('submit',function(e){
+      var action=form.getAttribute('action')||'';
+      if(action.indexOf('placeholder')!==-1){
+        e.preventDefault();
+        var restaurant=document.getElementById('c-restaurant').value||'';
+        var location=document.getElementById('c-location').value||'';
+        var challenge=document.getElementById('c-challenge').value||'';
+        var msg='Hi 3dotcreatives! Restaurant: '+restaurant+(location?' ('+location+')':'')+(challenge?' — Challenge: '+challenge:'');
+        var wa='https://wa.me/917296902012?text='+encodeURIComponent(msg);
+        window.open(wa,'_blank');
+      }
+    });
+  }
+}());
+</script>
+</body>
+</html>

@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sakhdi Restaurant — Growth Story · 3dotcreatives</title>
+  <meta name="description" content="How 3dotcreatives gave Sakhdi Restaurant a visual language that matched its identity. A content production story built on tradition, elevated through cinematic storytelling." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+  <link rel="stylesheet" href="css/reset.css" />
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/pages/case-study.css" />
+
+  <style>
+    /* -- SAKHDI PAGE OVERRIDES --------------- */
+    body {
+      --color-bg:            #F0E8DC;
+      --color-bg-alt:        #E8DDD0;
+      --color-bg-dark:       #2E1F14;
+      --color-surface:       #FAF4EC;
+      --color-text-primary:  #1E1208;
+      --color-text-secondary:#7A5F42;
+      --color-text-tertiary: #A08C72;
+      --color-text-inverted: #F5EDE0;
+      --color-accent-sage:   #8B6914;
+      --color-accent-terra:  #C47A3C;
+      --color-accent-brass:  #D4A040;
+      --color-border:        #D4C4AE;
+      --color-border-subtle: #E8DDD0;
+      background-color: var(--color-bg);
+    }
+
+    /* Heavier Cormorant for Sakhdi — feels grounded, traditional */
+    .case-hero-title,
+    .case-chapter-title,
+    .sakhdi-display {
+      font-weight: 500 !important; /* vs 300 for Shake Plus */
+    }
+
+    /* Slower, more breathing animations */
+    .reveal {
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    /* Sakhdi section — earthy warm */
+    .sakhdi-hero-bg-overlay {
+      background: linear-gradient(to top, #2E1F14 20%, rgba(46,31,20,0.4) 100%);
+    }
+
+    /* Photo editorial spread */
+    .sakhdi-editorial-spread {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: var(--space-3);
+      margin-top: var(--space-10);
+    }
+
+    .sakhdi-editorial-spread .spread-main {
+      grid-row: 1 / 3;
+    }
+
+    .spread-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: var(--radius-lg);
+      display: block;
+    }
+
+    .spread-main .spread-img {
+      min-height: 500px;
+    }
+
+    .spread-secondary .spread-img {
+      height: 240px;
+    }
+
+    /* Sakhdi chapter number — saffron gold */
+    .case-chapter-number {
+      color: var(--color-accent-brass) !important;
+    }
+
+    /* Sakhdi stat cards — earthy */
+    .proof-stat {
+      background: #FAF4EC;
+      border-color: var(--color-border);
+    }
+
+    .proof-stat-num {
+      color: var(--color-accent-sage);
+    }
+
+    /* Positioning statement section */
+    .positioning-statement {
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      padding: var(--space-32) var(--space-8);
+    }
+
+    .positioning-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      font-weight: 400;
+      font-style: italic;
+      color: var(--color-text-inverted);
+      line-height: 1.4;
+      margin-bottom: var(--space-8);
+    }
+
+    .positioning-divider {
+      width: 48px;
+      height: 2px;
+      background: var(--color-accent-brass);
+      margin: 0 auto var(--space-8);
+    }
+
+    /* Content library grid — Pinterest style for Sakhdi */
+    .sakhdi-library-grid {
+      columns: 3;
+      column-gap: var(--space-5);
+      margin-top: var(--space-10);
+    }
+
+    .sakhdi-library-item {
+      break-inside: avoid;
+      margin-bottom: var(--space-5);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .sakhdi-library-item img {
+      width: 100%;
+      display: block;
+      border-radius: var(--radius-lg);
+      transition: transform 0.5s ease;
+    }
+
+    .sakhdi-library-item:hover img { transform: scale(1.03); }
+
+    .sakhdi-library-item-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(to top, rgba(46,31,20,0.85) 0%, transparent 100%);
+      padding: var(--space-5) var(--space-4) var(--space-4);
+      border-radius: 0 0 var(--radius-lg) var(--radius-lg);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .sakhdi-library-item:hover .sakhdi-library-item-caption { opacity: 1; }
+
+    .sakhdi-library-caption-text {
+      font-family: var(--font-sans);
+      font-size: var(--text-xs);
+      color: rgba(245,237,224,0.9);
+      letter-spacing: var(--tracking-wide);
+    }
+
+    /* Approach cards */
+    .approach-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-5);
+      margin-top: var(--space-10);
+    }
+
+    .approach-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(212,160,64,0.2);
+      border-radius: var(--radius-xl);
+      padding: var(--space-8);
+      transition: all var(--duration-slow) ease;
+    }
+
+    .approach-card:hover {
+      background: rgba(255,255,255,0.10);
+      border-color: rgba(212,160,64,0.4);
+    }
+
+    .approach-card-label {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: var(--tracking-widest);
+      text-transform: uppercase;
+      color: var(--color-accent-brass);
+      margin-bottom: var(--space-3);
+    }
+
+    .approach-card-title {
+      font-family: var(--font-display);
+      font-size: var(--text-xl);
+      font-weight: 500;
+      color: var(--color-text-inverted);
+      margin-bottom: var(--space-3);
+    }
+
+    .approach-card-desc {
+      font-family: var(--font-sans);
+      font-size: var(--text-sm);
+      color: rgba(245,237,224,0.6);
+      line-height: var(--leading-relaxed);
+    }
+
+    @media (max-width: 1024px) {
+      .sakhdi-editorial-spread { grid-template-columns: 1fr 1fr; }
+      .sakhdi-editorial-spread .spread-main { grid-column: 1 / -1; grid-row: auto; }
+      .sakhdi-library-grid { columns: 2; }
+      .approach-cards { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .sakhdi-editorial-spread { grid-template-columns: 1fr; }
+      .sakhdi-library-grid { columns: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- LOADER -->
+  <div id="page-loader">
+    <div class="loader-dots">
+      <div class="loader-dot" style="background: #D4A040;"></div>
+      <div class="loader-dot" style="background: #D4A040;"></div>
+      <div class="loader-dot" style="background: #D4A040;"></div>
+    </div>
+    <div class="loader-brand"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></div>
+  </div>
+
+  <div id="scroll-progress" aria-hidden="true" style="background: linear-gradient(90deg, #8B6914, #D4A040);"></div>
+  <div id="cursor" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <nav id="nav">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo"><img src="3dotcreativeslogo.png" alt="3dotcreatives" /></a>
+      <div class="nav-links">
+        <a href="work.html">Work</a>
+        <a href="shake-plus.html" class="active">Growth Stories</a>
+        <a href="capabilities.html">Capabilities</a>
+        <a href="about.html">About</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="nav-cta">
+        <button class="nav-hamburger" id="nav-hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div id="mobile-menu">
+    <nav class="mobile-menu-links">
+      <a href="index.html">Home</a>
+      <a href="work.html">Work</a>
+      <a href="shake-plus.html">Growth Stories</a>
+      <a href="capabilities.html">Capabilities</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Chapter Nav -->
+  <nav class="chapter-nav" aria-label="Chapter navigation">
+    <a href="#s-arrival" class="chapter-dot active" data-chapter="0"><div class="chapter-dot-bullet"></div><span class="chapter-dot-label">Arrival</span></a>
+    <a href="#s-approach" class="chapter-dot" data-chapter="1"><div class="chapter-dot-bullet"></div><span class="chapter-dot-label">Approach</span></a>
+    <a href="#s-content" class="chapter-dot" data-chapter="2"><div class="chapter-dot-bullet"></div><span class="chapter-dot-label">Content</span></a>
+    <a href="#s-photography" class="chapter-dot" data-chapter="3"><div class="chapter-dot-bullet"></div><span class="chapter-dot-label">Photography</span></a>
+    <a href="#s-result" class="chapter-dot" data-chapter="4"><div class="chapter-dot-bullet"></div><span class="chapter-dot-label">Result</span></a>
+    <a href="#s-positioning" class="chapter-dot" data-chapter="5"><div class="chapter-dot-bullet"></div><span class="chapter-dot-label">Positioning</span></a>
+  </nav>
+
+  <!-- -----------------------------------
+       CHAPTER 01 — ARRIVAL
+  ---------------------------------------- -->
+  <section id="s-arrival" class="case-hero" data-chapter-section="0"
+           style="background: #2E1F14;">
+    <div class="case-hero-bg">
+      <video autoplay muted loop playsinline preload="metadata" aria-hidden="true">
+        <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi01_thcvqj.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="case-hero-overlay sakhdi-hero-bg-overlay" aria-hidden="true"></div>
+
+    <div class="case-hero-inner">
+      <span class="case-hero-badge"
+            style="background:rgba(139,105,20,0.3); border-color:rgba(212,160,64,0.5); color:#D4A040;">
+        ? Growth Story No. 02
+      </span>
+
+      <h1 class="case-hero-title sakhdi-display reveal"
+          style="color: #F5EDE0; font-weight: 500;">
+        Sakhdi had an identity<br>rooted in tradition.<br>We gave it a visual<br>
+        <em style="color: #D4A040;">language to match.</em>
+      </h1>
+
+      <p class="case-hero-subtitle reveal reveal-delay-2" style="color:rgba(245,237,224,0.65);">
+        A content production story. No campaigns. No social management.<br>Just pure production quality — and the difference it makes.
+      </p>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 02 — THE APPROACH
+  ---------------------------------------- -->
+  <section id="s-approach" class="case-chapter-dark" data-chapter-section="1"
+           style="background: #2E1F14;">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 02</span>
+      <h2 class="case-chapter-title case-chapter-title-inverted sakhdi-display reveal"
+          style="font-weight:500; color:#F5EDE0;">
+        The Approach.<br><em style="color:#D4A040;">Depth, not breadth.</em>
+      </h2>
+      <p class="case-chapter-body case-chapter-body-inverted reveal reveal-delay-1"
+         style="color:rgba(245,237,224,0.65);">
+        For Sakhdi, content production was the service. No social media management. No influencer campaigns. Just an obsessive focus on getting the visual identity of a traditional restaurant exactly right. This is actually rarer than it sounds — and harder.
+      </p>
+
+      <div class="approach-cards">
+        <div class="approach-card reveal">
+          <div class="approach-card-label">The Brief</div>
+          <div class="approach-card-title">Show tradition as premium</div>
+          <div class="approach-card-desc">
+            Sakhdi's food has deep cultural roots. The challenge was: how do you show traditional Indian restaurant food as something premium, aspirational, and worth a special trip — without losing its authenticity?
+          </div>
+        </div>
+        <div class="approach-card reveal reveal-delay-1">
+          <div class="approach-card-label">Visual Direction</div>
+          <div class="approach-card-title">Warm earth tones. Natural light. Overhead compositions.</div>
+          <div class="approach-card-desc">
+            We chose a warm earth tone palette — saffron gold, warm browns, deep ochres — that felt like the food itself. No harsh studio lighting. Natural window light. Overhead shots that showed food as art, not just sustenance.
+          </div>
+        </div>
+        <div class="approach-card reveal reveal-delay-2">
+          <div class="approach-card-label">Production Standard</div>
+          <div class="approach-card-title">Every shot, deliberate</div>
+          <div class="approach-card-desc">
+            Shot lists prepared in advance. Food styling done on location. Multiple angles for each dish. Editing that enhanced the warmth without crossing into oversaturation. The standard we held ourselves to: would a top food magazine publish this?
+          </div>
+        </div>
+        <div class="approach-card reveal reveal-delay-3">
+          <div class="approach-card-label">The Difference</div>
+          <div class="approach-card-title">Content as identity, not marketing</div>
+          <div class="approach-card-desc">
+            This content wasn't built to go viral. It was built to make anyone who sees it instantly understand what Sakhdi is, what it stands for, and why they should go there. Identity first. Marketing second.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 03 — CONTENT LIBRARY
+  ---------------------------------------- -->
+  <section id="s-content" class="case-chapter" data-chapter-section="2"
+           style="background: #F0E8DC;">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 03</span>
+      <h2 class="case-chapter-title sakhdi-display reveal"
+          style="font-weight:500; color:#1E1208;">
+        The Content.<br><em style="color:#8B6914;">Eight reels. One standard.</em>
+      </h2>
+      <p class="case-chapter-body reveal reveal-delay-1" style="color:#7A5F42;">
+        Every reel produced for Sakhdi follows the same visual philosophy — warm lighting, intentional framing, and a patience in the edit that lets the food speak. Click to watch.
+      </p>
+
+      <div class="sakhdi-library-grid">
+
+        <div class="sakhdi-library-item reveal" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi01_thcvqj.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi01_thcvqj.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi01_thcvqj.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 01 — Heritage Flavours</div>
+          </div>
+        </div>
+
+        <div class="sakhdi-library-item reveal reveal-delay-1" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi02_cocwo2.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi02_cocwo2.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi02_cocwo2.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 02 — The Art of Plating</div>
+          </div>
+        </div>
+
+        <div class="sakhdi-library-item reveal reveal-delay-2" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi03_nffcea.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi03_nffcea.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi03_nffcea.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 03 — Golden Hour Kitchen</div>
+          </div>
+        </div>
+
+        <div class="sakhdi-library-item reveal" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi05_l6ymgg.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi05_l6ymgg.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi05_l6ymgg.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 05 — Colour &amp; Texture</div>
+          </div>
+        </div>
+
+        <div class="sakhdi-library-item reveal reveal-delay-1" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi06_nw5cxa.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi06_nw5cxa.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/Sakhdi06_nw5cxa.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 06 — The Full Spread</div>
+          </div>
+        </div>
+
+        <div class="sakhdi-library-item reveal reveal-delay-2" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_007_jjc5u6.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_007_jjc5u6.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_007_jjc5u6.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 07 — Close-Up Stories</div>
+          </div>
+        </div>
+
+        <div class="sakhdi-library-item reveal" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_new_004_izmreb.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_new_004_izmreb.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_new_004_izmreb.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 04 — Signature Dish</div>
+          </div>
+        </div>
+
+        <div class="sakhdi-library-item reveal reveal-delay-1" onclick="openReel('https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_new_8_jmygid.mp4')" style="cursor:pointer;">
+          <video muted loop playsinline preload="none" class="lazy-video" data-src="https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_new_8_jmygid.mp4"
+                 style="width:100%; border-radius: var(--radius-lg); display:block;">
+            <source src="https://res.cloudinary.com/dtymagpoi/video/upload/shakdi_new_8_jmygid.mp4" type="video/mp4"/>
+          </video>
+          <div class="sakhdi-library-item-caption">
+            <div class="sakhdi-library-caption-text">REEL 08 — Restaurant Portrait</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 04 — THE PHOTOGRAPHY
+  ---------------------------------------- -->
+  <section id="s-photography" class="case-chapter case-chapter-alt" data-chapter-section="3"
+           style="background: #E8DDD0;">
+    <div class="case-chapter-inner">
+      <span class="case-chapter-number">Chapter 04</span>
+      <h2 class="case-chapter-title sakhdi-display reveal"
+          style="font-weight:500; color:#1E1208; margin-bottom: var(--space-4);">
+        The Photography.<br><em style="color:#8B6914;">Food as visual poetry.</em>
+      </h2>
+      <p class="case-chapter-body reveal reveal-delay-1" style="color:#7A5F42; margin-bottom: var(--space-8);">
+        The photography shoot for Sakhdi was not approached as "take some nice food photos." It was approached as: create images that would make someone 60 kilometres away decide to drive here.
+      </p>
+
+      <!-- Editorial Spread -->
+      <div class="sakhdi-editorial-spread reveal">
+        <div class="spread-main">
+          <img src="food/DSC07316.webp" alt="Sakhdi signature dish — editorial food photography" class="spread-img" loading="lazy" style="min-height:460px;" />
+        </div>
+        <div class="spread-secondary">
+          <img src="food/DSC05612.webp" alt="Sakhdi food close-up" class="spread-img" loading="lazy" style="height:220px; object-fit:cover;" />
+        </div>
+        <div class="spread-secondary">
+          <img src="food/DSC09322.webp" alt="Sakhdi plating detail" class="spread-img" loading="lazy" style="height:220px; object-fit:cover;" />
+        </div>
+        <div class="spread-secondary">
+          <img src="food/DSC07256.webp" alt="Sakhdi dish photography" class="spread-img" loading="lazy" style="height:220px; object-fit:cover;" />
+        </div>
+        <div class="spread-secondary">
+          <img src="food/DSC07241.webp" alt="Sakhdi food presentation" class="spread-img" loading="lazy" style="height:220px; object-fit:cover;" />
+        </div>
+      </div>
+
+      <p style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tracking-widest); text-transform:uppercase; color:#A08C72; text-align:center; margin-top:var(--space-6);">
+        Food Photography · Shot for Sakhdi Restaurant · Nathdwara · 3dotcreatives
+      </p>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 05 — THE RESULT
+  ---------------------------------------- -->
+  <section id="s-result" class="case-chapter" data-chapter-section="4"
+           style="background:#F0E8DC;">
+    <div class="case-chapter-inner" style="text-align:center;">
+      <span class="case-chapter-number">Chapter 05</span>
+      <h2 class="case-chapter-title sakhdi-display reveal"
+          style="font-weight:500; color:#1E1208; text-align:center;">
+        The Result.<br><em style="color:#8B6914;">Content that makes people travel.</em>
+      </h2>
+
+      <div class="proof-stats">
+        <div class="proof-stat reveal">
+          <div class="proof-stat-num">8</div>
+          <div class="proof-stat-label">Cinematic reels produced<br>to a magazine standard</div>
+        </div>
+        <div class="proof-stat reveal reveal-delay-1">
+          <div class="proof-stat-num">30+</div>
+          <div class="proof-stat-label">Editorial food photographs<br>produced and delivered</div>
+        </div>
+        <div class="proof-stat reveal reveal-delay-2">
+          <div class="proof-stat-num">? 2</div>
+          <div class="proof-stat-label">Among Nathdwara's top 2<br>most talked-about restaurants</div>
+        </div>
+      </div>
+
+      <blockquote class="reveal" style="margin-top:var(--space-12); font-family:var(--font-display); font-size:clamp(1.5rem,3vw,2.2rem); font-style:italic; font-weight:400; color:#1E1208; max-width:680px; margin-left:auto; margin-right:auto; line-height:1.45;">
+        "Content that made people drive to Nathdwara to try this food."
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- -----------------------------------
+       CHAPTER 06 — POSITIONING + CTA
+  ---------------------------------------- -->
+  <section id="s-positioning" class="case-final-cta" data-chapter-section="5"
+           style="background: #2E1F14;">
+    <div class="container">
+      <div class="positioning-statement">
+        <div class="positioning-divider"></div>
+        <p class="positioning-quote">
+          "For Sakhdi, we didn't build a social strategy.<br>We built a visual identity through content."
+        </p>
+        <div class="positioning-divider"></div>
+
+        <p style="font-family:var(--font-sans); font-size:var(--text-base); color:rgba(245,237,224,0.55); margin-bottom:var(--space-10); line-height:var(--leading-relaxed);">
+          This is what makes 3dotcreatives different. We don't apply one approach to every client. We listen, we adapt, and we serve the story that each brand actually needs to tell.
+        </p>
+
+        <div style="display:flex; gap:var(--space-4); justify-content:center; flex-wrap:wrap;">
+          <a href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20saw%20the%20Sakhdi%20story%20and%20I%27d%20love%20to%20discuss%20content%20production%20for%20my%20restaurant.%20Can%20we%20chat%3F"
+             target="_blank" rel="noopener"
+             class="btn btn-whatsapp" style="font-size:var(--text-md); padding:16px 36px;">
+            <svg class="icon-whatsapp" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            Discuss Your Restaurant — WhatsApp
+          </a>
+          <a href="shake-plus.html" class="btn btn-secondary"
+             style="border-color:rgba(255,255,255,0.2); color:rgba(245,237,224,0.8);">
+            ? Read Shake Plus Story
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="3dotcreativeslogo.png" alt="3dotcreatives" />
+        <p class="footer-tagline">Turning cafés into<br>local favorites.</p>
+      </div>
+      <div>
+        <p class="footer-col-title">Growth Stories</p>
+        <div class="footer-links">
+          <a href="shake-plus.html">Shake Plus</a>
+          <a href="partners.html">Sakhdi Restaurant</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Start Your Story</p>
+        <div class="footer-contact-item">
+          <svg viewBox="0 0 24 24" fill="currentColor" style="width:16px;height:16px;color:#D4A040;"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          <a href="https://wa.me/917296902012" target="_blank" rel="noopener">+91 72969 02012</a>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:var(--space-10);padding-top:var(--space-6);border-top:1px solid rgba(245,237,224,0.08);text-align:center;">
+      <p class="footer-copy">© 2025 3dotcreatives · Nathdwara, Rajasthan</p>
+    </div>
+  </footer>
+
+  <!-- WhatsApp Sticky -->
+  <a id="whatsapp-sticky" href="https://wa.me/917296902012?text=Hi%203dotcreatives!%20I%20saw%20the%20Sakhdi%20story%20and%20I%27m%20interested." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- Reel Modal -->
+  <div id="reel-modal" role="dialog" aria-label="Video reel viewer" aria-modal="true">
+    <div class="reel-modal-inner">
+      <button class="reel-modal-close" id="reel-modal-close" aria-label="Close video">?</button>
+      <video id="reel-modal-video" class="reel-modal-video" controls playsinline></video>
+    </div>
+  </div>
+
+  <script src="js/main.js" defer></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('[data-chapter-section]');
+      const dots = document.querySelectorAll('.chapter-dot');
+      const obs = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const idx = entry.target.dataset.chapterSection;
+            dots.forEach(d => d.classList.toggle('active', d.dataset.chapter === idx));
+          }
+        });
+      }, { threshold: 0.4 });
+      sections.forEach(s => obs.observe(s));
+      dots.forEach(dot => {
+        dot.addEventListener('click', e => {
+          e.preventDefault();
+          document.querySelector(dot.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+        });
+      });
+
+      // Sakhdi video items click-to-play
+      document.querySelectorAll('.sakhdi-library-item').forEach(item => {
+        const video = item.querySelector('video');
+        if (video && !item.getAttribute('onclick')) {
+          const src = video.src || video.querySelector('source')?.src;
+          if (src) item.setAttribute('onclick', `openReel('${src}')`);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
