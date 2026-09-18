@@ -1,0 +1,813 @@
+@import "tailwindcss";
+
+
+/* ═══════════════════════════════════════════════════════════════
+   3DOTVERSE — DESIGN SYSTEM
+   The Complete Token System for the Creative Operating System
+═══════════════════════════════════════════════════════════════ */
+
+/* ─── Base Colors ──────────────────────────────────────────── */
+:root {
+  /* Canvas — warm ivory, not cold white */
+  --color-canvas:        #EBEDDF;
+  --color-warm-white:    #F5F6EE;
+  --color-mist:          #E3E5D6;
+  --color-ghost:         #D8DAC8;
+
+  /* Botanical green system — deep, organic, premium */
+  --color-olive-light:   #DDE0D0;
+  --color-olive-pale:    #C8CDB8;
+  --color-olive-mid:     #5C6B4A;
+  --color-olive:         #435235;
+  --color-olive-deep:    #313B30;
+  --color-olive-dark:    #1E2620;
+
+  /* Neutrals */
+  --color-border:        #D5D9C4;
+  --color-border-dark:   #BEC4A8;
+  --color-silver:        #8E9285;
+  --color-slate:         #737669;
+  --color-charcoal:      #2E3128;
+  --color-ink:           #141510;
+  --color-void:          #0A0B08;
+
+  /* Accent */
+  --color-gold:          #C9A84C;
+  --color-gold-dim:      #A8893A;
+
+  /* Semantic aliases */
+  --color-accent:        var(--color-olive-deep);
+  --color-accent-hover:  var(--color-olive-dark);
+  --color-text:          var(--color-ink);
+  --color-text-muted:    var(--color-slate);
+  --color-surface:       var(--color-warm-white);
+
+  /* Brand primary — deep botanical green. */
+  --color-electric:      var(--color-olive-deep);
+  --color-electric-dim:  var(--color-olive-dark);
+  --color-electric-glow: rgba(49, 59, 48, 0.18);
+  --color-dot-blue:      var(--color-olive);
+
+
+  /* ─── Universe System ─────────────────────────────────────── */
+  /* Default Universe */
+  --uni-bg:              var(--color-canvas);
+  --uni-accent:          var(--color-olive-deep);
+  --uni-accent-dim:      var(--color-olive-dark);
+  --uni-text:            var(--color-ink);
+  --uni-surface:         var(--color-warm-white);
+
+  /* ─── Typography ──────────────────────────────────────────── */
+  /* next/font injects --font-display (DM Serif Display) and --font-sans (DM Sans)
+     as CSS variables on the <html> element via className */
+  --font-display: var(--font-display, 'Georgia', serif);
+  --font-body:    var(--font-sans, system-ui, -apple-system, sans-serif);
+
+  /* Scale — clamp() for fluid type */
+  --text-display:   clamp(56px, 9vw, 140px);
+  --text-h1:        clamp(40px, 6vw, 96px);
+  --text-h2:        clamp(28px, 4vw, 64px);
+  --text-h3:        clamp(20px, 2.5vw, 40px);
+  --text-h4:        clamp(16px, 1.8vw, 26px);
+  --text-lead:      clamp(15px, 1.5vw, 22px);
+  --text-body:      16px;
+  --text-sm:        14px;
+  --text-xs:        12px;
+  --text-label:     11px;
+
+  /* Weight */
+  --weight-light:   300;
+  --weight-regular: 400;
+  --weight-medium:  500;
+  --weight-semi:    600;
+  --weight-bold:    700;
+
+  /* Tracking */
+  --tracking-tight:   -0.04em;
+  --tracking-snug:    -0.02em;
+  --tracking-normal:  0em;
+  --tracking-wide:    0.05em;
+  --tracking-wider:   0.12em;
+  --tracking-widest:  0.16em;
+
+  /* ─── Spacing ─────────────────────────────────────────────── */
+  --sp-1:    4px;
+  --sp-2:    8px;
+  --sp-3:    12px;
+  --sp-4:    16px;
+  --sp-5:    24px;
+  --sp-6:    32px;
+  --sp-7:    48px;
+  --sp-8:    64px;
+  --sp-9:    96px;
+  --sp-10:   128px;
+  --sp-11:   192px;
+  --sp-12:   256px;
+
+  /* ─── Grid ────────────────────────────────────────────────── */
+  --grid-max:     1600px;
+  --grid-gutter:  clamp(16px, 3vw, 48px);
+  --grid-margin:  clamp(20px, 5vw, 120px);
+
+  /* ─── Radius ──────────────────────────────────────────────── */
+  --r-xs:    3px;
+  --r-sm:    6px;
+  --r-md:    10px;
+  --r-lg:    16px;
+  --r-xl:    24px;
+  --r-2xl:   36px;
+  --r-full:  9999px;
+
+  /* ─── Shadow ──────────────────────────────────────────────── */
+  --shadow-xs:  0 1px 4px rgba(61,74,46,0.06);
+  --shadow-sm:  0 4px 20px rgba(61,74,46,0.08);
+  --shadow-md:  0 8px 40px rgba(61,74,46,0.10);
+  --shadow-lg:  0 20px 80px rgba(0,0,0,0.10);
+  --shadow-xl:  0 40px 140px rgba(0,0,0,0.14);
+  --shadow-2xl: 0 60px 200px rgba(0,0,0,0.18);
+
+  /* ─── Animation ───────────────────────────────────────────── */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in:        cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --ease-out:       cubic-bezier(0.55, 0, 1, 0.45);
+
+  --dur-instant:    0.15s;
+  --dur-fast:       0.3s;
+  --dur-medium:     0.6s;
+  --dur-slow:       1.2s;
+  --dur-cinematic:  2.0s;
+
+  /* ─── Blur ────────────────────────────────────────────────── */
+  --blur-sm:   8px;
+  --blur-md:   20px;
+  --blur-lg:   48px;
+  --blur-xl:   80px;
+}
+
+/* ─── Universe Color Overrides ────────────────────────────── */
+[data-universe="hospitality"] {
+  --uni-bg:        #F5F0EA;
+  --uni-accent:    #6B4F35;
+  --uni-accent-dim:#4E3925;
+  --uni-surface:   #FDFAF6;
+}
+
+[data-universe="fashion"] {
+  --uni-bg:        #FAF8F5;
+  --uni-accent:    #3D2B1E;
+  --uni-accent-dim:#2A1D13;
+  --uni-surface:   #FFFFFF;
+}
+
+[data-universe="jewellery"] {
+  --uni-bg:        #0A0A0E;
+  --uni-accent:    #C9A84C;
+  --uni-accent-dim:#A8893A;
+  --uni-text:      #F5F0E8;
+  --uni-surface:   #12121A;
+}
+
+[data-universe="realestate"] {
+  --uni-bg:        #F0F2ED;
+  --uni-accent:    #2D4A3E;
+  --uni-accent-dim:#1E3329;
+  --uni-surface:   #F8FAF6;
+}
+
+[data-universe="sports"] {
+  --uni-bg:        #0A0A0A;
+  --uni-accent:    #C8F400;
+  --uni-accent-dim:#A8CC00;
+  --uni-text:      #F0F0F0;
+  --uni-surface:   #131313;
+}
+
+[data-universe="food"] {
+  --uni-bg:        #FFF8F0;
+  --uni-accent:    #C04820;
+  --uni-accent-dim:#A33818;
+  --uni-surface:   #FFFCF8;
+}
+
+[data-universe="stone"] {
+  --uni-bg:        #111010;
+  --uni-accent:    #C9A87C;
+  --uni-accent-dim:#A08660;
+  --uni-surface:   #191818;
+  --color-ink:     #F0EDE8;
+  --color-slate:   #9A9490;
+  --color-canvas:  #111010;
+}
+
+[data-universe="events"] {
+  --uni-bg:        #0E0B08;
+  --uni-accent:    #D4820A;
+  --uni-accent-dim:#B06A08;
+  --uni-surface:   #141008;
+}
+
+/* ─── Mobile: collapse editorial grids to single column ─── */
+@media (max-width: 768px) {
+  /* Featured work asymmetric grids → stack */
+  .featured-split,
+  .vault-art-row-split {
+    grid-template-columns: 1fr !important;
+  }
+  /* Vault 3-col rows → stack */
+  [class*="vault-art"] {
+    grid-template-columns: 1fr !important;
+  }
+  /* Industries list — hide thumbnail on mobile (too small) */
+  .industry-thumb {
+    display: none !important;
+  }
+  /* Footer nav columns → 2 col on mobile */
+  .footer-nav-cols {
+    grid-template-columns: repeat(2, max-content) !important;
+    gap: 2rem !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   BASE RESET & DEFAULTS
+═══════════════════════════════════════════════════════════════ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* NO scroll-behavior: smooth — Lenis handles all smooth scrolling */
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-body);
+  font-weight: var(--weight-regular);
+  color: var(--color-ink);
+  background-color: var(--color-canvas);
+  line-height: 1.6;
+  overflow-x: hidden;
+  transition:
+
+    background-color 0.6s var(--ease-cinematic),
+    color 0.6s var(--ease-cinematic);
+}
+
+/* Lenis smooth scroll */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* ─── Typography Base ──────────────────────────────────────── */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: var(--weight-bold);
+  line-height: 1.05;
+  letter-spacing: var(--tracking-tight);
+}
+
+p {
+  max-width: 65ch;
+  line-height: 1.7;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img, video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* ─── Selection ────────────────────────────────────────────── */
+::selection {
+  background: var(--color-electric);
+  color: white;
+}
+
+/* ─── Focus ─────────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-electric);
+  outline-offset: 3px;
+  border-radius: var(--r-sm);
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-ghost); border-radius: var(--r-full); }
+
+/* ═══════════════════════════════════════════════════════════════
+   UTILITY CLASSES
+═══════════════════════════════════════════════════════════════ */
+
+/* Container */
+.container {
+  width: 100%;
+  max-width: var(--grid-max);
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+.container-sm {
+  max-width: 900px;
+  margin-inline: auto;
+  padding-inline: var(--grid-margin);
+}
+
+/* ─── Text Utilities ───────────────────────────────────────── */
+.text-display {
+  font-family: var(--font-display);
+  font-size: var(--text-display);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 0.95;
+}
+
+.text-h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-h1);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-tight);
+  line-height: 1.0;
+}
+
+.text-h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-h2);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.05;
+}
+
+.text-h3 {
+  font-family: var(--font-display);
+  font-size: var(--text-h3);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-snug);
+  line-height: 1.15;
+}
+
+.text-label {
+  font-size: var(--text-label);
+  font-weight: var(--weight-semi);
+  letter-spacing: var(--tracking-widest);
+  text-transform: uppercase;
+}
+
+.text-lead {
+  font-size: var(--text-lead);
+  font-weight: var(--weight-light);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* ─── Color Utilities ──────────────────────────────────────── */
+.text-electric  { color: var(--color-electric); }
+.text-gold      { color: var(--color-gold); }
+.text-slate     { color: var(--color-slate); }
+.text-silver    { color: var(--color-silver); }
+.text-accent    { color: var(--uni-accent); }
+.bg-canvas      { background-color: var(--color-canvas); }
+.bg-void        { background-color: var(--color-void); }
+.bg-mist        { background-color: var(--color-mist); }
+.bg-accent      { background-color: var(--uni-accent); }
+
+/* ─── Grain Texture ────────────────────────────────────────── */
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  opacity: 0.03;
+  z-index: 1;
+}
+
+/* ─── Glass Effects ────────────────────────────────────────── */
+.glass {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-dark {
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(var(--blur-md));
+  -webkit-backdrop-filter: blur(var(--blur-md));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ─── Reveal Animation — editorial clip-path entrance ─────── */
+.reveal {
+  opacity: 0;
+  transform: translateY(32px);
+  transition:
+    opacity 0.8s var(--ease-cinematic),
+    transform 0.8s var(--ease-cinematic);
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Clip reveal — used for hero headlines, wipes in from bottom */
+.clip-reveal {
+  overflow: hidden;
+  display: block;
+}
+.clip-reveal-inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1s var(--ease-cinematic);
+}
+.clip-reveal.in-view .clip-reveal-inner {
+  transform: translateY(0);
+}
+
+/* ─── Stagger delays ───────────────────────────────────────── */
+.delay-100 { transition-delay: 0.1s; }
+.delay-200 { transition-delay: 0.2s; }
+.delay-300 { transition-delay: 0.3s; }
+.delay-400 { transition-delay: 0.4s; }
+.delay-500 { transition-delay: 0.5s; }
+
+/* ─── Aspect Ratios ────────────────────────────────────────── */
+.aspect-cinema { aspect-ratio: 21 / 9; }
+.aspect-wide   { aspect-ratio: 16 / 9; }
+.aspect-square { aspect-ratio: 1 / 1; }
+.aspect-portrait { aspect-ratio: 3 / 4; }
+.aspect-reel   { aspect-ratio: 9 / 16; }
+
+/* ─── Screen reader only ───────────────────────────────────── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ─── Cursor — hide system cursor; custom handled by JS ───── */
+@media (pointer: fine) {
+  html, * {
+    cursor: none !important;
+  }
+}
+
+/* Touch devices: restore system cursor */
+@media (pointer: coarse) {
+  html, * {
+    cursor: auto !important;
+  }
+}
+
+/* ─── Marquee ───────────────────────────────────────────────── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 30s linear infinite;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* ─── Loading ───────────────────────────────────────────────── */
+@keyframes dot-pulse {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50%       { opacity: 1;   transform: scale(1.2); }
+}
+
+/* Alias used by ThreeDotMotif component */
+@keyframes dotPulse {
+  0%, 100% { opacity: 0.15; transform: scale(0.75); }
+  50%       { opacity: 0.7;  transform: scale(1.1); }
+}
+
+/* ─── Story Experience — Scene utilities ─────────────────────── */
+
+/* Floating label animation — used in Scene04 problem words */
+@keyframes storyFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-7px); }
+}
+
+/* Character entrance */
+@keyframes storyCharEnter {
+  from { opacity: 0; transform: translateY(30px) scale(0.92); }
+  to   { opacity: 1; transform: translateY(0)     scale(1); }
+}
+
+/* Idea appear on board */
+@keyframes storyIdeaAppear {
+  from { opacity: 0; transform: translateX(-12px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* Asset fly-in from various directions */
+@keyframes storyFlyLeft  { from { opacity: 0; transform: translateX(-60px) rotate(-4deg); } to { opacity: 1; transform: none; } }
+@keyframes storyFlyRight { from { opacity: 0; transform: translateX(60px)  rotate(4deg);  } to { opacity: 1; transform: none; } }
+@keyframes storyFlyUp    { from { opacity: 0; transform: translateY(50px);  } to { opacity: 1; transform: none; } }
+@keyframes storyFlyDown  { from { opacity: 0; transform: translateY(-50px); } to { opacity: 1; transform: none; } }
+
+/* Portal split panels */
+@keyframes storySplitLeft  { to { transform: translateX(-50vw); } }
+@keyframes storySplitRight { to { transform: translateX(50vw);  } }
+
+/* Story reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  [data-story-animate] {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ─── Scroll Indicator ──────────────────────────────────────── */
+@keyframes scrollIndicator {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ─── Dot Float ─────────────────────────────────────────────── */
+@keyframes dotFloat {
+  0%, 100% { transform: translateY(0px); }
+  50%       { transform: translateY(-12px); }
+}
+
+/* ─── Button System ─────────────────────────────────────────── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--r-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semi);
+  letter-spacing: 0.04em;
+  color: white;
+  background-color: var(--color-olive-deep);
+  box-shadow: 0 0 40px rgba(61, 74, 46, 0.25);
+  transition: transform 0.3s var(--ease-cinematic), box-shadow 0.3s var(--ease-cinematic);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+}
+.btn-primary:hover {
+  transform: scale(1.04);
+  box-shadow: 0 0 60px rgba(61, 74, 46, 0.40);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--r-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  color: var(--color-ink);
+  background-color: transparent;
+  border: 1.5px solid var(--color-border-dark);
+  transition: border-color 0.3s, transform 0.3s var(--ease-cinematic);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-secondary:hover {
+  border-color: var(--color-olive);
+  transform: scale(1.02);
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  border-radius: var(--r-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.7);
+  background-color: transparent;
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: border-color 0.3s, color 0.3s, transform 0.3s var(--ease-cinematic);
+  text-decoration: none;
+  cursor: pointer;
+}
+.btn-ghost:hover {
+  border-color: rgba(255,255,255,0.35);
+  color: white;
+  transform: scale(1.02);
+}
+
+/* ─── Reduced Motion ────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
+
+/* ─── Print ─────────────────────────────────────────────────── */
+@media print {
+  .no-print { display: none; }
+}
+
+/* ─── Case Study ─────────────────────────────────────────────── */
+/* Related project card hover — CSS replaces Server Component JS handlers */
+.case-study-related-card:hover .case-study-related-thumb {
+  transform: scale(1.04);
+}
+
+/* Next project title hover */
+.next-project-title {
+  color: rgba(255, 255, 255, 0.2);
+  transition: color 0.4s var(--ease-cinematic);
+}
+a:hover .next-project-title {
+  color: white;
+}
+
+/* ─── Contact grid — mobile collapse ────────────────────────── */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 8vw, 6rem);
+  align-items: start;
+}
+
+@media (max-width: 767px) {
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
+
+/* ─── Challenge section — 2-col grid mobile collapse ─────────── */
+@media (max-width: 768px) {
+  .case-study-challenge-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── Services / Studio editorial grids — mobile collapse ─────── */
+/* Named helper classes applied in services + studio pages */
+.editorial-3col {
+  display: grid;
+  grid-template-columns: 80px 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.editorial-team-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.editorial-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+}
+
+@media (max-width: 1024px) {
+  .editorial-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .editorial-3col {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  .editorial-team-row {
+    grid-template-columns: 1fr !important;
+    gap: 1rem !important;
+  }
+  .editorial-stats {
+    grid-template-columns: repeat(2, 1fr) !important;
+  }
+}
+
+/* ─── Studio / Services new layout mobile collapses ─────────── */
+
+/* Studio hero: 2-col founding statement grid → 1-col on mobile */
+@media (max-width: 767px) {
+  /* Studio founding statement grid */
+  .studio-identity-grid {
+    grid-template-columns: 1fr !important;
+  }
+  /* Services capability rows: hide inline CTA, show below title */
+  .services-cap-row {
+    grid-template-columns: 3rem 1fr !important;
+  }
+  .services-cap-cta {
+    display: none !important;
+  }
+  /* Vault art grid — all single column on mobile */
+  .vault-art-row-split {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ─── Navbar scroll — logo color inversion on dark sections ─── */
+/* Hero is dark → logo needs to be white; after scroll on canvas sections → dark */
+/* Handled in JS but CSS fallback: */
+.navbar-dark .nav-logo,
+.navbar-dark .nav-link {
+  color: white !important;
+}
+.navbar-dark .nav-link-cta {
+  color: rgba(255,255,255,0.7) !important;
+}
+
+/* ─── Three-dot signature motif ─────────────────────────────── */
+.three-dots {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.three-dots span {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.25;
+}
+
+/* ─── Services — Server Component hover states ──────────────── */
+.services-enquire-btn:hover {
+  background-color: var(--color-ink) !important;
+  color: white !important;
+  border-color: var(--color-ink) !important;
+}
+.services-start-btn:hover {
+  background-color: white !important;
+}
+
+/* ─── Studio CTA — Server Component hover states ────────────── */
+.studio-cta-primary:hover {
+  background-color: white !important;
+}
