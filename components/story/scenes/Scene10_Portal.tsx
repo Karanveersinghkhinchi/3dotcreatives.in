@@ -160,7 +160,7 @@ export default function Scene10_Portal({ progress }: SceneProps) {
         </span>
       </div>
 
-      {/* Typography centered at the gap */}
+      {/* Typography centered at the gap — three beat sequence */}
       <div
         style={{
           position: "absolute",
@@ -172,9 +172,45 @@ export default function Scene10_Portal({ progress }: SceneProps) {
           willChange: "transform, opacity",
           textAlign: "center",
           pointerEvents: "none",
-          whiteSpace: "nowrap",
         }}
       >
+        {/* Beat 1 — the universal truth */}
+        <p
+          className="story-nowrap-safe"
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(13px, 1.8vw, 24px)",
+            fontWeight: 400,
+            fontStyle: "italic",
+            color: "rgba(255,255,255,0.5)",
+            margin: "0 0 4px",
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
+            textShadow: "0 2px 16px rgba(0,0,0,0.6)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          Ideas are easy to have.
+        </p>
+        {/* Beat 2 — the positioning */}
+        <p
+          className="story-nowrap-safe"
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(14px, 2vw, 28px)",
+            fontWeight: 400,
+            fontStyle: "italic",
+            color: "rgba(255,255,255,0.7)",
+            margin: "0 0 20px",
+            lineHeight: 1.1,
+            letterSpacing: "-0.025em",
+            textShadow: "0 2px 16px rgba(0,0,0,0.6)",
+            whiteSpace: "nowrap",
+          }}
+        >
+          Making them visible is the work.
+        </p>
+        {/* Beat 3 — the reveal */}
         <p
           style={{
             fontFamily: "var(--font-display)",
@@ -186,6 +222,7 @@ export default function Scene10_Portal({ progress }: SceneProps) {
             lineHeight: 1.05,
             letterSpacing: "-0.03em",
             textShadow: "0 2px 24px rgba(0,0,0,0.6)",
+            whiteSpace: "nowrap",
           }}
         >
           Here&rsquo;s what we made.

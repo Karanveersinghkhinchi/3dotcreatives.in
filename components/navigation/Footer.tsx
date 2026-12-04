@@ -19,8 +19,7 @@ const NAV_COLS = [
     links: [
       { label: "About", href: "/studio" },
       { label: "Services", href: "/services" },
-      { label: "Journal", href: "/journal" },
-      { label: "Lab", href: "/lab" },
+      // Journal + Lab removed until real content is published (P0-07)
     ],
   },
   {
@@ -53,17 +52,18 @@ export default function Footer() {
         }}
       >
         {/* ── Top section: logo + nav columns ── */}
+        {/* P0-08: responsive — stacks at narrow viewport via flex-wrap */}
         <div
           style={{
-            display: "grid",
-            gridTemplateColumns: "1fr auto",
-            gap: "clamp(3rem, 8vw, 8rem)",
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "clamp(2.5rem, 8vw, 6rem)",
             alignItems: "start",
             marginBottom: "clamp(3rem, 6vw, 4.5rem)",
           }}
         >
-          {/* Left: logo + tagline */}
-          <div>
+          {/* Left: logo + tagline — grows to fill on mobile, fixed width on desktop */}
+          <div style={{ flex: "1 1 240px", minWidth: 0 }}>
             <Link
               href="/"
               aria-label="3dotcreatives — home"
@@ -120,12 +120,13 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Right: nav columns */}
+          {/* Right: nav columns — wraps below logo on narrow screens */}
           <div
             style={{
               display: "grid",
               gridTemplateColumns: "repeat(3, max-content)",
-              gap: "clamp(2rem, 5vw, 5rem)",
+              gap: "clamp(1.5rem, 4vw, 5rem)",
+              flexShrink: 0,
             }}
           >
             {NAV_COLS.map((col) => (

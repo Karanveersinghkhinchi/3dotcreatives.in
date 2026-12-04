@@ -214,6 +214,7 @@ export default function StoryCanvas() {
         <button
           onClick={skipToWork}
           aria-label="Skip story and view work directly"
+          className="story-skip-btn"
           style={{
             position: "fixed",
             top: "calc(var(--sp-7) + 1rem)",

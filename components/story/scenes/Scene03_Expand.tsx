@@ -1,114 +1,137 @@
 "use client";
 
 interface SceneProps {
-  progress: number; // 0–1, scroll progress through this scene
-  active: boolean;  // whether this scene is currently active
-}
-
-/** Minimal SVG icon components — camera, laptop, sketchbook, lens */
-function CameraIcon({ color }: { color: string }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="1" y="5" width="18" height="13" rx="2" stroke={color} strokeWidth="1.5" />
-      <circle cx="10" cy="11.5" r="3.5" stroke={color} strokeWidth="1.5" />
-      <path d="M7 5L8.5 2.5h3L13 5" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      <circle cx="15.5" cy="8" r="1" fill={color} />
-    </svg>
-  );
-}
-
-function LaptopIcon({ color }: { color: string }) {
-  return (
-    <svg width="22" height="20" viewBox="0 0 22 20" fill="none" aria-hidden="true">
-      <rect x="3" y="2" width="16" height="11" rx="1.5" stroke={color} strokeWidth="1.5" />
-      <path d="M1 16h20" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-      <path d="M8 13l-1 3M14 13l1 3" stroke={color} strokeWidth="1.5" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function SketchbookIcon({ color }: { color: string }) {
-  return (
-    <svg width="18" height="22" viewBox="0 0 18 22" fill="none" aria-hidden="true">
-      <rect x="3" y="1" width="14" height="20" rx="1.5" stroke={color} strokeWidth="1.5" />
-      <line x1="3" y1="1" x2="3" y2="21" stroke={color} strokeWidth="3" strokeLinecap="round" />
-      <line x1="7" y1="7" x2="14" y2="7" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="7" y1="11" x2="14" y2="11" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
-      <line x1="7" y1="15" x2="11" y2="15" stroke={color} strokeWidth="1.2" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function LensIcon({ color }: { color: string }) {
-  return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="9" cy="9" r="7" stroke={color} strokeWidth="1.5" />
-      <circle cx="9" cy="9" r="3.5" stroke={color} strokeWidth="1.2" opacity="0.5" />
-      <line x1="14" y1="14" x2="19" y2="19" stroke={color} strokeWidth="1.8" strokeLinecap="round" />
-    </svg>
-  );
+  progress: number;
+  active: boolean;
 }
 
 /**
- * Scene 03 — Expand
+ * Scene 03 — Expand / Their skills converge
  *
- * Dark world opens outward, warm canvas color emerges.
- * A "room" rectangle expands from small to full viewport.
- * Tool icons scatter to corners as room expands.
+ * Background opens from deep green → warm ivory canvas.
+ * Three concept pills appear (IDEA · SYSTEM · EXPERIENCE),
+ * then an arrow connects them, then the studio name anchors it.
+ *
+ * This replaces the icon-scatter metaphor with a clearer
+ * strategic framing of how the three roles combine.
  *
  * Timeline:
- *   0.00 → 1.00  Background #0F1A12 → var(--color-canvas)
- *   0.00 → 1.00  Room rectangle: 200×150px → 100vw×100vh
- *   0.20 → 0.80  Icons scatter to corners, opacity rises
- *   0.60 → 0.90  Eyebrow label fades in
+ *   0.00 → 1.00  Background #0F1A12 → #EBEDDF
+ *   0.15 → 0.40  "IDEA" pill appears
+ *   0.35 → 0.55  Arrow appears
+ *   0.50 → 0.65  "SYSTEM" pill appears
+ *   0.60 → 0.75  Arrow appears
+ *   0.68 → 0.82  "EXPERIENCE" pill appears
+ *   0.82 → 0.96  Closing line fades in
  */
 export default function Scene03_Expand({ progress, active: _active }: SceneProps) {
   const remap = (value: number, inStart: number, inEnd: number): number =>
     Math.min(1, Math.max(0, (value - inStart) / (inEnd - inStart)));
 
-  // Background interpolation: #0F1A12 → #EBEDDF
+  // Background: deep green → warm ivory
   const bgP = progress;
   const bgR = Math.round(15 + (235 - 15) * bgP);
   const bgG = Math.round(26 + (237 - 26) * bgP);
   const bgB = Math.round(18 + (223 - 18) * bgP);
   const bgColor = `rgb(${bgR},${bgG},${bgB})`;
 
-  // Room expansion via CSS scale transform (GPU-friendly, no layout impact)
-  // 1× at progress=0 → 15× at progress=1 (effectively fills viewport from 200×150 seed)
-  const roomScale = 1 + progress * 14;
+  // Content color flips as bg lightens
+  const textColor = bgP > 0.5 ? "rgba(20,21,16,0.85)" : "rgba(255,255,255,0.85)";
+  const subtextColor = bgP > 0.5 ? "rgba(20,21,16,0.4)" : "rgba(255,255,255,0.4)";
+  const borderColor = bgP > 0.5 ? "rgba(20,21,16,0.12)" : "rgba(255,255,255,0.12)";
+  const arrowColor = bgP > 0.5 ? "rgba(20,21,16,0.2)" : "rgba(255,255,255,0.2)";
 
-  // Room border color: white → barely visible as bg lightens
-  const roomBorderAlpha = Math.max(0, 0.08 - progress * 0.07);
+  // Pill progressions
+  const pill1P = remap(progress, 0.15, 0.40);
+  const arrow1P = remap(progress, 0.35, 0.55);
+  const pill2P = remap(progress, 0.50, 0.65);
+  const arrow2P = remap(progress, 0.60, 0.75);
+  const pill3P = remap(progress, 0.68, 0.82);
 
-  // Icon scatter
-  const iconsP = remap(progress, 0.2, 0.8);
+  // Closing line
+  const closingP = remap(progress, 0.82, 0.96);
 
-  // Icon stroke color: white at start → olive-deep at end
-  const iconR = Math.round(255 + (49 - 255) * progress);
-  const iconG = Math.round(255 + (59 - 255) * progress);
-  const iconB = Math.round(255 + (48 - 255) * progress);
-  const iconColor = `rgb(${Math.max(0, iconR)},${Math.max(0, iconG)},${Math.max(0, iconB)})`;
+  // Eyebrow
+  const eyebrowP = remap(progress, 0.08, 0.25);
 
-  const eyebrowP = remap(progress, 0.6, 0.9);
+  const pill = (
+    label: string,
+    sub: string,
+    p: number,
+    offsetX = 0
+  ): React.ReactNode => (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "center",
+        gap: "6px",
+        opacity: p,
+        transform: `translateY(${(1 - p) * 20}px) translateX(${offsetX}px)`,
+        willChange: "transform, opacity",
+        transition: "none",
+        pointerEvents: "none",
+      }}
+    >
+      <div
+        style={{
+          border: `1px solid ${borderColor}`,
+          borderRadius: "4px",
+          padding: "12px 24px",
+          minWidth: "120px",
+          textAlign: "center",
+          background: bgP > 0.5 ? "rgba(20,21,16,0.03)" : "rgba(255,255,255,0.04)",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "clamp(11px, 1.3vw, 15px)",
+            fontWeight: 700,
+            letterSpacing: "0.14em",
+            textTransform: "uppercase",
+            color: textColor,
+          }}
+        >
+          {label}
+        </span>
+      </div>
+      <span
+        style={{
+          fontFamily: "var(--font-body)",
+          fontSize: "10px",
+          letterSpacing: "0.1em",
+          color: subtextColor,
+        }}
+      >
+        {sub}
+      </span>
+    </div>
+  );
 
-  // Each icon scatters to a different corner
-  const iconPositions = [
-    { label: "camera", baseX: "18%", baseY: "22%", offsetX: -iconsP * 6, offsetY: -iconsP * 8 },
-    { label: "laptop", baseX: "72%", baseY: "20%", offsetX: iconsP * 6, offsetY: -iconsP * 8 },
-    { label: "sketchbook", baseX: "16%", baseY: "70%", offsetX: -iconsP * 6, offsetY: iconsP * 8 },
-    { label: "lens", baseX: "74%", baseY: "68%", offsetX: iconsP * 6, offsetY: iconsP * 8 },
-  ];
-
-  const iconComponents = [
-    <CameraIcon key="camera" color={iconColor} />,
-    <LaptopIcon key="laptop" color={iconColor} />,
-    <SketchbookIcon key="sketchbook" color={iconColor} />,
-    <LensIcon key="lens" color={iconColor} />,
-  ];
+  const arrow = (p: number): React.ReactNode => (
+    <svg
+      width="48"
+      height="16"
+      viewBox="0 0 48 16"
+      fill="none"
+      aria-hidden="true"
+      className="story-pipeline-arrow"
+      style={{
+        opacity: p,
+        willChange: "opacity",
+        flexShrink: 0,
+        marginTop: "-18px", // align with pill top
+      }}
+    >
+      <line x1="0" y1="8" x2="38" y2="8" stroke={arrowColor} strokeWidth="1" />
+      <path d="M35 4l6 4-6 4" stroke={arrowColor} strokeWidth="1" fill="none" />
+    </svg>
+  );
 
   return (
     <section
-      aria-label="Studio expansion scene"
+      aria-label="Studio structure scene"
       style={{
         position: "relative",
         width: "100%",
@@ -118,49 +141,17 @@ export default function Scene03_Expand({ progress, active: _active }: SceneProps
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        flexDirection: "column",
+        gap: "0",
       }}
     >
-      {/* Expanding room rectangle */}
+      {/* Eyebrow */}
       <div
         style={{
           position: "absolute",
-          top: "50%",
+          top: "8vh",
           left: "50%",
-          width: "200px",
-          height: "150px",
-          transform: `translate(-50%, -50%) scale(${roomScale})`,
-          border: `1px solid rgba(255,255,255,${roomBorderAlpha})`,
-          willChange: "transform",
-          transformOrigin: "center center",
-          pointerEvents: "none",
-        }}
-      />
-
-      {/* Scattered tool icons */}
-      {iconPositions.map((pos, i) => (
-        <div
-          key={i}
-          style={{
-            position: "absolute",
-            left: pos.baseX,
-            top: pos.baseY,
-            transform: `translate(${pos.offsetX}vw, ${pos.offsetY}vh)`,
-            opacity: iconsP * 0.85,
-            willChange: "transform, opacity",
-            pointerEvents: "none",
-          }}
-        >
-          {iconComponents[i]}
-        </div>
-      ))}
-
-      {/* Eyebrow label */}
-      <div
-        style={{
-          position: "absolute",
-          bottom: "10vh",
-          left: "50%",
-          transform: `translate(-50%, ${(1 - eyebrowP) * 10}px)`,
+          transform: `translate(-50%, ${(1 - eyebrowP) * -8}px)`,
           opacity: eyebrowP,
           willChange: "transform, opacity",
           textAlign: "center",
@@ -173,11 +164,55 @@ export default function Scene03_Expand({ progress, active: _active }: SceneProps
             fontSize: "11px",
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: progress > 0.5 ? "rgba(20,21,16,0.5)" : "rgba(255,255,255,0.45)",
+            color: bgP > 0.5 ? "rgba(20,21,16,0.35)" : "rgba(255,255,255,0.35)",
           }}
         >
-          The studio comes to life
+          — How it works
         </span>
+      </div>
+
+      {/* Three pills connected by arrows */}
+      <div
+        className="story-pipeline-row"
+        style={{
+          display: "flex",
+          alignItems: "center",
+          gap: "clamp(8px, 2vw, 20px)",
+          marginBottom: "56px",
+        }}
+      >
+        {pill("IDEA", "Vision", pill1P)}
+        {arrow(arrow1P)}
+        {pill("SYSTEM", "Build", pill2P)}
+        {arrow(arrow2P)}
+        {pill("EXPERIENCE", "Create", pill3P)}
+      </div>
+
+      {/* Closing line */}
+      <div
+        style={{
+          opacity: closingP,
+          transform: `translateY(${(1 - closingP) * 18}px)`,
+          willChange: "transform, opacity",
+          textAlign: "center",
+          pointerEvents: "none",
+          maxWidth: "min(560px, 80vw)",
+        }}
+      >
+        <p
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(18px, 2.8vw, 40px)",
+            fontStyle: "italic",
+            fontWeight: 400,
+            color: bgP > 0.5 ? "var(--color-ink)" : "rgba(255,255,255,0.8)",
+            lineHeight: 1.1,
+            margin: 0,
+            letterSpacing: "-0.02em",
+          }}
+        >
+          Strategy gives the work a reason to exist.
+        </p>
       </div>
     </section>
   );

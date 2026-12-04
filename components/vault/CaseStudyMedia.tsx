@@ -4,8 +4,7 @@ import { useState } from "react";
 import type { ProjectMeta } from "@/lib/data/projects";
 
 // ── CaseStudyMedia — editorial gallery for case study pages ──────────────────
-// Renders: hero video (if present) + gallery stills in intentional layout
-// Layout varies by number of assets — not a generic grid
+// P0-04: All grids now have className hooks for mobile CSS breakpoints
 
 type Props = { project: ProjectMeta };
 
@@ -24,6 +23,7 @@ export default function CaseStudyMedia({ project }: Props) {
       {/* ── Hero video — full width ── */}
       {hasVideo && (
         <div
+          className="case-study-hero-video"
           style={{
             position: "relative",
             aspectRatio: "21 / 9",
@@ -61,7 +61,6 @@ export default function CaseStudyMedia({ project }: Props) {
 function GalleryLayout({ images, projectTitle }: { images: string[]; projectTitle: string }) {
   if (images.length === 0) return null;
 
-  // Layout logic based on count
   const [first, second, third, fourth, ...rest] = images;
 
   return (
@@ -73,9 +72,10 @@ function GalleryLayout({ images, projectTitle }: { images: string[]; projectTitl
         </div>
       )}
 
-      {/* Second + third: 60/40 split */}
+      {/* Second + third: 60/40 split — P0-04: className for mobile collapse */}
       {second && third && (
         <div
+          className="case-study-60-40"
           style={{ display: "grid", gridTemplateColumns: "60fr 40fr", gap: "3px", marginBottom: "3px" }}
         >
           <MediaFrame src={second} alt={`${projectTitle} — still 02`} ratio="4 / 3" />
@@ -97,9 +97,10 @@ function GalleryLayout({ images, projectTitle }: { images: string[]; projectTitl
         </div>
       )}
 
-      {/* Remaining: 3-col grid */}
+      {/* Remaining: 3-col grid — P0-04: className for mobile collapse */}
       {rest.length > 0 && (
         <div
+          className="case-study-rest-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "repeat(3, 1fr)",

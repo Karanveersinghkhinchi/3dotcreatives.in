@@ -3,20 +3,23 @@
 import { useEffect, useRef } from "react";
 
 interface SceneProps {
-  progress: number; // 0–1, scroll progress through this scene
-  active: boolean;  // whether this scene is currently active
+  progress: number;
+  active: boolean;
 }
 
 /**
  * Scene 09 — Production
  *
- * A large camera silhouette rises from below. Inside the lens, a real video
- * plays. Storyboard strips appear beneath it.
+ * The real 3dotcreatives cinema camera (Sony FX3) rises from below.
+ * Uses the photorealistic camera image generated for the site.
+ * A real portfolio video plays inside a circular lens portal (CSS).
+ * Storyboard film strips appear below as the scene settles.
  *
  * Timeline:
- *   0.00 → 0.40  Camera rises from below (translateY 120→0)
- *   0.40 → 0.65  Video fades in inside lens
- *   0.60 → 0.80  Storyboard strips fade in below camera
+ *   0.00 → 0.38  Camera image rises from below (translateY 140→0, ease-out cubic)
+ *   0.38 → 0.62  Video fades in inside the lens portal
+ *   0.58 → 0.78  Storyboard strips fade in below
+ *   0.65 → 0.90  Cinematic spec label fades in top-right
  */
 export default function Scene09_Production({ progress, active }: SceneProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -24,36 +27,34 @@ export default function Scene09_Production({ progress, active }: SceneProps) {
   const remap = (value: number, inStart: number, inEnd: number): number =>
     Math.min(1, Math.max(0, (value - inStart) / (inEnd - inStart)));
 
-  // Camera rises from below
-  const cameraP = remap(progress, 0.0, 0.4);
+  // Camera image rises from below
+  const cameraP = remap(progress, 0.0, 0.38);
   const cameraEased = 1 - Math.pow(1 - cameraP, 3);
   const cameraY = (1 - cameraEased) * 160;
 
-  // Video fades into the lens
-  const videoP = remap(progress, 0.4, 0.65);
+  // Video fades in inside lens
+  const videoP = remap(progress, 0.38, 0.62);
 
   // Storyboard strips
-  const stripP = remap(progress, 0.6, 0.8);
+  const stripP = remap(progress, 0.58, 0.78);
 
-  // Eyebrow
-  const eyebrowP = remap(progress, 0.15, 0.4);
+  // Labels
+  const eyebrowP = remap(progress, 0.15, 0.38);
+  const specP = remap(progress, 0.65, 0.90);
 
-  // Manage video playback based on active state
+  // Manage video playback
   useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
-    if (active && progress >= 0.4) {
+    if (active && progress >= 0.38) {
       vid.play().catch(() => {});
     } else {
       vid.pause();
     }
   }, [active, progress]);
 
-  const LENS_SIZE = 200;
-  const CAMERA_BODY_W = 340;
-  const CAMERA_BODY_H = 200;
+  const LENS_SIZE = 180;
 
-  // Storyboard strip gradients — film frame feel
   const stripGradients = [
     "linear-gradient(90deg, #1e2018 0%, #2a2e24 50%, #1a1d14 100%)",
     "linear-gradient(90deg, #2a2e24 0%, #383d30 50%, #252820 100%)",
@@ -75,32 +76,7 @@ export default function Scene09_Production({ progress, active }: SceneProps) {
         justifyContent: "center",
       }}
     >
-      {/* Top-right label */}
-      <div
-        style={{
-          position: "absolute",
-          top: "24px",
-          right: "32px",
-          opacity: eyebrowP * 0.3,
-          willChange: "opacity",
-          pointerEvents: "none",
-        }}
-      >
-        <span
-          style={{
-            fontFamily: "var(--font-body)",
-            fontSize: "9px",
-            letterSpacing: "0.1em",
-            color: "rgba(255,255,255,0.3)",
-            textAlign: "right",
-            display: "block",
-          }}
-        >
-          Sony FX3 · DJI Inspire 3 · Nathdwara, 2024
-        </span>
-      </div>
-
-      {/* Eyebrow label top-left */}
+      {/* Eyebrow — top left */}
       <div
         style={{
           position: "absolute",
@@ -109,6 +85,7 @@ export default function Scene09_Production({ progress, active }: SceneProps) {
           opacity: eyebrowP,
           willChange: "opacity",
           pointerEvents: "none",
+          zIndex: 10,
         }}
       >
         <span
@@ -124,219 +101,153 @@ export default function Scene09_Production({ progress, active }: SceneProps) {
         </span>
       </div>
 
+      {/* Spec label — top right */}
+      <div
+        style={{
+          position: "absolute",
+          top: "24px",
+          right: "32px",
+          opacity: specP * 0.45,
+          willChange: "opacity",
+          pointerEvents: "none",
+          textAlign: "right",
+          zIndex: 10,
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "9px",
+            letterSpacing: "0.10em",
+            color: "rgba(255,255,255,0.7)",
+            display: "block",
+          }}
+        >
+          Sony FX3 · DJI Inspire 3
+        </span>
+        <span
+          style={{
+            fontFamily: "var(--font-body)",
+            fontSize: "9px",
+            letterSpacing: "0.06em",
+            color: "rgba(255,255,255,0.35)",
+            display: "block",
+            marginTop: "2px",
+          }}
+        >
+          Nathdwara, Rajasthan · 2024
+        </span>
+      </div>
+
       {/* Camera assembly — rises from below */}
       <div
         style={{
           transform: `translateY(${cameraY}px)`,
-          opacity: Math.min(1, cameraEased * 1.4),
+          opacity: Math.min(1, cameraEased * 1.5),
           willChange: "transform, opacity",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
           gap: "0px",
           zIndex: 2,
+          position: "relative",
         }}
       >
-        {/* Camera body */}
+        {/* THE REAL CAMERA IMAGE — photorealistic FX3 */}
         <div
+          className="scene09-camera-wrap"
           style={{
             position: "relative",
-            width: `${CAMERA_BODY_W}px`,
-            height: `${CAMERA_BODY_H}px`,
-            background: "#1C1E18",
-            borderRadius: "10px",
-            boxShadow: "0 0 0 1px rgba(255,255,255,0.06), 0 24px 48px rgba(0,0,0,0.7)",
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
+            width: "clamp(280px, 36vw, 480px)",
           }}
         >
-          {/* Top accessory rail */}
-          <div
+          <img
+            src="/cinema-camera.jpg"
+            alt="Sony FX3 cinema camera — 3dotcreatives production equipment"
             style={{
-              position: "absolute",
-              top: "-14px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "180px",
-              height: "14px",
-              background: "#242620",
-              borderRadius: "4px 4px 0 0",
+              width: "100%",
+              height: "auto",
+              display: "block",
+              borderRadius: "4px",
+              // Subtle drop shadow to lift off dark bg
+              filter: "drop-shadow(0 24px 48px rgba(0,0,0,0.8))",
             }}
+            draggable={false}
           />
 
-          {/* Flash / hot-shoe */}
+          {/* Lens portal — circular video overlay positioned over the camera lens */}
+          {/* Positioned at approx 65% from right, 50% from top of the image */}
           <div
             style={{
               position: "absolute",
-              top: "-24px",
-              left: "50%",
-              transform: "translateX(-50%)",
-              width: "40px",
-              height: "12px",
-              background: "#2E3128",
-              borderRadius: "3px",
-            }}
-          />
-
-          {/* Control buttons cluster — right side */}
-          {[0, 1, 2].map((idx) => (
-            <div
-              key={idx}
-              style={{
-                position: "absolute",
-                right: `${20 + idx * 16}px`,
-                top: "28px",
-                width: "9px",
-                height: "9px",
-                borderRadius: "50%",
-                background: idx === 0 ? "#5C6B4A" : "#2E3128",
-                boxShadow: idx === 0 ? "0 0 6px rgba(92,107,74,0.5)" : "none",
-              }}
-            />
-          ))}
-
-          {/* Record button — right side */}
-          <div
-            style={{
-              position: "absolute",
-              right: "18px",
-              bottom: "24px",
-              width: "14px",
-              height: "14px",
-              borderRadius: "50%",
-              background: "#8B2020",
-              boxShadow: "0 0 8px rgba(139,32,32,0.5)",
-            }}
-          />
-
-          {/* Lens mount ring */}
-          <div
-            style={{
-              position: "absolute",
-              left: "36px",
+              // FX3 lens is on the right side (camera facing right in image)
+              right: "8%",
               top: "50%",
-              transform: "translateY(-50%)",
-              width: `${LENS_SIZE + 24}px`,
-              height: `${LENS_SIZE + 24}px`,
+              transform: "translate(0, -50%)",
+              width: `${LENS_SIZE}px`,
+              height: `${LENS_SIZE}px`,
               borderRadius: "50%",
-              background: "#111310",
-              boxShadow: "0 0 0 3px rgba(255,255,255,0.06), inset 0 2px 12px rgba(0,0,0,0.8)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
+              overflow: "hidden",
+              background: "#0A0B08",
+              boxShadow: "inset 0 0 20px rgba(0,0,0,0.95), 0 0 0 2px rgba(255,255,255,0.06)",
             }}
           >
-            {/* Lens aperture ring */}
+            {/* Glass reflection */}
             <div
               style={{
-                width: `${LENS_SIZE + 10}px`,
-                height: `${LENS_SIZE + 10}px`,
+                position: "absolute",
+                inset: 0,
                 borderRadius: "50%",
-                background: "transparent",
-                boxShadow: "0 0 0 2px rgba(255,255,255,0.04)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
+                background:
+                  "radial-gradient(circle at 32% 28%, rgba(255,255,255,0.07) 0%, transparent 60%)",
+                zIndex: 2,
+                pointerEvents: "none",
               }}
-            >
-              {/* The lens — clips the video */}
-              <div
-                style={{
-                  width: `${LENS_SIZE}px`,
-                  height: `${LENS_SIZE}px`,
-                  borderRadius: "50%",
-                  overflow: "hidden",
-                  background: "#0A0B08",
-                  position: "relative",
-                  boxShadow: "inset 0 0 24px rgba(0,0,0,0.9)",
-                }}
-              >
-                {/* Glass reflection overlay */}
-                <div
-                  style={{
-                    position: "absolute",
-                    inset: 0,
-                    borderRadius: "50%",
-                    background: "radial-gradient(circle at 35% 30%, rgba(255,255,255,0.06) 0%, transparent 60%)",
-                    zIndex: 1,
-                    pointerEvents: "none",
-                  }}
-                />
-
-                {/* Video inside lens */}
-                <video
-                  ref={videoRef}
-                  src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/chandravilla_qpohmm.mp4"
-                  poster="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/chandravilla_qpohmm.jpg"
-                  autoPlay={false}
-                  muted
-                  loop
-                  playsInline
-                  style={{
-                    position: "absolute",
-                    inset: "-20%",
-                    width: "140%",
-                    height: "140%",
-                    objectFit: "cover",
-                    opacity: videoP,
-                    willChange: "opacity",
-                    transition: "opacity 0.3s linear",
-                  }}
-                />
-              </div>
-            </div>
+            />
+            {/* Real video inside lens */}
+            <video
+              ref={videoRef}
+              src="https://res.cloudinary.com/dtymagpoi/video/upload/q_auto,f_auto/chandravilla_qpohmm.mp4"
+              poster="https://res.cloudinary.com/dtymagpoi/video/upload/so_4/q_auto/f_jpg/chandravilla_qpohmm.jpg"
+              autoPlay={false}
+              muted
+              loop
+              playsInline
+              style={{
+                position: "absolute",
+                inset: "-20%",
+                width: "140%",
+                height: "140%",
+                objectFit: "cover",
+                opacity: videoP,
+                willChange: "opacity",
+                transition: "opacity 0.3s linear",
+              }}
+            />
           </div>
-
-          {/* Viewfinder — top right of body */}
-          <div
-            style={{
-              position: "absolute",
-              right: "28px",
-              top: "16px",
-              width: "52px",
-              height: "32px",
-              background: "#0D0F0A",
-              borderRadius: "4px",
-              border: "1px solid rgba(255,255,255,0.05)",
-            }}
-          />
-
-          {/* Handgrip — right side protrusion */}
-          <div
-            style={{
-              position: "absolute",
-              right: "-18px",
-              top: "20px",
-              width: "22px",
-              height: "140px",
-              background: "#181A14",
-              borderRadius: "0 8px 8px 0",
-              boxShadow: "2px 0 8px rgba(0,0,0,0.4)",
-            }}
-          />
         </div>
 
-        {/* Storyboard strips below camera */}
+        {/* Film strip below camera */}
         <div
           style={{
-            marginTop: "32px",
+            marginTop: "24px",
             display: "flex",
             flexDirection: "column",
             gap: "3px",
             opacity: stripP,
             transform: `translateY(${(1 - stripP) * 20}px)`,
             willChange: "transform, opacity",
+            width: "clamp(280px, 36vw, 480px)",
           }}
         >
           {stripGradients.map((grad, i) => (
             <div
               key={i}
               style={{
-                width: `${CAMERA_BODY_W}px`,
-                height: "28px",
+                width: "100%",
+                height: "24px",
                 background: grad,
-                borderRadius: "3px",
+                borderRadius: "2px",
                 display: "flex",
                 alignItems: "center",
                 paddingInline: "8px",
@@ -344,27 +255,27 @@ export default function Scene09_Production({ progress, active }: SceneProps) {
               }}
             >
               {/* Film sprocket holes */}
-              {[0, 1, 2, 3, 4, 5].map((dot) => (
+              {[0, 1, 2, 3, 4, 5, 6, 7].map((dot) => (
                 <div
                   key={dot}
                   style={{
-                    width: "4px",
-                    height: "6px",
+                    width: "3px",
+                    height: "5px",
                     borderRadius: "1px",
                     background: "rgba(0,0,0,0.4)",
                     flexShrink: 0,
                   }}
                 />
               ))}
-              {/* Frame dividers */}
-              {[0, 1, 2].map((seg) => (
+              {/* Frame segments */}
+              {[0, 1, 2, 3].map((seg) => (
                 <div
                   key={seg}
                   style={{
                     flex: 1,
-                    height: "18px",
-                    background: "rgba(255,255,255,0.03)",
-                    borderRadius: "2px",
+                    height: "14px",
+                    background: "rgba(255,255,255,0.02)",
+                    borderRadius: "1px",
                     border: "1px solid rgba(255,255,255,0.04)",
                   }}
                 />

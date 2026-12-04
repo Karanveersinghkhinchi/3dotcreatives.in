@@ -811,3 +811,160 @@ a:hover .next-project-title {
 .studio-cta-primary:hover {
   background-color: white !important;
 }
+
+/* ═══════════════════════════════════════════════════════════════
+   PASS 4 — MOBILE RESPONSIVE SYSTEM
+   Breakpoints: 480px (xs), 767px (sm/tablet boundary)
+   All scenes use clamp() for font sizes — these handle layout.
+═══════════════════════════════════════════════════════════════ */
+
+/* ── P0-04: Case study media grid ──────────────────────────── */
+@media (max-width: 767px) {
+  /* 60/40 split → single column */
+  .case-study-60-40 {
+    grid-template-columns: 1fr !important;
+  }
+  /* 3-col rest grid → single column */
+  .case-study-rest-grid {
+    grid-template-columns: 1fr !important;
+  }
+  /* 21:9 hero video → 16:9 on mobile (less extreme) */
+  .case-study-hero-video {
+    aspect-ratio: 16 / 9 !important;
+  }
+  /* Challenge section: 1fr 2fr → 1fr */
+  .case-study-challenge-grid {
+    grid-template-columns: 1fr !important;
+  }
+  /* Spec table row: 140px 1fr → auto 1fr */
+  .case-study-spec-row {
+    grid-template-columns: 100px 1fr !important;
+  }
+}
+
+/* ── Story scenes — Scene02 (character row) ─────────────────── */
+@media (max-width: 600px) {
+  /* Three character row: side by side → wrapped, 2+1 or stacked */
+  .story-char-row {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    gap: 16px !important;
+  }
+  /* Reduce character + label group on narrow */
+  .story-char-col {
+    flex: 0 0 calc(50% - 12px) !important;
+  }
+}
+
+/* ── Story scenes — Scene03 (pill pipeline) ─────────────────── */
+@media (max-width: 540px) {
+  /* IDEA → SYSTEM → EXPERIENCE: horizontal → vertical stack */
+  .story-pipeline-row {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+  /* Arrows between pills: horizontal ↔ → vertical ↕ */
+  .story-pipeline-arrow {
+    transform: rotate(90deg) !important;
+  }
+}
+
+/* ── Story scenes — Scene07 (strategy: board + chars side by side) */
+@media (max-width: 720px) {
+  /* Board + copy: side by side → column */
+  .story-strategy-layout {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 24px !important;
+  }
+  /* Board gets full width on mobile */
+  .story-strategy-board {
+    min-width: unset !important;
+    width: min(92vw, 400px) !important;
+  }
+}
+
+/* ── Vault filter sticky offset ─────────────────────────────── */
+/* P1: sticky filter should use --navbar-height variable */
+:root {
+  --navbar-height: 64px;
+}
+.vault-filter-sticky {
+  top: var(--navbar-height) !important;
+}
+
+/* ── Contact page: side-by-side grid → stack ────────────────── */
+@media (max-width: 767px) {
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+    gap: 3rem !important;
+  }
+}
+
+/* ── Vault challenge grid ────────────────────────────────────── */
+@media (max-width: 767px) {
+  .vault-challenge-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  /* Hide the decorative dots panel on mobile (left column) */
+  .vault-challenge-label-col {
+    display: none !important;
+  }
+}
+
+/* ── Story scene overflow guard ─────────────────────────────── */
+/* Prevent any scene element from causing horizontal scroll */
+.story-scene-safe {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+/* ── Footer: 3-col nav → 2-col on small, 1-col on xs ────────── */
+@media (max-width: 600px) {
+  .footer-nav-cols {
+    grid-template-columns: repeat(2, max-content) !important;
+    gap: 2rem 3rem !important;
+  }
+}
+@media (max-width: 400px) {
+  .footer-nav-cols {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ── Scene09 camera image — responsive sizing ───────────────── */
+@media (max-width: 600px) {
+  .scene09-camera-wrap {
+    width: min(88vw, 320px) !important;
+  }
+}
+
+/* ── Scene04 industry grid — maintain 3×3 but smaller ──────── */
+@media (max-width: 480px) {
+  .scene04-industry-grid {
+    /* Still 3×3 but with smaller labels */
+    font-size: 7px !important;
+  }
+  .scene04-industry-icon {
+    font-size: 14px !important;
+  }
+}
+
+/* ── Skip story button — compact on mobile ──────────────────── */
+@media (max-width: 480px) {
+  .story-skip-btn {
+    font-size: 9px !important;
+    padding: 0.3rem 0.75rem !important;
+  }
+}
+
+/* ── General safe defaults for story text on narrow screens ─── */
+@media (max-width: 380px) {
+  /* Prevent 'whiteSpace: nowrap' text from overflowing on tiny phones */
+  .story-nowrap-safe {
+    white-space: normal !important;
+    font-size: clamp(16px, 5vw, 24px) !important;
+  }
+}

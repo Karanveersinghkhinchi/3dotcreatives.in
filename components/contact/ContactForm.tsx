@@ -5,6 +5,13 @@ import Link from 'next/link';
 
 type FormState = 'idle' | 'loading' | 'success' | 'error';
 
+// P0-05: Validation error state per field
+type FieldErrors = {
+  name?: string;
+  email?: string;
+  message?: string;
+};
+
 const ENDPOINT = 'https://formspree.io/f/moveeged';
 
 /* ─── Shared input/select/textarea styles ──────────────────── */
@@ -33,11 +40,19 @@ const labelStyle: CSSProperties = {
   marginBottom: '0.35rem',
 };
 
-function Field({ label, children }: { label: string; children: ReactNode }) {
+const errorStyle: CSSProperties = {
+  fontSize: '11px',
+  color: '#F87171',
+  marginTop: '0.35rem',
+  display: 'block',
+};
+
+function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column' }}>
       <label style={labelStyle}>{label}</label>
       {children}
+      {error && <span style={errorStyle} role="alert">{error}</span>}
     </div>
   );
 }
@@ -61,21 +76,9 @@ function SuccessScreen() {
         paddingTop: '2rem',
       }}
     >
-      <svg
-        width="64"
-        height="64"
-        viewBox="0 0 64 64"
-        fill="none"
-        aria-hidden="true"
-      >
+      <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <circle cx="32" cy="32" r="31" stroke="var(--color-olive-pale)" strokeWidth="1.5" />
-        <path
-          d="M20 32l9 9 15-18"
-          stroke="var(--color-olive-pale)"
-          strokeWidth="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
+        <path d="M20 32l9 9 15-18" stroke="var(--color-olive-pale)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
 
       <div>
@@ -118,18 +121,49 @@ function SuccessScreen() {
   );
 }
 
+/* ─── P0-05: Client-side validation ───────────────────────── */
+function validateForm(data: FormData): FieldErrors {
+  const errors: FieldErrors = {};
+  const name = (data.get('name') as string)?.trim();
+  const email = (data.get('email') as string)?.trim();
+  const message = (data.get('message') as string)?.trim();
+
+  if (!name) {
+    errors.name = 'Please enter your name.';
+  }
+  if (!email) {
+    errors.email = 'Please enter your email address.';
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    errors.email = 'Please enter a valid email address.';
+  }
+  if (!message) {
+    errors.message = 'Please tell us a bit about your project.';
+  }
+
+  return errors;
+}
+
 /* ─── Main Component ────────────────────────────────────────── */
 export default function ContactForm() {
   const [status, setStatus] = useState<FormState>('idle');
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [errorMsg, setErrorMsg] = useState('');
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    setStatus('loading');
     setErrorMsg('');
 
     const form = e.currentTarget;
     const data = new FormData(form);
+
+    // P0-05: Validate before sending — noValidate is intentional for custom UX
+    const errors = validateForm(data);
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      return;
+    }
+    setFieldErrors({});
+    setStatus('loading');
 
     try {
       const res = await fetch(ENDPOINT, {
@@ -159,10 +193,10 @@ export default function ContactForm() {
   const isLoading = status === 'loading';
 
   return (
-    <form onSubmit={handleSubmit} noValidate>
+    <form onSubmit={handleSubmit} noValidate aria-label="Project enquiry form">
       <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem' }}>
 
-        <Field label="Name">
+        <Field label="Name *" error={fieldErrors.name}>
           <input
             type="text"
             name="name"
@@ -172,6 +206,8 @@ export default function ContactForm() {
             style={fieldStyle}
             onFocus={onFocus}
             onBlur={onBlur}
+            aria-required="true"
+            aria-invalid={!!fieldErrors.name}
           />
         </Field>
 
@@ -187,7 +223,7 @@ export default function ContactForm() {
           />
         </Field>
 
-        <Field label="Email">
+        <Field label="Email *" error={fieldErrors.email}>
           <input
             type="email"
             name="email"
@@ -197,6 +233,8 @@ export default function ContactForm() {
             style={fieldStyle}
             onFocus={onFocus}
             onBlur={onBlur}
+            aria-required="true"
+            aria-invalid={!!fieldErrors.email}
           />
         </Field>
 
@@ -212,13 +250,16 @@ export default function ContactForm() {
             <option value="" disabled style={{ background: '#0A0B08' }}>Select a project type</option>
             <option value="Brand Film" style={{ background: '#0A0B08' }}>Brand Film</option>
             <option value="Commercial Photography" style={{ background: '#0A0B08' }}>Commercial Photography</option>
-            <option value="Social Content" style={{ background: '#0A0B08' }}>Social Content</option>
+            <option value="Social Content" style={{ background: '#0A0B08' }}>Social Content & Reels</option>
             <option value="Creative Direction" style={{ background: '#0A0B08' }}>Creative Direction</option>
+            <option value="Drone Cinematography" style={{ background: '#0A0B08' }}>Drone Cinematography</option>
+            <option value="Website Design" style={{ background: '#0A0B08' }}>Website Design</option>
             <option value="Other" style={{ background: '#0A0B08' }}>Other</option>
           </select>
         </Field>
 
-        <Field label="Budget Range">
+        {/* P1: Budget anchors updated to reflect actual commercial scale */}
+        <Field label="Project Investment">
           <select
             name="budget"
             disabled={isLoading}
@@ -227,24 +268,29 @@ export default function ContactForm() {
             onBlur={onBlur}
             defaultValue=""
           >
-            <option value="" disabled style={{ background: '#0A0B08' }}>Select a budget range</option>
-            <option value="Under ₹50K" style={{ background: '#0A0B08' }}>Under &#x20B9;50K</option>
-            <option value="₹50K–₹1.5L" style={{ background: '#0A0B08' }}>&#x20B9;50K&#x2013;&#x20B9;1.5L</option>
-            <option value="₹1.5L–₹5L" style={{ background: '#0A0B08' }}>&#x20B9;1.5L&#x2013;&#x20B9;5L</option>
-            <option value="₹5L+" style={{ background: '#0A0B08' }}>&#x20B9;5L+</option>
-            <option value="Let's discuss" style={{ background: '#0A0B08' }}>Let&apos;s discuss</option>
+            <option value="" disabled style={{ background: '#0A0B08' }}>Select investment range</option>
+            <option value="₹1L–₹3L" style={{ background: '#0A0B08' }}>&#x20B9;1L – &#x20B9;3L</option>
+            <option value="₹3L–₹7L" style={{ background: '#0A0B08' }}>&#x20B9;3L – &#x20B9;7L</option>
+            <option value="₹7L–₹15L" style={{ background: '#0A0B08' }}>&#x20B9;7L – &#x20B9;15L</option>
+            <option value="₹15L–₹30L" style={{ background: '#0A0B08' }}>&#x20B9;15L – &#x20B9;30L</option>
+            <option value="₹30L+" style={{ background: '#0A0B08' }}>&#x20B9;30L+</option>
+            <option value="USD/AED budget" style={{ background: '#0A0B08' }}>USD / AED budget</option>
+            <option value="Let's scope it" style={{ background: '#0A0B08' }}>Let&apos;s scope it together</option>
           </select>
         </Field>
 
-        <Field label="Project Details">
+        <Field label="Project Details *" error={fieldErrors.message}>
           <textarea
             name="message"
             rows={5}
-            placeholder="Tell us about your project..."
+            required
+            placeholder="Tell us about your project — brand, location, timeline, goals..."
             disabled={isLoading}
             style={{ ...fieldStyle, resize: 'vertical', minHeight: '120px', lineHeight: 1.6 }}
             onFocus={onFocus}
             onBlur={onBlur}
+            aria-required="true"
+            aria-invalid={!!fieldErrors.message}
           />
         </Field>
 

@@ -1,245 +1,225 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-
 interface SceneProps {
-  progress: number; // 0–1, scroll progress through this scene
-  active: boolean;  // whether this scene is currently active
-}
-
-/** Simple CSS hotel building silhouette */
-function HotelBuilding({ progress }: { progress: number }) {
-  return (
-    <svg
-      viewBox="0 0 180 280"
-      width="180"
-      height="280"
-      fill="none"
-      aria-label="Hotel building silhouette"
-      role="img"
-    >
-      {/* Main tower */}
-      <rect x="20" y="60" width="140" height="220" rx="3" fill="#B8B2A7" />
-      {/* Roof details */}
-      <rect x="35" y="40" width="110" height="22" rx="2" fill="#A8A29A" />
-      <rect x="60" y="28" width="60" height="14" rx="2" fill="#989289" />
-      {/* Lobby entrance */}
-      <rect x="65" y="238" width="50" height="42" rx="2" fill="#8A847A" />
-      {/* Door */}
-      <rect x="76" y="250" width="14" height="30" rx="1" fill="#6E6960" />
-      <rect x="92" y="250" width="14" height="30" rx="1" fill="#6E6960" />
-      {/* Windows row 1 */}
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={`w1-${i}`} x={28 + i * 34} y={78} width="20" height="26" rx="1.5" fill="#7A7570" opacity="0.7" />
-      ))}
-      {/* Windows row 2 */}
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={`w2-${i}`} x={28 + i * 34} y={118} width="20" height="26" rx="1.5" fill="#7A7570" opacity="0.7" />
-      ))}
-      {/* Windows row 3 */}
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={`w3-${i}`} x={28 + i * 34} y={158} width="20" height="26" rx="1.5" fill="#7A7570" opacity="0.7" />
-      ))}
-      {/* Windows row 4 */}
-      {[0, 1, 2, 3].map((i) => (
-        <rect key={`w4-${i}`} x={28 + i * 34} y={198} width="20" height="22" rx="1.5" fill="#7A7570" opacity="0.5" />
-      ))}
-      {/* Lit windows — slight accent */}
-      <rect x="62" y="118" width="20" height="26" rx="1.5" fill="#C4B99A" opacity={0.4 + progress * 0.3} />
-      <rect x="96" y="78" width="20" height="26" rx="1.5" fill="#C4B99A" opacity={0.3 + progress * 0.3} />
-      {/* Flag/sign at top */}
-      <rect x="86" y="16" width="8" height="14" rx="1" fill="#9A9489" />
-    </svg>
-  );
-}
-
-/** Floating problem label */
-interface FloatLabelProps {
-  text: string;
   progress: number;
-  appearAt: number;
-  style: React.CSSProperties;
-}
-
-function FloatLabel({ text, progress, appearAt, style }: FloatLabelProps) {
-  const remap = (value: number, inStart: number, inEnd: number): number =>
-    Math.min(1, Math.max(0, (value - inStart) / (inEnd - inStart)));
-  const p = remap(progress, appearAt, appearAt + 0.15);
-  // Sine-wave float — uses CSS animation for the cycle, progress controls presence
-  return (
-    <div
-      style={{
-        position: "absolute",
-        opacity: p,
-        transform: `translateY(${(1 - p) * 10}px)`,
-        willChange: "transform, opacity",
-        pointerEvents: "none",
-        ...style,
-      }}
-    >
-      <span
-        style={{
-          display: "block",
-          fontFamily: "var(--font-body)",
-          fontSize: "11px",
-          letterSpacing: "0.12em",
-          textTransform: "uppercase",
-          color: "rgba(0,0,0,0.4)",
-          animation: p > 0.9 ? "floatLabel 3s ease-in-out infinite" : "none",
-          animationDelay: `${appearAt * -2}s`,
-        }}
-      >
-        {text}
-      </span>
-    </div>
-  );
+  active: boolean;
 }
 
 /**
- * Scene 04 — The Problem
+ * Scene 04 — The Businesses (formerly hotel-only "Problem")
  *
- * Hotel building rises, problem words float around it.
- * A phone notification slides in to dramatize the tension.
+ * The world of clients appears — not a single hotel, but every type of
+ * ambitious business that needs to be seen. Fragments of industries
+ * materialize as abstract geometric portraits, then the universal
+ * proposition lands.
  *
  * Timeline:
- *   0.10 → 0.35  Building rises from bottom
- *   0.40 → 0.70  Problem labels appear, one at a time
- *   0.70 → 0.90  Phone notification bar slides down
+ *   0.00 → 0.20  Background settles (warm canvas)
+ *   0.10 → 0.70  Industry fragments appear staggered
+ *   0.65 → 0.80  "Different businesses." appears
+ *   0.75 → 0.88  "Different audiences." appears
+ *   0.82 → 0.93  "Different problems." appears
+ *   0.88 → 1.00  "They need to be seen." appears — larger
  */
-export default function Scene04_Problem({ progress, active }: SceneProps) {
+export default function Scene04_Problem({ progress, active: _active }: SceneProps) {
   const remap = (value: number, inStart: number, inEnd: number): number =>
     Math.min(1, Math.max(0, (value - inStart) / (inEnd - inStart)));
 
-  const buildingP = remap(progress, 0.1, 0.35);
-  const buildingY = (1 - buildingP) * 120; // rises up from 120px below
+  // Industry tiles — each with label and distinct geometric accent color
+  const industries = [
+    { label: "Hospitality",   icon: "⬡", accent: "#8B7355", appearAt: 0.10 },
+    { label: "Fashion",       icon: "◈", accent: "#6B5B73", appearAt: 0.18 },
+    { label: "Food & Drink",  icon: "◎", accent: "#7A5C3A", appearAt: 0.24 },
+    { label: "Architecture",  icon: "▣", accent: "#5A6B5C", appearAt: 0.30 },
+    { label: "Natural Stone", icon: "◫", accent: "#857A6F", appearAt: 0.36 },
+    { label: "Jewellery",     icon: "◆", accent: "#7A6B5A", appearAt: 0.42 },
+    { label: "Education",     icon: "◉", accent: "#4A5E5A", appearAt: 0.48 },
+    { label: "Events",        icon: "◬", accent: "#6B6B4A", appearAt: 0.54 },
+    { label: "Sports",        icon: "◷", accent: "#5A4A6B", appearAt: 0.60 },
+  ];
 
-  const notifP = remap(progress, 0.7, 0.9);
-
-  // Float animation keyframe injected once
-  const styleRef = useRef<boolean>(false);
-  useEffect(() => {
-    if (styleRef.current) return;
-    styleRef.current = true;
-    const style = document.createElement("style");
-    style.textContent = `
-      @keyframes floatLabel {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-6px); }
-      }
-    `;
-    document.head.appendChild(style);
-  }, []);
-
-  const [isClient, setIsClient] = useState(false);
-  useEffect(() => { setIsClient(true); }, []);
+  // Text sequence
+  const line1P = remap(progress, 0.65, 0.80);
+  const line2P = remap(progress, 0.75, 0.88);
+  const line3P = remap(progress, 0.82, 0.93);
+  const propP  = remap(progress, 0.88, 1.00);
 
   return (
     <section
-      aria-label="Problem scene"
+      aria-label="Businesses scene"
       style={{
         position: "relative",
         width: "100%",
         height: "100vh",
-        background: "#D8D4CB",
+        background: "var(--color-canvas)",
         overflow: "hidden",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
       }}
     >
-      {/* Building container */}
+      {/* Industry fragment grid */}
       <div
+        className="scene04-industry-grid"
         style={{
-          position: "relative",
-          transform: `translateY(${buildingY}px)`,
-          opacity: buildingP,
-          willChange: "transform, opacity",
-          zIndex: 2,
+          position: "absolute",
+          inset: 0,
+          display: "grid",
+          gridTemplateColumns: "repeat(3, 1fr)",
+          gridTemplateRows: "repeat(3, 1fr)",
+          gap: "1px",
         }}
       >
-        <HotelBuilding progress={progress} />
-      </div>
-
-      {/* Problem labels — positioned around building */}
-      {/* TOP-LEFT */}
-      <FloatLabel
-        text="LOW BOOKINGS"
-        progress={progress}
-        appearAt={0.40}
-        style={{ top: "22%", left: "8%" }}
-      />
-      {/* TOP-RIGHT */}
-      <FloatLabel
-        text="NO STORY"
-        progress={progress}
-        appearAt={0.48}
-        style={{ top: "22%", right: "8%" }}
-      />
-      {/* BOTTOM-LEFT */}
-      <FloatLabel
-        text="INVISIBLE ONLINE"
-        progress={progress}
-        appearAt={0.56}
-        style={{ bottom: "28%", left: "6%" }}
-      />
-      {/* BOTTOM-RIGHT */}
-      <FloatLabel
-        text="NO VISUAL IDENTITY"
-        progress={progress}
-        appearAt={0.64}
-        style={{ bottom: "28%", right: "5%" }}
-      />
-
-      {/* Phone notification bar */}
-      {isClient && (
-        <div
-          style={{
-            position: "absolute",
-            top: 0,
-            left: "50%",
-            transform: `translate(-50%, ${-100 + notifP * 100}%)`,
-            opacity: notifP,
-            willChange: "transform, opacity",
-            zIndex: 10,
-            pointerEvents: "none",
-          }}
-        >
-          <div
-            style={{
-              background: "rgba(20,21,16,0.92)",
-              backdropFilter: "blur(8px)",
-              borderRadius: "0 0 12px 12px",
-              padding: "14px 28px 16px",
-              display: "flex",
-              alignItems: "center",
-              gap: "10px",
-              minWidth: "240px",
-            }}
-          >
-            {/* Small dot indicator */}
+        {industries.map((ind) => {
+          const p = remap(progress, ind.appearAt, ind.appearAt + 0.16);
+          return (
             <div
+              key={ind.label}
               style={{
-                width: "6px",
-                height: "6px",
-                borderRadius: "50%",
-                background: "#E84444",
-                flexShrink: 0,
-              }}
-            />
-            <span
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "13px",
-                fontWeight: 500,
-                color: "rgba(255,255,255,0.9)",
-                letterSpacing: "0.02em",
+                position: "relative",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "10px",
+                background: "var(--color-canvas)",
+                border: "1px solid rgba(20,21,16,0.06)",
+                opacity: 0.08 + p * 0.92,
+                transform: `scale(${0.94 + p * 0.06})`,
+                willChange: "opacity, transform",
+                transition: "none",
+                overflow: "hidden",
               }}
             >
-              We have a problem.
-            </span>
-          </div>
+              {/* Geometric accent — fills from bottom */}
+              <div
+                style={{
+                  position: "absolute",
+                  bottom: 0,
+                  left: 0,
+                  right: 0,
+                  height: `${p * 100}%`,
+                  background: `${ind.accent}08`,
+                  transition: "none",
+                  willChange: "height",
+                }}
+              />
+              {/* Industry symbol */}
+              <span
+                style={{
+                  fontSize: "clamp(18px, 2.5vw, 28px)",
+                  color: ind.accent,
+                  opacity: 0.6 + p * 0.4,
+                  position: "relative",
+                  lineHeight: 1,
+                }}
+                aria-hidden="true"
+              >
+                {ind.icon}
+              </span>
+              {/* Label */}
+              <span
+                style={{
+                  fontFamily: "var(--font-body)",
+                  fontSize: "clamp(9px, 1vw, 12px)",
+                  fontWeight: 600,
+                  letterSpacing: "0.12em",
+                  textTransform: "uppercase",
+                  color: "rgba(20,21,16,0.5)",
+                  position: "relative",
+                }}
+              >
+                {ind.label}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      {/* Text proposition — bottom overlay */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: 0,
+          left: 0,
+          right: 0,
+          padding: "clamp(24px, 4vw, 48px) clamp(24px, 6vw, 64px)",
+          background: "linear-gradient(to top, rgba(235,237,223,0.98) 0%, rgba(235,237,223,0.8) 60%, transparent 100%)",
+          pointerEvents: "none",
+        }}
+      >
+        <div style={{ maxWidth: "min(640px, 80vw)" }}>
+          {/* "Different businesses." */}
+          <p
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(14px, 1.8vw, 24px)",
+              fontStyle: "italic",
+              fontWeight: 400,
+              color: "rgba(20,21,16,0.5)",
+              margin: "0 0 4px",
+              letterSpacing: "-0.01em",
+              opacity: line1P,
+              transform: `translateY(${(1 - line1P) * 12}px)`,
+              willChange: "opacity, transform",
+            }}
+          >
+            Different businesses.
+          </p>
+
+          {/* "Different audiences." */}
+          <p
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(14px, 1.8vw, 24px)",
+              fontStyle: "italic",
+              fontWeight: 400,
+              color: "rgba(20,21,16,0.5)",
+              margin: "0 0 4px",
+              letterSpacing: "-0.01em",
+              opacity: line2P,
+              transform: `translateY(${(1 - line2P) * 12}px)`,
+              willChange: "opacity, transform",
+            }}
+          >
+            Different audiences.
+          </p>
+
+          {/* "Different problems." */}
+          <p
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(14px, 1.8vw, 24px)",
+              fontStyle: "italic",
+              fontWeight: 400,
+              color: "rgba(20,21,16,0.5)",
+              margin: "0 0 20px",
+              letterSpacing: "-0.01em",
+              opacity: line3P,
+              transform: `translateY(${(1 - line3P) * 12}px)`,
+              willChange: "opacity, transform",
+            }}
+          >
+            Different problems.
+          </p>
+
+          {/* THE PROPOSITION */}
+          <p
+            style={{
+              fontFamily: "var(--font-display)",
+              fontSize: "clamp(22px, 3.5vw, 52px)",
+              fontWeight: 400,
+              fontStyle: "italic",
+              color: "var(--color-ink)",
+              margin: 0,
+              lineHeight: 1.0,
+              letterSpacing: "-0.03em",
+              opacity: propP,
+              transform: `translateY(${(1 - propP) * 16}px)`,
+              willChange: "opacity, transform",
+            }}
+          >
+            They need to be seen.
+          </p>
         </div>
-      )}
+      </div>
     </section>
   );
 }

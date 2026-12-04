@@ -1,13 +1,14 @@
-// lib/utils/seo.ts
-// SEO metadata generators and JSON-LD schema builders
+// lib/utils/seo.ts — SEO metadata generators and JSON-LD schema builders
 
 import type { Metadata } from "next";
 
-const BASE_URL = "https://3dotcreatives.in";
+// P0-01: Single canonical hostname — www is the brand URL (live site is www)
+const BASE_URL = "https://www.3dotcreatives.in";
 const SITE_NAME = "3dotcreatives";
-const DEFAULT_TITLE = "3dotcreatives — We Don't Shoot Content. We Build Attention.";
+const DEFAULT_TITLE =
+  "3dotcreatives — Creative Production Studio | Brand Films & Commercial Photography";
 const DEFAULT_DESCRIPTION =
-  "India's premier creative production studio. Cinematic brand films, commercial photography, drone, and content for luxury hospitality, fashion, jewellery, and premium brands.";
+  "Creative production studio based in Rajasthan, India. Brand films, commercial photography, drone cinematography and visual storytelling for luxury hospitality, fashion, food, jewellery, real estate and ambitious brands. Available worldwide.";
 const DEFAULT_OG_IMAGE = `${BASE_URL}/og/default.jpg`;
 
 export function generateMetadata({
@@ -23,7 +24,12 @@ export function generateMetadata({
   ogImage?: string;
   noIndex?: boolean;
 }): Metadata {
-  const fullTitle = title ? `${title} — 3dotcreatives` : DEFAULT_TITLE;
+  // P1: Prevent double brand name in page titles
+  const fullTitle = title
+    ? title.includes("3dotcreatives")
+      ? title
+      : `${title} — 3dotcreatives`
+    : DEFAULT_TITLE;
   const fullDescription = description || DEFAULT_DESCRIPTION;
   const url = `${BASE_URL}${path}`;
   const image = ogImage || DEFAULT_OG_IMAGE;
@@ -54,7 +60,6 @@ export function generateMetadata({
       site: "@3dotcreatives",
     },
     other: {
-      // GEO — AI Search Optimization signals
       "geo.region": "IN-RJ",
       "geo.placename": "Nathdwara, Rajasthan",
       "og:locale:alternate": "hi_IN",
@@ -62,7 +67,7 @@ export function generateMetadata({
   };
 }
 
-// ─── JSON-LD Schemas ────────────────────────────────────────
+// ─── JSON-LD Schemas ─────────────────────────────────────────────────────────
 
 export function organizationSchema() {
   return {
@@ -70,16 +75,30 @@ export function organizationSchema() {
     "@type": ["Organization", "LocalBusiness", "ProfessionalService"],
     "@id": `${BASE_URL}/#organization`,
     name: "3dotcreatives",
-    alternateName: ["3 Dot Creatives", "3DOTVERSE"],
+    alternateName: ["3 Dot Creatives", "3DOTCREATIVES"],
     url: BASE_URL,
     logo: `${BASE_URL}/logo.png`,
     image: DEFAULT_OG_IMAGE,
     description: DEFAULT_DESCRIPTION,
     foundingDate: "2019",
-    founder: {
-      "@type": "Person",
-      name: "Founder, 3dotcreatives",
-    },
+    // P0: Founders correctly named — matches Studio page
+    founder: [
+      {
+        "@type": "Person",
+        name: "Karanveer Singh Khinchi",
+        jobTitle: "Founder, DOP & Writer",
+      },
+      {
+        "@type": "Person",
+        name: "Pradhuman Singh",
+        jobTitle: "Co-Founder, Creative Director & Photographer",
+      },
+      {
+        "@type": "Person",
+        name: "Preet Suthar",
+        jobTitle: "Co-Founder & Cinematographer",
+      },
+    ],
     address: {
       "@type": "PostalAddress",
       streetAddress: "Nathdwara",
@@ -89,20 +108,21 @@ export function organizationSchema() {
       addressCountry: "IN",
     },
     areaServed: [
+      { "@type": "Country", name: "India" },
+      { "@type": "Country", name: "United Arab Emirates" },
+      { "@type": "Country", name: "United States" },
       "Nathdwara",
       "Udaipur",
-      "Rajsamand",
       "Jaipur",
-      "Ahmedabad",
-      "Surat",
-      "India",
+      "Mumbai",
+      "Dubai",
     ],
     contactPoint: [
       {
         "@type": "ContactPoint",
         telephone: "+91-7296902012",
         contactType: "customer service",
-        contactOption: "TollFree",
+        // P0: Removed incorrect TollFree label — standard Indian mobile number
         areaServed: "IN",
         availableLanguage: ["English", "Hindi"],
       },
@@ -115,13 +135,14 @@ export function organizationSchema() {
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Creative Production Services",
+      // P0: Services match the actual /services page
       itemListElement: [
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Brand Film Production" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Commercial Photography" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social Content & Reels" } },
         { "@type": "Offer", itemOffered: { "@type": "Service", name: "Drone Cinematography" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Social Media Content Production" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Product Photography" } },
-        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Branding & Identity" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Website Design" } },
+        { "@type": "Offer", itemOffered: { "@type": "Service", name: "Creative Direction" } },
       ],
     },
   };
@@ -172,9 +193,7 @@ export function faqSchema(faqs: { question: string; answer: string }[]) {
   };
 }
 
-export function breadcrumbSchema(
-  items: { name: string; url: string }[]
-) {
+export function breadcrumbSchema(items: { name: string; url: string }[]) {
   return {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
@@ -184,5 +203,33 @@ export function breadcrumbSchema(
       name: item.name,
       item: `${BASE_URL}${item.url}`,
     })),
+  };
+}
+
+/** P1: VideoObject schema for project pages with significant video assets */
+export function videoObjectSchema(video: {
+  name: string;
+  description: string;
+  thumbnailUrl: string;
+  contentUrl: string;
+  embedUrl?: string;
+  uploadDate: string;
+  duration?: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: video.name,
+    description: video.description,
+    thumbnailUrl: video.thumbnailUrl,
+    contentUrl: video.contentUrl,
+    ...(video.embedUrl ? { embedUrl: video.embedUrl } : {}),
+    uploadDate: video.uploadDate,
+    ...(video.duration ? { duration: video.duration } : {}),
+    publisher: {
+      "@type": "Organization",
+      name: "3dotcreatives",
+      url: BASE_URL,
+    },
   };
 }

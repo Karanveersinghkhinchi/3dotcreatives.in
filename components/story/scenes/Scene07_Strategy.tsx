@@ -1,96 +1,56 @@
 "use client";
 
+import StoryCharacter from "@/components/story/StoryCharacter";
+
 interface SceneProps {
-  progress: number; // 0–1, scroll progress through this scene
-  active: boolean;  // whether this scene is currently active
-}
-
-interface IdeaLabelProps {
-  text: string;
   progress: number;
-  appearAt: number;   // progress at which this idea appears
-  disappearAt: number; // progress at which this idea vanishes (crossed out era)
-  left: string;
-  top: string;
-}
-
-/** A crossed-out idea label that appears then fades away */
-function IdeaLabel({ text, progress, appearAt, disappearAt, left, top }: IdeaLabelProps) {
-  const remap = (v: number, a: number, b: number) =>
-    Math.min(1, Math.max(0, (v - a) / (b - a)));
-
-  const inP = remap(progress, appearAt, appearAt + 0.06);
-  const outP = remap(progress, disappearAt, disappearAt + 0.06);
-  const opacity = inP * (1 - outP);
-  const crossedOut = progress > disappearAt - 0.02;
-
-  return (
-    <div
-      style={{
-        position: "absolute",
-        left,
-        top,
-        opacity,
-        willChange: "opacity",
-        pointerEvents: "none",
-      }}
-    >
-      <span
-        style={{
-          fontFamily: "var(--font-body)",
-          fontSize: "clamp(12px, 1.4vw, 17px)",
-          fontWeight: 400,
-          color: crossedOut ? "rgba(20,21,16,0.25)" : "rgba(20,21,16,0.6)",
-          letterSpacing: "0.01em",
-          textDecoration: crossedOut ? "line-through" : "none",
-          display: "inline-block",
-          paddingBottom: "2px",
-          borderBottom: crossedOut ? "none" : "1px solid rgba(20,21,16,0.2)",
-        }}
-      >
-        {text}
-      </span>
-    </div>
-  );
+  active: boolean;
 }
 
 /**
- * Scene 07 — Strategy
+ * Scene 07 — Strategy / Production Pipeline
  *
- * A board slides in. Rejected ideas appear one by one, then vanish.
- * The single surviving idea emerges with authority.
+ * The actual production process materialises as a vertical pipeline.
+ * Three characters appear — each owning a phase.
+ * Ends with the core strategic principle.
  *
  * Timeline:
- *   0.10 → 0.25  Board slides from left (translateX -100% → 0)
- *   0.20 → 0.60  5 idea labels appear staggered
- *   0.60 → 0.70  All 5 idea labels fade out (crossed out feel)
- *   0.70 → 0.85  Surviving idea appears — large, italic
- *   0.85 → 1.00  '— THE IDEA' label appears below
+ *   0.08 → 0.28  Pipeline slides in from left
+ *   0.18 → 0.50  Steps appear one by one
+ *   0.48 → 0.64  Characters appear
+ *   0.68 → 0.84  "Only then do we create." appears
+ *   0.84 → 1.00  Tagline appears
  */
 export default function Scene07_Strategy({ progress, active: _active }: SceneProps) {
   const remap = (v: number, a: number, b: number) =>
     Math.min(1, Math.max(0, (v - a) / (b - a)));
 
-  const boardP = remap(progress, 0.1, 0.28);
-  const boardX = (1 - boardP) * -100; // vw units → use percentage
+  const boardP = remap(progress, 0.08, 0.28);
 
-  const survivingP = remap(progress, 0.7, 0.85);
-  const ideaLabelP = remap(progress, 0.85, 1.0);
-
-  // Ideas: appear staggered from 0.20, disappear at 0.60
-  const ideas: Array<{ text: string; left: string; top: string; appear: number }> = [
-    { text: "Better photography",      left: "8%",  top: "18%", appear: 0.20 },
-    { text: "More Instagram posts",    left: "8%",  top: "32%", appear: 0.27 },
-    { text: "Lower prices",           left: "8%",  top: "46%", appear: 0.34 },
-    { text: "A new logo",             left: "8%",  top: "60%", appear: 0.41 },
-    { text: "Better website",         left: "8%",  top: "74%", appear: 0.48 },
+  // Pipeline steps
+  const steps = [
+    { label: "BRIEF",              owner: "Karanveer", appear: 0.18 },
+    { label: "RESEARCH",           owner: "Karanveer", appear: 0.24 },
+    { label: "CONCEPT",            owner: "All three", appear: 0.29 },
+    { label: "CREATIVE DIRECTION", owner: "Pradhuman", appear: 0.33 },
+    { label: "PRODUCTION",         owner: "Preet",     appear: 0.37 },
+    { label: "POST PRODUCTION",    owner: "Preet",     appear: 0.41 },
+    { label: "DISTRIBUTION",       owner: "All three", appear: 0.46 },
   ];
 
-  const disappearAt = 0.60;
+  // Characters
+  const char1P = remap(progress, 0.48, 0.60);
+  const char2P = remap(progress, 0.52, 0.64);
+  const char3P = remap(progress, 0.56, 0.68);
+
+  // Closing text
+  const onlyP = remap(progress, 0.68, 0.82);
+  const tagP  = remap(progress, 0.84, 1.00);
 
   return (
     <section
       aria-label="Strategy scene"
+      className="story-strategy-layout"
       style={{
         position: "relative",
         width: "100%",
@@ -100,114 +60,231 @@ export default function Scene07_Strategy({ progress, active: _active }: ScenePro
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
+        gap: "clamp(32px, 6vw, 80px)",
       }}
     >
-      {/* The board */}
+      {/* LEFT — Pipeline board */}
       <div
+        className="story-strategy-board"
         style={{
-          position: "relative",
-          width: "min(80vw, 900px)",
-          height: "min(50vh, 480px)",
-          border: "1px solid rgba(20,21,16,0.12)",
-          background: "#FAFAF6",
-          transform: `translateX(${boardX}%)`,
+          transform: `translateX(${(1 - boardP) * -80}px)`,
           opacity: boardP,
           willChange: "transform, opacity",
-          borderRadius: "2px",
           flexShrink: 0,
         }}
       >
-        {/* Board header bar */}
         <div
           style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            height: "36px",
-            borderBottom: "1px solid rgba(20,21,16,0.07)",
-            display: "flex",
-            alignItems: "center",
-            paddingLeft: "16px",
-            gap: "8px",
+            border: "1px solid rgba(20,21,16,0.10)",
+            borderRadius: "3px",
+            background: "#FAFAF6",
+            padding: "clamp(20px, 2.5vw, 32px)",
+            minWidth: "clamp(180px, 22vw, 280px)",
           }}
         >
-          {[0, 1, 2].map((i) => (
-            <div
-              key={i}
+          {/* Board header */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "7px",
+              marginBottom: "20px",
+              paddingBottom: "14px",
+              borderBottom: "1px solid rgba(20,21,16,0.06)",
+            }}
+          >
+            {[0, 1, 2].map((i) => (
+              <div
+                key={i}
+                style={{
+                  width: "6px",
+                  height: "6px",
+                  borderRadius: "50%",
+                  background: "rgba(20,21,16,0.1)",
+                }}
+              />
+            ))}
+            <span
               style={{
-                width: "7px",
-                height: "7px",
-                borderRadius: "50%",
-                background: "rgba(20,21,16,0.1)",
+                marginLeft: "4px",
+                fontFamily: "var(--font-body)",
+                fontSize: "9px",
+                fontWeight: 600,
+                letterSpacing: "0.16em",
+                color: "rgba(20,21,16,0.3)",
+                textTransform: "uppercase",
               }}
-            />
-          ))}
+            >
+              Production Pipeline
+            </span>
+          </div>
+
+          {/* Steps */}
+          <div style={{ display: "flex", flexDirection: "column", gap: "0" }}>
+            {steps.map((step, idx) => {
+              const p = remap(progress, step.appear, step.appear + 0.07);
+              const isLast = idx === steps.length - 1;
+              return (
+                <div
+                  key={step.label}
+                  style={{
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: "12px",
+                    opacity: p,
+                    transform: `translateX(${(1 - p) * -12}px)`,
+                    willChange: "opacity, transform",
+                    paddingBottom: isLast ? 0 : "14px",
+                    position: "relative",
+                  }}
+                >
+                  {/* Connector line + dot */}
+                  <div
+                    style={{
+                      display: "flex",
+                      flexDirection: "column",
+                      alignItems: "center",
+                      flexShrink: 0,
+                      paddingTop: "3px",
+                    }}
+                  >
+                    <div
+                      style={{
+                        width: "6px",
+                        height: "6px",
+                        borderRadius: "50%",
+                        border: "1.5px solid rgba(49,59,48,0.5)",
+                        background: "transparent",
+                        flexShrink: 0,
+                      }}
+                    />
+                    {!isLast && (
+                      <div
+                        style={{
+                          width: "1px",
+                          flex: 1,
+                          minHeight: "14px",
+                          background: "rgba(20,21,16,0.08)",
+                          marginTop: "4px",
+                        }}
+                      />
+                    )}
+                  </div>
+                  {/* Step label */}
+                  <div style={{ paddingTop: "0px" }}>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-body)",
+                        fontSize: "clamp(9px, 1vw, 12px)",
+                        fontWeight: 700,
+                        letterSpacing: "0.12em",
+                        textTransform: "uppercase",
+                        color: "rgba(20,21,16,0.7)",
+                        display: "block",
+                      }}
+                    >
+                      {step.label}
+                    </span>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-body)",
+                        fontSize: "9px",
+                        letterSpacing: "0.06em",
+                        color: "rgba(20,21,16,0.3)",
+                      }}
+                    >
+                      {step.owner}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      </div>
+
+      {/* RIGHT — Characters + closing copy */}
+      <div
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "flex-start",
+          gap: "24px",
+        }}
+      >
+        {/* Three characters — small scale, side by side */}
+        <div
+          style={{
+            display: "flex",
+            alignItems: "flex-end",
+            gap: "clamp(8px, 2vw, 20px)",
+          }}
+        >
+          <div
+            style={{
+              opacity: char1P,
+              transform: `translateY(${(1 - char1P) * 24}px)`,
+              willChange: "transform, opacity",
+            }}
+          >
+            <StoryCharacter variant="visionary" scale={0.75} />
+          </div>
+          <div
+            style={{
+              opacity: char2P,
+              transform: `translateY(${(1 - char2P) * 24}px)`,
+              willChange: "transform, opacity",
+            }}
+          >
+            <StoryCharacter variant="builder" scale={0.8} />
+          </div>
+          <div
+            style={{
+              opacity: char3P,
+              transform: `translateY(${(1 - char3P) * 24}px)`,
+              willChange: "transform, opacity",
+            }}
+          >
+            <StoryCharacter variant="creative" scale={0.75} />
+          </div>
         </div>
 
-        {/* Idea labels on the board */}
-        {ideas.map((idea) => (
-          <IdeaLabel
-            key={idea.text}
-            text={idea.text}
-            progress={progress}
-            appearAt={idea.appear}
-            disappearAt={disappearAt}
-            left={idea.left}
-            top={idea.top}
-          />
-        ))}
-
-        {/* Surviving idea */}
-        <div
-          style={{
-            position: "absolute",
-            top: "50%",
-            left: "50%",
-            transform: `translate(-50%, calc(-50% + ${(1 - survivingP) * 20}px))`,
-            opacity: survivingP,
-            willChange: "transform, opacity",
-            textAlign: "center",
-            width: "min(480px, 80%)",
-            pointerEvents: "none",
-          }}
-        >
+        {/* Closing statement */}
+        <div style={{ maxWidth: "min(380px, 55vw)", pointerEvents: "none" }}>
           <p
             style={{
               fontFamily: "var(--font-display)",
               fontStyle: "italic",
-              fontSize: "clamp(18px, 2.5vw, 36px)",
+              fontSize: "clamp(16px, 2.2vw, 30px)",
+              fontWeight: 400,
+              color: "rgba(20,21,16,0.45)",
+              letterSpacing: "-0.02em",
+              lineHeight: 1.2,
+              margin: "0 0 8px",
+              opacity: onlyP,
+              transform: `translateY(${(1 - onlyP) * 16}px)`,
+              willChange: "opacity, transform",
+            }}
+          >
+            Only then do we create.
+          </p>
+          <p
+            style={{
+              fontFamily: "var(--font-display)",
+              fontStyle: "italic",
+              fontSize: "clamp(20px, 2.8vw, 42px)",
               fontWeight: 400,
               color: "var(--color-ink)",
               letterSpacing: "-0.03em",
-              lineHeight: 1.2,
+              lineHeight: 1.0,
               margin: 0,
+              opacity: tagP,
+              transform: `translateY(${(1 - tagP) * 14}px)`,
+              willChange: "opacity, transform",
             }}
           >
-            Show them a world they want to belong to.
+            Strategy gives the work a reason to exist.
           </p>
-
-          {/* THE IDEA label */}
-          <div
-            style={{
-              marginTop: "24px",
-              opacity: ideaLabelP,
-              transform: `translateY(${(1 - ideaLabelP) * 8}px)`,
-              willChange: "transform, opacity",
-            }}
-          >
-            <span
-              style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "9px",
-                letterSpacing: "0.2em",
-                textTransform: "uppercase",
-                color: "var(--color-slate)",
-              }}
-            >
-              — The Idea
-            </span>
-          </div>
         </div>
       </div>
     </section>

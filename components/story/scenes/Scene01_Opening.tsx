@@ -3,37 +3,40 @@
 import ThreeDotMotif from "@/components/story/ThreeDotMotif";
 
 interface SceneProps {
-  progress: number; // 0–1, scroll progress through this scene
-  active: boolean;  // whether this scene is currently active
+  progress: number;
+  active: boolean;
 }
 
 /**
  * Scene 01 — Opening
  *
- * Black void. Three dots appear. A question surfaces.
+ * Black void. Three dots appear. The story begins with people, not a product.
  * Driven entirely by `progress` — no internal timers.
  *
  * Timeline:
- *   0.00 → 0.00  Empty void
- *   0.00 → 0.30  ThreeDotMotif fades in (opacity 0→1)
- *   0.40 → 0.65  Main question fades in + rises
- *   0.80 → 0.95  Eyebrow label fades in
+ *   0.00 → 0.30  ThreeDotMotif fades in
+ *   0.35 → 0.58  First line fades in + rises
+ *   0.62 → 0.80  Second line fades in + rises
+ *   0.85 → 0.97  Eyebrow label fades in
  */
 export default function Scene01_Opening({ progress, active: _active }: SceneProps) {
-  // Utility: map progress range [inStart, inEnd] → [0, 1], clamped
-  const remap = (value: number, inStart: number, inEnd: number): number => {
-    return Math.min(1, Math.max(0, (value - inStart) / (inEnd - inStart)));
-  };
+  const remap = (value: number, inStart: number, inEnd: number): number =>
+    Math.min(1, Math.max(0, (value - inStart) / (inEnd - inStart)));
 
   const dotsOpacity = remap(progress, 0.0, 0.3);
 
-  const questionProgress = remap(progress, 0.4, 0.65);
-  const questionOpacity = questionProgress;
-  const questionY = (1 - questionProgress) * 24; // px offset, descends from +24 to 0
+  // Line 1 — "Every business begins with an idea."
+  const line1P = remap(progress, 0.35, 0.58);
+  const line1Opacity = line1P;
+  const line1Y = (1 - line1P) * 22;
 
-  const eyebrowProgress = remap(progress, 0.8, 0.95);
-  const eyebrowOpacity = eyebrowProgress;
-  const eyebrowY = (1 - eyebrowProgress) * 12;
+  // Line 2 — "Ours began with three people."
+  const line2P = remap(progress, 0.62, 0.80);
+  const line2Opacity = line2P;
+  const line2Y = (1 - line2P) * 18;
+
+  // Eyebrow
+  const eyebrowP = remap(progress, 0.85, 0.97);
 
   return (
     <section
@@ -58,7 +61,6 @@ export default function Scene01_Opening({ progress, active: _active }: SceneProp
           left: "50%",
           transform: "translate(-50%, -50%)",
           opacity: dotsOpacity,
-          transition: "opacity 0.1s linear",
           willChange: "opacity",
         }}
       >
@@ -71,44 +73,74 @@ export default function Scene01_Opening({ progress, active: _active }: SceneProp
         />
       </div>
 
-      {/* Main question — bottom-center */}
+      {/* Line 1 — the universal truth */}
       <div
         style={{
           position: "absolute",
-          bottom: "14vh",
+          bottom: "20vh",
           left: "50%",
-          transform: `translate(-50%, ${questionY}px)`,
-          opacity: questionOpacity,
+          transform: `translate(-50%, ${line1Y}px)`,
+          opacity: line1Opacity,
           willChange: "transform, opacity",
-          textAlign: "left",
-          maxWidth: "10ch",
+          textAlign: "center",
           pointerEvents: "none",
+          width: "min(640px, 80vw)",
         }}
       >
         <p
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(28px, 5vw, 64px)",
+            fontSize: "clamp(20px, 3.2vw, 44px)",
             fontStyle: "italic",
             fontWeight: 400,
-            color: "#ffffff",
+            color: "rgba(255,255,255,0.55)",
             lineHeight: 1.1,
             margin: 0,
             letterSpacing: "-0.02em",
           }}
         >
-          What if we built…
+          Every business begins with an idea.
         </p>
       </div>
 
-      {/* Eyebrow label — below the question */}
+      {/* Line 2 — ours was people */}
       <div
         style={{
           position: "absolute",
-          bottom: "8vh",
+          bottom: "12vh",
           left: "50%",
-          transform: `translate(-50%, ${eyebrowY}px)`,
-          opacity: eyebrowOpacity,
+          transform: `translate(-50%, ${line2Y}px)`,
+          opacity: line2Opacity,
+          willChange: "transform, opacity",
+          textAlign: "center",
+          pointerEvents: "none",
+          width: "min(640px, 80vw)",
+        }}
+      >
+        <p
+          style={{
+            fontFamily: "var(--font-display)",
+            fontSize: "clamp(24px, 4.2vw, 60px)",
+            fontStyle: "italic",
+            fontWeight: 400,
+            color: "#ffffff",
+            lineHeight: 1.0,
+            margin: 0,
+            letterSpacing: "-0.03em",
+          }}
+        >
+          Ours began with three people.
+        </p>
+      </div>
+
+      {/* Eyebrow — Nathdwara origin */}
+      <div
+        style={{
+          position: "absolute",
+          bottom: "6vh",
+          left: "50%",
+          transform: `translate(-50%, ${(1 - eyebrowP) * 10}px)`,
+          opacity: eyebrowP,
           willChange: "transform, opacity",
           pointerEvents: "none",
         }}
@@ -119,10 +151,10 @@ export default function Scene01_Opening({ progress, active: _active }: SceneProp
             fontSize: "11px",
             letterSpacing: "0.18em",
             textTransform: "uppercase",
-            color: "rgba(255,255,255,0.4)",
+            color: "rgba(255,255,255,0.3)",
           }}
         >
-          — Nathdwara, 2019
+          — Nathdwara, Rajasthan · 2019
         </span>
       </div>
     </section>

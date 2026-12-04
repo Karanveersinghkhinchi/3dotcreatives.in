@@ -3,127 +3,138 @@
 import StoryCharacter from "@/components/story/StoryCharacter";
 
 interface SceneProps {
-  progress: number; // 0–1, scroll progress through this scene
-  active: boolean;  // whether this scene is currently active
+  progress: number;
+  active: boolean;
 }
 
 /**
  * Scene 08 — Creation
  *
- * HIGH ENERGY scene. Creative asset cards fly into frame from different
- * directions. Characters appear small in the distance. Large typography
- * overlay appears at the end.
+ * HIGH ENERGY scene. Real 3dotcreatives portfolio images fly into frame
+ * from different directions. Characters appear in the distance.
+ * Typography overlay closes the sequence.
+ *
+ * Real Cloudinary assets used — spans multiple industries:
+ * Hospitality, Stone, Fashion, Food, Events, Sports
  *
  * Timeline:
- *   0.10 → 0.20  Card 1 (Brand Identity) flies in
- *   0.15 → 0.25  Card 2 (Photography) flies in
- *   0.20 → 0.30  Card 3 (Film) flies in
- *   0.25 → 0.35  Card 4 (Social Content) flies in
- *   0.30 → 0.40  Card 5 (Website) flies in
- *   0.35 → 0.45  Card 6 (Campaign) flies in
- *   0.40 → 0.50  Card 7 (Typography) flies in
- *   0.45 → 0.55  Card 8 (Strategy) flies in
- *   0.50 → 0.70  Characters appear in distance
+ *   0.08 → 0.18  Card 1 flies in
+ *   0.13 → 0.23  Card 2 flies in
+ *   ...staggered through 0.52
+ *   0.50 → 0.70  Characters appear (small, distant)
  *   0.60 → 0.85  Typography overlay fades in
  */
 export default function Scene08_Creation({ progress }: SceneProps) {
   const remap = (value: number, inStart: number, inEnd: number): number =>
     Math.min(1, Math.max(0, (value - inStart) / (inEnd - inStart)));
 
-  // Card definitions: label, aspect ratio (w:h), gradient, fly-in origin
+  // Real portfolio images from multiple industries
+  // Using Cloudinary poster frames at specific seconds for best composition
+  const CLD = "https://res.cloudinary.com/dtymagpoi";
+  const CLD_STONE = "https://res.cloudinary.com/hyycns4x";
+  const CLD_FASHION = "https://res.cloudinary.com/dkgzikfwu";
+
   const cards: {
+    src: string;
     label: string;
+    industry: string;
     w: number;
     h: number;
-    gradient: string;
     fromX: number;
     fromY: number;
     inStart: number;
     inEnd: number;
-    // Layout position: top/left as % of scene
     top: string;
     left: string;
     rotate: number;
   }[] = [
     {
-      label: "Brand Identity",
-      w: 160, h: 160,
-      gradient: "linear-gradient(135deg, #313B30 0%, #4A5640 100%)",
+      src: `${CLD}/video/upload/so_6/q_auto/f_jpg/chandravilla_qpohmm.jpg`,
+      label: "Chandravilla",
+      industry: "Hospitality",
+      w: 200, h: 112,
       fromX: -120, fromY: -80,
-      inStart: 0.1, inEnd: 0.22,
-      top: "8%", left: "4%",
-      rotate: -3,
+      inStart: 0.08, inEnd: 0.20,
+      top: "6%", left: "3%",
+      rotate: -2,
     },
     {
-      label: "Photography",
-      w: 200, h: 112,
-      gradient: "linear-gradient(160deg, #C8CDB8 0%, #8A9280 100%)",
+      src: `${CLD}/video/upload/so_4/q_auto/f_jpg/Chomu_Palce_dv1e8w.jpg`,
+      label: "Chomu Palace",
+      industry: "Heritage",
+      w: 160, h: 200,
       fromX: 140, fromY: -100,
-      inStart: 0.15, inEnd: 0.27,
-      top: "5%", left: "30%",
+      inStart: 0.13, inEnd: 0.25,
+      top: "4%", left: "32%",
       rotate: 2,
     },
     {
-      label: "Film",
-      w: 120, h: 150,
-      gradient: "linear-gradient(200deg, #141510 0%, #313B30 100%)",
+      src: `${CLD_STONE}/video/upload/so_5/q_auto/f_jpg/fvdyijbsfsvmdawtofvp.jpg`,
+      label: "Natural Stone",
+      industry: "Stone",
+      w: 180, h: 180,
       fromX: 160, fromY: 80,
-      inStart: 0.2, inEnd: 0.32,
-      top: "6%", left: "60%",
+      inStart: 0.18, inEnd: 0.30,
+      top: "5%", left: "60%",
       rotate: -1,
     },
     {
-      label: "Social Content",
+      src: `${CLD_FASHION}/video/upload/so_2/q_auto/f_jpg/eoifgmnhrjjdsgypvwzw.jpg`,
+      label: "Fashion Campaign",
+      industry: "Fashion",
       w: 130, h: 162,
-      gradient: "linear-gradient(110deg, #737669 0%, #C8CDB8 100%)",
       fromX: -160, fromY: 100,
-      inStart: 0.25, inEnd: 0.37,
+      inStart: 0.23, inEnd: 0.35,
       top: "50%", left: "2%",
       rotate: 4,
     },
     {
-      label: "Website",
-      w: 220, h: 140,
-      gradient: "linear-gradient(145deg, #EBEDDF 0%, #C8CDB8 100%)",
+      src: `${CLD}/video/upload/so_3/q_auto/f_jpg/Sequence_01_1_h3pfpy.jpg`,
+      label: "Production",
+      industry: "Film",
+      w: 220, h: 130,
       fromX: 0, fromY: 140,
-      inStart: 0.3, inEnd: 0.42,
-      top: "55%", left: "28%",
+      inStart: 0.28, inEnd: 0.40,
+      top: "55%", left: "27%",
       rotate: -2,
     },
     {
-      label: "Campaign",
-      w: 160, h: 200,
-      gradient: "linear-gradient(180deg, #4A5640 0%, #737669 100%)",
+      src: `${CLD}/video/upload/so_8/q_auto/f_jpg/Over_All_sgvroz.jpg`,
+      label: "Aerial",
+      industry: "Drone",
+      w: 200, h: 112,
       fromX: 180, fromY: 60,
-      inStart: 0.35, inEnd: 0.47,
-      top: "40%", left: "62%",
+      inStart: 0.33, inEnd: 0.45,
+      top: "42%", left: "62%",
       rotate: 3,
     },
     {
-      label: "Typography",
-      w: 140, h: 140,
-      gradient: "linear-gradient(225deg, #313B30 0%, #8A9280 100%)",
+      src: `${CLD}/video/upload/so_4/q_auto/f_jpg/Chandra_Villaamp4_d5sdzb.jpg`,
+      label: "F&B",
+      industry: "Food",
+      w: 150, h: 150,
       fromX: -100, fromY: 120,
-      inStart: 0.4, inEnd: 0.52,
-      top: "72%", left: "8%",
-      rotate: -5,
+      inStart: 0.38, inEnd: 0.50,
+      top: "72%", left: "7%",
+      rotate: -3,
     },
     {
-      label: "Strategy",
-      w: 180, h: 100,
-      gradient: "linear-gradient(90deg, #737669 0%, #313B30 100%)",
+      src: `${CLD_STONE}/video/upload/so_3/q_auto/f_jpg/fvdyijbsfsvmdawtofvp.jpg`,
+      label: "Brand Film",
+      industry: "Campaign",
+      w: 180, h: 112,
       fromX: 120, fromY: 120,
-      inStart: 0.45, inEnd: 0.57,
+      inStart: 0.43, inEnd: 0.55,
       top: "74%", left: "55%",
       rotate: 2,
     },
   ];
 
-  // Characters appear small in the distance
-  const charP = remap(progress, 0.5, 0.72);
+  // Characters appear small — deep in the scene
+  const charP = remap(progress, 0.50, 0.70);
 
   // Typography overlay
-  const typoP = remap(progress, 0.6, 0.85);
+  const typoP = remap(progress, 0.60, 0.84);
 
   return (
     <section
@@ -136,10 +147,9 @@ export default function Scene08_Creation({ progress }: SceneProps) {
         overflow: "hidden",
       }}
     >
-      {/* Asset cards */}
+      {/* Real portfolio cards */}
       {cards.map((card, i) => {
         const p = remap(progress, card.inStart, card.inEnd);
-        // Ease-out cubic approximation
         const eased = 1 - Math.pow(1 - p, 3);
         const tx = card.fromX * (1 - eased);
         const ty = card.fromY * (1 - eased);
@@ -153,44 +163,70 @@ export default function Scene08_Creation({ progress }: SceneProps) {
               left: card.left,
               width: `${card.w}px`,
               height: `${card.h}px`,
-              background: card.gradient,
-              borderRadius: "6px",
+              borderRadius: "4px",
               transform: `translate(${tx}px, ${ty}px) rotate(${card.rotate}deg)`,
               opacity: eased,
               willChange: "transform, opacity",
-              display: "flex",
-              alignItems: "flex-end",
-              padding: "10px 12px",
-              boxShadow: "0 8px 32px rgba(0,0,0,0.12)",
+              boxShadow: "0 8px 32px rgba(0,0,0,0.14)",
+              overflow: "hidden",
+              background: "#C8CDB8", // fallback while image loads
             }}
           >
-            <span
+            {/* Real image */}
+            <img
+              src={card.src}
+              alt={`${card.label} — ${card.industry} by 3dotcreatives`}
               style={{
-                fontFamily: "var(--font-body)",
-                fontSize: "9px",
-                letterSpacing: "0.14em",
-                textTransform: "uppercase",
-                color: "rgba(255,255,255,0.75)",
-                fontWeight: 600,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                display: "block",
+              }}
+              loading="lazy"
+              decoding="async"
+            />
+            {/* Industry label overlay */}
+            <div
+              style={{
+                position: "absolute",
+                bottom: 0,
+                left: 0,
+                right: 0,
+                padding: "20px 10px 8px",
+                background: "linear-gradient(to top, rgba(0,0,0,0.5) 0%, transparent 100%)",
+                display: "flex",
+                alignItems: "flex-end",
+                justifyContent: "space-between",
               }}
             >
-              {card.label}
-            </span>
+              <span
+                style={{
+                  fontFamily: "var(--font-body)",
+                  fontSize: "8px",
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "rgba(255,255,255,0.8)",
+                  fontWeight: 600,
+                }}
+              >
+                {card.industry}
+              </span>
+            </div>
           </div>
         );
       })}
 
-      {/* Characters — small, distant, low opacity */}
+      {/* Characters — small, distant, at the back */}
       <div
         style={{
           position: "absolute",
           bottom: "12%",
           left: "50%",
-          transform: `translateX(-50%)`,
+          transform: "translateX(-50%)",
           display: "flex",
           alignItems: "flex-end",
           gap: "8px",
-          opacity: charP * 0.35,
+          opacity: charP * 0.3,
           willChange: "opacity",
         }}
       >
@@ -199,7 +235,7 @@ export default function Scene08_Creation({ progress }: SceneProps) {
         <StoryCharacter variant="creative"  scale={0.42} />
       </div>
 
-      {/* Typography overlay — bottom-left */}
+      {/* Typography — bottom left */}
       <div
         style={{
           position: "absolute",
@@ -209,18 +245,18 @@ export default function Scene08_Creation({ progress }: SceneProps) {
           transform: `translateY(${(1 - typoP) * 20}px)`,
           willChange: "transform, opacity",
           pointerEvents: "none",
-          maxWidth: "clamp(280px, 50vw, 680px)",
+          maxWidth: "clamp(280px, 50vw, 640px)",
         }}
       >
         <p
           style={{
             fontFamily: "var(--font-display)",
-            fontSize: "clamp(24px, 4vw, 64px)",
+            fontSize: "clamp(22px, 3.8vw, 60px)",
             fontWeight: 400,
             fontStyle: "italic",
             color: "var(--color-ink)",
             margin: 0,
-            lineHeight: 1.05,
+            lineHeight: 1.0,
             letterSpacing: "-0.03em",
           }}
         >

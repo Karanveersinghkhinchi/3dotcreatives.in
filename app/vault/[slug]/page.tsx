@@ -278,7 +278,7 @@ export default async function CaseStudyPage({ params }: Props) {
         }}
       >
         <div
-          className="container"
+          className="container case-study-challenge-grid"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr 2fr",
@@ -406,6 +406,7 @@ export default async function CaseStudyPage({ params }: Props) {
               <div
                 key={spec.label}
                 role="row"
+                className="case-study-spec-row"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "140px 1fr",
